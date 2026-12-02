@@ -237,7 +237,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .doc{font:500 13px/1 var(--mono);white-space:nowrap;text-decoration:none;padding:9px 12px;border:1px solid var(--accent);border-radius:2px;color:var(--accent)}
 .doc.soon{border:1px dashed var(--line);color:var(--muted)}
 
-/* résumé request */
+/* resume request */
 .req{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
 form.rq{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -247,6 +247,13 @@ form.rq{background:var(--surface);border:1px solid var(--line);border-radius:4px
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .sent{border-left:4px solid var(--ok);background:var(--ok-soft);padding:14px 16px;border-radius:3px}
 .err{color:var(--bad);font-size:14px}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:clamp(12px,3vw,32px);margin-top:22px}
+.book{display:flex;flex-direction:column;gap:10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;line-height:1.3}
+.book img{width:100%;aspect-ratio:2/3;object-fit:contain;background:var(--surface);border:1px solid var(--line);border-radius:3px;transition:transform .15s,box-shadow .15s}
+.book:hover img,.book:focus-visible img{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.book:hover span{color:var(--accent)}
+.books-note{margin-top:18px;font-size:13px;color:var(--muted)}
+@media (max-width:520px){.book{font-size:13px}}
 
 footer.site{background:var(--surface);border-top:1px solid var(--line)}
 footer.site .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px}
@@ -324,7 +331,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
       <a href="#skills" data-nav="skills">Skills &amp; Evidence</a>
       <a href="#experience" data-nav="experience">Experience</a>
       <a href="#education" data-nav="education">Education</a>
-      <a href="#resume" data-nav="resume">Résumé</a>
+      <a href="#resume" data-nav="resume">Resume</a>
       <a class="li" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
     </nav>
   </div>
@@ -343,7 +350,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
         <p class="lede">I go to the floor, measure where the time and material are going, and fix what the data points to. Each project here starts with a problem I found, the engineering tool I used to prove it, and what changed afterward.</p>
         <div class="btns">
           <a class="btn primary" href="#work">Explore Work Samples</a>
-          <a class="btn secondary" href="#resume">Request My Résumé</a>
+          <a class="btn secondary" href="#resume">Request My Resume</a>
           <a class="btn tertiary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
         </div>
       </div>
@@ -421,8 +428,8 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 
   <section class="band"><div class="wrap">
     <div class="cta">
-      <h2>See the work behind the résumé</h2>
-      <div class="btns"><a class="btn primary" href="#work">Review All Work Samples</a><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn tertiary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <h2>See the work behind the resume</h2>
+      <div class="btns"><a class="btn primary" href="#work">Review All Work Samples</a><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn tertiary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
   </div></section>
 </section>
@@ -707,7 +714,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-defects">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block">
       <div><span>Sheet</span>Case study 1 of 11</div>
@@ -812,7 +819,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-breaks">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 2 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Professional</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -916,7 +923,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-shaft">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 3 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Professional</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1169,7 +1176,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-fmea">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 4 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Professional · UMass Lowell</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1253,7 +1260,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-machining">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 5 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Internship</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1318,7 +1325,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-stent">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 6 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Training + personal</div><div><span>Status</span>In progress</div></div>
   </div></section>
@@ -1393,7 +1400,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-gvr">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 7 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Graduate</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1477,7 +1484,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-bracket">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 8 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Graduate case</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1561,7 +1568,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-cad">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 9 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Graduate</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1600,7 +1607,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#p-schedule">Next project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 10 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Coursework</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1661,7 +1668,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <div class="closenav">
       <div class="btns"><a class="btn tertiary" href="#work">← All work</a><a class="btn tertiary" href="#flow-study">First project →</a></div>
-      <div class="btns"><a class="btn secondary" href="#resume">Request My Résumé</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
+      <div class="btns"><a class="btn secondary" href="#resume">Request My Resume</a><a class="btn primary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></div>
     </div>
     <div class="titleblock" aria-label="Document title block"><div><span>Sheet</span>Case study 11 of 11</div><div><span>Prepared by</span>R. Silva</div><div><span>Type</span>Coursework</div><div><span>Status</span>Released</div></div>
   </div></section>
@@ -1672,11 +1679,11 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap" style="padding-block:44px 0">
     <p class="eyebrow">Skills &amp; evidence</p>
     <h1 class="page-h1">Every skill, and where I used it</h1>
-    <p class="lede" style="margin-top:12px">Each skill on my résumé, linked to the projects and jobs where I used it.</p>
+    <p class="lede" style="margin-top:12px">Each skill on my resume, linked to the projects and jobs where I used it.</p>
   </div>
   <section class="band" style="padding-top:28px"><div class="wrap">
     <div class="fam">
-      <div><h2>Quality engineering</h2><p class="fam-note">Core skills from my résumé</p></div>
+      <div><h2>Quality engineering</h2><p class="fam-note">Core skills from my resume</p></div>
       <div>
         <div class="sk-entry" id="skill-gdt"><h3>Blueprint reading / GD&amp;T (ASME Y14.5)</h3><p>Datums decide how I hold and flip a part; my drawings carry tolerances, the GD&amp;T standard and ASME Y14.5 practice.</p><span class="where"><b>Projects</b><a href="#p-machining">Machined parts and CAM</a> · <a href="#p-cad">CAD drawings</a> · <a href="#p-bracket">Bracket FEA</a></span><span class="where"><b>Jobs</b><a href="#job-aerorepair">AeroRepair</a> · <a href="#job-hpm">HPM Machining</a></span></div>
         <div class="sk-entry" id="skill-inspect"><h3>Inspection data review / quality trends</h3><p>Moved final-inspection catches back to the operation that caused them; rework trends by type and station.</p><span class="where"><b>Projects</b><a href="#p-shaft">Aircraft shaft reliability</a> · <a href="#p-defects">Defect tracking</a></span><span class="where"><b>Jobs</b><a href="#job-eagle">Eagle Woodworking</a> · <a href="#job-magellan">Magellan Aerospace</a></span></div>
@@ -1690,7 +1697,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
       </div>
     </div>
     <div class="fam">
-      <div><h2>Improvement and design</h2><p class="fam-note">Core skills from my résumé</p></div>
+      <div><h2>Improvement and design</h2><p class="fam-note">Core skills from my resume</p></div>
       <div>
         <div class="sk-entry" id="skill-pareto"><h3>Pareto analysis / KPI dashboards</h3><p>Lost time ranked by cause; failures ranked by source; rework and waste on a live dashboard with trend reports.</p><span class="where"><b>Projects</b><a href="#p-breaks">Production interruption loss analysis</a> · <a href="#p-defects">Defect tracking</a> · <a href="#p-shaft">Aircraft shaft reliability</a></span><span class="where"><b>Jobs</b><a href="#job-eagle">Eagle Woodworking</a></span></div>
         <div class="sk-entry" id="skill-doe"><h3>DOE / ANOVA</h3><p>2⁴ full factorial with center points, ANOVA and multi-response optimization.</p><span class="where"><b>Projects</b><a href="#p-stent">Stent DOE and Six Sigma</a></span></div>
@@ -1700,7 +1707,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
       </div>
     </div>
     <div class="fam">
-      <div><h2>Technical tools</h2><p class="fam-note">From my résumé</p></div>
+      <div><h2>Technical tools</h2><p class="fam-note">From my resume</p></div>
       <div>
         <div class="sk-entry" id="skill-minitab"><h3>Minitab</h3><p>Factorial design, ANOVA, regression and desirability optimization.</p><span class="where"><b>Projects</b><a href="#p-stent">Stent DOE and Six Sigma</a></span></div>
         <div class="sk-entry" id="skill-excel"><h3>Microsoft Excel</h3><p>Queue counts, loss log, Little's Law targets and a dashboard that updates itself; crash analysis for a launch schedule.</p><span class="where"><b>Projects</b><a href="#fig-wip">Production line flow, Fig. 3</a> · <a href="#p-schedule">Launch schedule</a></span><span class="where"><b>Jobs</b><a href="#job-eagle">Eagle Woodworking</a></span></div>
@@ -1838,12 +1845,12 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 <!-- ============================ RESUME REQUEST ============================ -->
 <section id="resume" data-view hidden>
   <div class="wrap" style="padding-block:44px 0">
-    <p class="eyebrow">Résumé</p>
-    <h1 class="page-h1">Request my résumé</h1>
+    <p class="eyebrow">Resume</p>
+    <h1 class="page-h1">Request my resume</h1>
   </div>
   <section class="band" style="padding-top:28px"><div class="wrap req">
     <div class="prose">
-      <p class="lede">Email me and I'll send the current version of my résumé, matched to the role if you tell me which one.</p>
+      <p class="lede">Email me and I'll send the current version of my resume, matched to the role if you tell me which one.</p>
       <p>You can also message me on LinkedIn.</p>
     </div>
     <div>
@@ -1851,12 +1858,21 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
         <p class="mono" style="font-size:14px;color:var(--muted)">Email</p>
         <p style="font-size:20px;font-weight:600" id="rq-addr">rodolfo [at] rodolfosilva [dot] engineer</p>
         <div class="btns">
-          <a class="btn primary" id="rq-mail" href="#resume">Email me for my résumé</a>
+          <a class="btn primary" id="rq-mail" href="#resume">Email me for my resume</a>
           <a class="btn tertiary" href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
         </div>
         <p style="font-size:14px;color:var(--muted)">The button opens your email program with the subject filled in.</p>
       </div>
     </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Recommended books</h2>
+    <div class="books">
+      <a class="book" href="https://link.amazon/B00j0A1sL" target="_blank" rel="sponsored noopener"><img src="https://m.media-amazon.com/images/I/51iK9AMa9KL._SL500_.jpg" alt="Cover of The Machinist GD&amp;T Handbook" loading="lazy"><span>The Machinist GD&amp;T Handbook</span></a>
+      <a class="book" href="https://link.amazon/B0gPBmErI" target="_blank" rel="sponsored noopener"><img src="https://m.media-amazon.com/images/I/61JL3Ev6AXL._SL500_.jpg" alt="Cover of Machinery's Handbook: Toolbox" loading="lazy"><span>Machinery's Handbook: Toolbox</span></a>
+      <a class="book" href="https://link.amazon/B0axn1twO" target="_blank" rel="sponsored noopener"><img src="https://m.media-amazon.com/images/I/81JIjGQw5hL._SL500_.jpg" alt="Cover of Engineers Black Book, 3rd Edition" loading="lazy"><span>Engineers Black Book</span></a>
+    </div>
+    <p class="books-note">As an Amazon Associate I earn from qualifying purchases.</p>
   </div></section>
 </section>
 
@@ -3091,7 +3107,7 @@ N675 M30
 
 <footer class="site">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="#work">Work Samples</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#resume">Request Résumé</a><a href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">LinkedIn Profile</a></nav>
+    <nav aria-label="Footer"><a href="#work">Work Samples</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#resume">Request Resume</a><a href="https://www.linkedin.com/in/rodolfo-silva-uml/" target="_blank" rel="noopener">LinkedIn Profile</a></nav>
     <span class="mono" style="color:var(--muted);font-size:13px">© 2026 Rodolfo Silva</span>
   </div>
 </footer>
@@ -3130,11 +3146,11 @@ N675 M30
     });
   });
 
-  // résumé request: the address is assembled here so it is not plain text in the page source (spam bots)
+  // resume request: the address is assembled here so it is not plain text in the page source (spam bots)
   var addr=['rodolfo','rodolfosilva.engineer'].join('@');
   document.getElementById('rq-addr').textContent=addr;
-  document.getElementById('rq-mail').href='mailto:'+addr+'?subject='+encodeURIComponent('Résumé request')+
-    '&body='+encodeURIComponent('Hi Rodolfo,\n\nPlease send me your résumé.\n\nRole:\nCompany:\n');
+  document.getElementById('rq-mail').href='mailto:'+addr+'?subject='+encodeURIComponent('Resume request')+
+    '&body='+encodeURIComponent('Hi Rodolfo,\n\nPlease send me your resume.\n\nRole:\nCompany:\n');
 
   // detail panels: every [data-detail] card or figure gets a button and opens its <template> in the dialog
   var dlg=document.getElementById('detail-dlg');

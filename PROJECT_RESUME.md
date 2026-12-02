@@ -2,7 +2,7 @@
 
 Next action: None pending; change content in the private mock and rebuild.
 
-Last update: 2026-11-21, Claude Code.
+Last update: 2026-12-01, Claude Code.
 
 ## Status
 
@@ -56,6 +56,9 @@ Last update: 2026-11-21, Claude Code.
   employer is tied to a published sample there), and two bullets under the first
   job are reworded (interruption Pareto; visual management standard). Built from
   the mock.
+- 2026-12-01: "Résumé" spelled "Resume" site-wide; the Resume page has a
+  "Recommended books" row (three Amazon affiliate covers, hotlinked from Amazon,
+  with the Associates disclosure). Built from the mock.
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 
