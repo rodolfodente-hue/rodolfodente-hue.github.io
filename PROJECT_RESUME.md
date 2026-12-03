@@ -60,7 +60,7 @@ Last update: 2026-12-02, Claude Code.
   "Recommended books" row (three Amazon affiliate covers, hotlinked from Amazon,
   with the Associates disclosure). Built from the mock.
 - 2026-12-02: Education page certificate renamed "Machinist Foundational Program"
-  (certificate of participation, September 2026), as on the certificate. It had
+  (certificate of participation; no date, on Rodolfo's request), as on the certificate. It had
   been edited here by hand; the edit was moved into the mock and the site rebuilt.
   Local certificate copies that sat untracked in this folder were moved out of
   the repo.
