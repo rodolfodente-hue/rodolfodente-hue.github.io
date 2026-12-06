@@ -78,6 +78,8 @@ Last update: 2026-12-05, Claude Code.
 - 2026-12-05: Work Samples cards rewritten in STAR form (Situation, Task, Action, Result)
   and their sketches redrawn in 3D (isometric SVG, white background); the home page's
   featured cards use the same text and sketches. Built from the mock.
+- 2026-12-05: the "Professional" and "Academic" filter buttons removed from the Work
+  Samples page; card badges unchanged. Built from the mock.
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 
