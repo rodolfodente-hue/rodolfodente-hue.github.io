@@ -80,6 +80,11 @@ Last update: 2026-12-05, Claude Code.
   featured cards use the same text and sketches. Built from the mock.
 - 2026-12-05: the "Professional" and "Academic" filter buttons removed from the Work
   Samples page; card badges unchanged. Built from the mock.
+- 2026-12-05: home Machined Parts card uses the Work Samples sketch; Face and Turn video cut
+  at 7 s (`?v=3`); new home hero video `img/home-reel.mp4` (five CAM clips, then the GD&T
+  Handbook cover); new work sample "The Machinist GD&T Handbook" (`#p-book`, case study 12
+  of 12, also a fourth home card), told as an engineering story with no Amazon link. Built
+  from the mock.
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 
