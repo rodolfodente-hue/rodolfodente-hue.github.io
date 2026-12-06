@@ -72,6 +72,9 @@ Last update: 2026-12-05, Claude Code.
   Reamed Cube offsets G54/G56/G57 and G83 peck drilling, Milled Step Bar setups
   corrected and a program review added. Programs remain programmed and simulated only.
   Face and Turn toolpath video and poster replaced by the new recording (`?v=2`).
+- 2026-12-05: the 9 machining part cards re-rendered from the SolidWorks models (same view
+  and framing, realistic metal, 960x720; `img/mfg-*.jpg?v=2`); Simple Cylinder card uses its
+  model render; Milled Step Bar card tagged "simulated". Built from the mock.
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 
