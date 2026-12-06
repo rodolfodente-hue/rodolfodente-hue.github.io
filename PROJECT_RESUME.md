@@ -1,6 +1,6 @@
 # Project resume
 
-Next action: None pending; change content in the private mock and rebuild.
+Next action: None pending; optionally drop "cut off" from the Face and Turn panel caption (its clip now ends at 7 s); change content in the mock and rebuild.
 
 Last update: 2026-12-05, Claude Code.
 
