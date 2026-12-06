@@ -71,6 +71,7 @@ Last update: 2026-12-05, Claude Code.
   on Face and Turn and C-Clamp End, C-Clamp End program zero on the front face,
   Reamed Cube offsets G54/G56/G57 and G83 peck drilling, Milled Step Bar setups
   corrected and a program review added. Programs remain programmed and simulated only.
+  Face and Turn toolpath video and poster replaced by the new recording (`?v=2`).
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 

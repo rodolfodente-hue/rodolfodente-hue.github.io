@@ -355,7 +355,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
         </div>
       </div>
       <figure class="fig">
-        <video src="img/cam-face-turn.mp4" poster="img/cam-face-turn-poster.jpg" autoplay muted loop playsinline aria-label="Toolpath simulation of a lathe part programmed in SolidWorks CAM"></video>
+        <video src="img/cam-face-turn.mp4?v=2" poster="img/cam-face-turn-poster.jpg?v=2" autoplay muted loop playsinline aria-label="Toolpath simulation of a lathe part programmed in SolidWorks CAM"></video>
         <figcaption><span class="fn">Fig. 1</span>A lathe part I programmed in SolidWorks CAM: face, rough and finish turn four diameters, cut off. I make these parts on manual, ProtoTRAK and Haas CNC machines; on the Haas I do the setups and run the school's programs. I program the same parts myself in SolidWorks CAM as production jobs: setups, tools and operations. <a href="#p-machining">See the machining projects →</a><span class="sk">Skills: CNC programming · SolidWorks CAM · GD&amp;T drawings</span></figcaption>
       </figure>
     </div>
@@ -365,7 +365,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
     <div class="sec-head"><h2>Selected work</h2><a href="#work">All work samples →</a></div>
     <div class="cards">
       <article class="card flag">
-        <a class="thumb" href="#p-machining" aria-label="Machined parts and CAM programming"><img src="img/cam-face-turn-poster.jpg" alt="" loading="lazy"></a>
+        <a class="thumb" href="#p-machining" aria-label="Machined parts and CAM programming"><img src="img/cam-face-turn-poster.jpg?v=2" alt="" loading="lazy"></a>
         <div class="body">
           <span class="badge b-pro">Training + personal project</span>
           <h3><a href="#p-machining">Machined Parts and CAM Programming</a></h3>
@@ -1891,7 +1891,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <h3>Machine and programming techniques</h3><ul><li>Haas TL CNC lathe, one setup in the chuck, work offset G54.</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_ST20 lathe post; inch units (G20) added to the safety line.</li><li>Fixed spindle speed (G97): 1,800 RPM for facing and turning, 1,200 RPM for the cut-off; feed per revolution (G99).</li><li>Finish passes at .005 in/rev. With the 1/64 in nose radius of the 55° insert, the calculated finish is about 50 µin Ra, inside the 63 µin Ra on the drawing.</li><li>Roughing and finishing split between two inserts: 80° for stock removal, 55° for the finish profile.</li><li>Coolant on (M08) and an optional stop (M01) after each tool so the part can be checked.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-face-turn.jpg" target="_blank" rel="noopener"><img src="img/dwg-face-turn.jpg" alt="Drawing RS-2001" loading="lazy"></a><figcaption><span class="fn">RS-2001 Rev A</span>My drawing, toleranced to ASME Y14.5-2018: 4.500 overall length, the three 1.000 steps measured from the front, and a 63 µin Ra surface finish. Click to open full size. <a href="pdf/RS-2001-face-turn.pdf" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
-    <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-face-turn.mp4" poster="img/cam-face-turn-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Face, rough and finish turn, cut-off.</figcaption></figure>
+    <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-face-turn.mp4?v=2" poster="img/cam-face-turn-poster.jpg?v=2" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Face, rough and finish turn, cut-off.</figcaption></figure>
     <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 126 lines</span><a href="prog/face-and-turn.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O0001
 G00 G18 G20 G40 G80 G97 G99
