@@ -1884,159 +1884,140 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 
 <template id="d-face-turn" data-title="Face and Turn">
   <div class="dgrid"><div class="dtext">
-    <dl class="meta"><div><dt>Machine</dt><dd>Haas TL lathe</dd></div><div><dt>Material</dt><dd>6061 aluminum</dd></div><div><dt>Setups</dt><dd>1</dd></div><div><dt>Spindle</dt><dd>Speeds checked for 6061, max 1,800 RPM</dd></div></dl>
+    <dl class="meta"><div><dt>Machine</dt><dd>Haas TL lathe</dd></div><div><dt>Material</dt><dd>6061 aluminum</dd></div><div><dt>Setups</dt><dd>1</dd></div><div><dt>Spindle</dt><dd>1,800 RPM; cut-off 1,200 RPM</dd></div></dl>
     <h3>What the part is</h3><p>Four stepped diameters from Ø0.950 to Ø0.675 in, sharp edges broken .005–.015.</p>
     <h3>My CAM program</h3><ol><li>Face the end: rough with the 80° insert, finish with the 55°.</li><li>Turn the four diameters: rough with the 80° insert, finish with the 55°.</li><li>Cut off to length.</li></ol>
     <h3>Tools</h3><ul class="tools"><li>T01 · CNMG 431 80° holder</li><li>T03 · DNMG 431 55° holder</li><li>T10 · 0.118 in cut-off blade</li></ul>
-  <h3>Machine and programming techniques</h3><ul><li>Haas TL CNC lathe, one setup in the chuck, work offset G54.</li><li>Program built in SolidWorks CAM and posted to Haas G-code.</li><li>Constant surface speed (G96) with the spindle capped by G50 at 1,800 RPM; feed per revolution (G99).</li><li>Roughing and finishing split between two inserts: 80° for stock removal, 55° for the finish profile.</li><li>Coolant on (M08) and an optional stop (M01) after each tool so the part can be checked.</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Haas TL CNC lathe, one setup in the chuck, work offset G54.</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_ST20 lathe post; inch units (G20) added to the safety line.</li><li>Fixed spindle speed (G97): 1,800 RPM for facing and turning, 1,200 RPM for the cut-off; feed per revolution (G99).</li><li>Finish passes at .005 in/rev. With the 1/64 in nose radius of the 55° insert, the calculated finish is about 50 µin Ra, inside the 63 µin Ra on the drawing.</li><li>Roughing and finishing split between two inserts: 80° for stock removal, 55° for the finish profile.</li><li>Coolant on (M08) and an optional stop (M01) after each tool so the part can be checked.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-face-turn.jpg" target="_blank" rel="noopener"><img src="img/dwg-face-turn.jpg" alt="Drawing RS-2001" loading="lazy"></a><figcaption><span class="fn">RS-2001 Rev A</span>My drawing, toleranced to ASME Y14.5-2018: 4.500 overall length, the three 1.000 steps measured from the front, and a 63 µin Ra surface finish. Click to open full size. <a href="pdf/RS-2001-face-turn.pdf" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
     <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-face-turn.mp4" poster="img/cam-face-turn-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Face, rough and finish turn, cut-off.</figcaption></figure>
-    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 145 lines</span><a href="prog/face-and-turn.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">O0001
-(SPEEDS CHECKED FOR 6061 ALUMINUM - MAX 1800 RPM - HAAS TL LATHE)
-N1 (CNMG 431 80DEG SQR HOLDER)
-N2 T0101
-N3 B90.
-G50 S1800
-N4 G00 G96 S1800 M03
+    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 126 lines</span><a href="prog/face-and-turn.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+O0001
+G00 G18 G20 G40 G80 G97 G99
 
-N5 ( Face Rough1 )
-N6 G54 G00 Z.2571 M08
-N7 X1.2141
-N8 G99 G01 X1. Z.15 F.0161
-N9 X-.0314
-N10 X-.0455 Z.1571
-N11 G00 Z.2571
-N12 X1.0141
-N13 Z.1171
-N14 G01 X1. Z.11
-N15 X-.0314
-N16 X-.0455 Z.1171
-N17 G00 Z.2171
-N18 X1.0141
-N19 Z.0171
-N20 G01 X1. Z.01
-N21 X-.0314
-N22 X-.0455 Z.0171
-N23 G00 Z.3343
-N24 X20. Z5. M09
-N25 M01
+N1 ( Face Rough1 )
+G54
+T0101 (CNMG 431 80DEG SQR HOLDER)
+G97 S1800 M03
+G99 G18 G00 Z.2571
+M08
+X1.2141
+G01 X1. Z.15 F.0161
+X-.0314
+X-.0455 Z.1571
+G00 Z.2571
+X1.0141
+Z.1171
+G01 X1. Z.11
+X-.0314
+X-.0455 Z.1171
+G00 Z.2171
+X1.0141
+Z.0171
+G01 X1. Z.01
+X-.0314
+X-.0455 Z.0171
+G00 Z.3343
+Z.5171
+X1.0141
+G01 X.8141 Z.0171 F.0161
+X.8 Z.01
+Z-.969
+G03 X.87 Z-1.0207 R.0557
+G01 Z-1.9653
+G03 X.97 Z-2.0207 R.0557
+G01 Z-2.9742
+G03 X1. Z-2.9889 R.0557
+G01 X1.0197 Z-2.9906
+X1.0497
+G00 X1.2197
+Z.0198
+X.7306
+G01 X.7266 Z.01
+G03 X.745 Z-.0207 R.0557
+G01 Z-.965
+X.7586
+G03 X.8 Z-.969 R.0557
+G01 X.8184 Z-.9651
+Z-.93
+G00 Z.0171
+X.6195
+G01 X.6336 Z.01
+G03 X.695 Z-.0207 R.0307
+G01 Z-.99
+X.7586
+G03 X.82 Z-1.0207 R.0307
+G01 Z-1.99
+X.8586
+G03 X.92 Z-2.0207 R.0307
+G01 Z-2.9905
+G03 X.97 Z-3.0207 R.0307
+G01 Z-4.5107
+G03 X.9695 Z-4.5144 R.0307
+G01 X.9692 Z-4.5157
+X.9815 Z-4.5236
+G00 X1.1815
+X10. Z5. M09
+M01
 
-N26 (DNMG 431 55DEG SQR HOLDER)
-N27 T0303
-N28 B90.
-G50 S1800
-N29 G00 G96 S1800 M03
+N2 ( Face Finish1 )
+G54
+T0303 (DNMG 431 55DEG SQR HOLDER)
+G97 S1800 M03
+G99 G18 G00 Z.1071
+M08
+X.876
+G01 X.6619 Z0 F.005
+X-.0314
+X-.0455 Z.0071
+G00 Z.1071
+X.8195
+G01 X.6195 Z.0071 F.005
+X.6336 Z0
+G03 X.675 Z-.0207 R.0207
+G01 Z-1.
+X.7586
+G03 X.8 Z-1.0207 R.0207
+G01 Z-2.
+X.8586
+G03 X.9 Z-2.0207 R.0207
+G01 Z-3.
+X.9086
+G03 X.95 Z-3.0207 R.0207
+G01 Z-4.5107
+G03 X.9478 Z-4.5174 R.0207
+G01 X.9566 Z-4.5263
+X.9686
+G00 X1.1566
+X10. Z5. M09
+M01
 
-N30 ( Face Finish1 )
-N31 G54 G00 Z.1071 M08
-N32 X1.1827
-N33 G01 X.9686 Z0 F.0161
-N34 X-.0314
-N35 X-.0455 Z.0071
-N36 G00 X20. Z5. M09
-N37 M01
+N3 ( Cut Off1 )
+G54
+T1010 (0.118W CUT-OFF BLADE)
+G97 S1200 M03
+G99 G18 G00 Z-4.518
+M08
+X1.356
+G01 Z-4.618 F.0036
+X.756
+G00 X.956
+G01 X.556
+G00 X.756
+G01 X.356
+G00 X.556
+G01 X.156
+G00 X.356
+G01 X-.016
+G00 X1.34
+X10. Z5. M09
+M01
 
-N38 (CNMG 431 80DEG SQR HOLDER)
-N39 T0101
-N40 B90.
-G50 S1800
-N41 G00 G96 S1800 M03
-
-N42 ( Turn Rough1 )
-N43 G54 G00 Z.1071 M08
-N44 X1.0141
-N45 G01 X.8 Z0 F.0161
-N46 Z-.969
-N47 G03 X.87 Z-1.0207 R.0557
-N48 G01 Z-1.9653
-N49 G03 X.97 Z-2.0207 R.0557
-N50 G01 Z-2.9742
-N51 G03 X1. Z-2.9889 R.0557
-N52 G01 X1.0197 Z-2.9906
-N53 X1.0497
-N54 G00 X1.2197
-N55 Z.009
-N56 X.7457
-N57 G01 X.7371 Z0
-N58 X.7386 Z-.0021
-N59 G03 X.745 Z-.0207 R.0557
-N60 G01 Z-.965
-N61 X.7586
-N62 G03 X.8 Z-.969 R.0557
-N63 G01 X.8184 Z-.9651
-N64 Z-.93
-N65 G00 Z-.0014
-N66 X.7001
-N67 G01 X.6915 Z-.0105
-N68 G03 X.695 Z-.0207 R.0307
-N69 G01 Z-.99
-N70 X.7586
-N71 G03 X.82 Z-1.0207 R.0307
-N72 G01 Z-1.99
-N73 X.8586
-N74 G03 X.92 Z-2.0207 R.0307
-N75 G01 Z-2.9905
-N76 G03 X.97 Z-3.0207 R.0307
-N77 G01 Z-4.5107
-N78 G03 X.9695 Z-4.5144 R.0307
-N79 G01 X.9692 Z-4.5157
-N80 X.9815 Z-4.5236
-N81 G00 X1.1815
-N82 X20. Z5. M09
-N83 M01
-
-N84 (DNMG 431 55DEG SQR HOLDER)
-N85 T0303
-N86 B90.
-G50 S1800
-N87 G00 G96 S1800 M03
-
-N88 ( Turn Finish1 )
-N89 G54 G00 Z.1071 M08
-N90 X.8195
-N91 G01 X.6195 Z.0071 F.0161
-N92 X.6336 Z0
-N93 G03 X.675 Z-.0207 R.0207
-N94 G01 Z-1.
-N95 X.7586
-N96 G03 X.8 Z-1.0207 R.0207
-N97 G01 Z-2.
-N98 X.8586
-N99 G03 X.9 Z-2.0207 R.0207
-N100 G01 Z-3.
-N101 X.9086
-N102 G03 X.95 Z-3.0207 R.0207
-N103 G01 Z-4.5107
-N104 G03 X.9478 Z-4.5174 R.0207
-N105 G01 X.9566 Z-4.5263
-N106 X.9686
-N107 G00 X1.1566
-N108 X20. Z5. M09
-N109 M01
-
-N110 (0.118W CUT-OFF BLADE)
-N111 T1010
-N112 B90.
-G50 S1800
-N113 G00 G96 S1037 M03
-
-N114 ( Cut Off1 )
-N115 G54 G00 Z-4.518 M08
-N116 X1.356
-N117 G01 Z-4.618 F.0036
-N118 X.756
-N119 G00 X.956
-N120 G01 X.556
-N121 G00 X.756
-N122 G01 X.356
-N123 G00 X.556
-N124 G01 X.156
-N125 G00 X.356
-N126 G01 X-.016
-N127 G00 X1.34
-N128 X20. Z5. M09
-N129 M30</pre></div>
+M05
+/ M99
+M30
+%</pre></div>
   </div></div>
 </template>
 
@@ -2059,14 +2040,14 @@ N129 M30</pre></div>
     <h3>Status</h3><p>Machined on a manual lathe and inspected as part of AMTEP training. The CNC program below was developed in SolidWorks CAM and checked through toolpath simulation.</p>
     <h3>My CAM program</h3><ol><li>Face: rough 80°, finish 55°.</li><li>Turn the OD and 4° taper: rough 80°, finish 55°.</li><li>Center drill.</li><li>Peck drill 19/32 through.</li><li>Drill 1-3/16 to 1.40 deep to open the bore.</li><li>Bore the 8° taper, Ø1.200 and floor: rough 80°, finish 55° boring bars.</li><li>Cut off.</li></ol>
     <h3>Tools</h3><ul class="tools"><li>T01 · CNMG 431 80° holder</li><li>T03 · DNMG 431 55° holder</li><li>T05 · #3 60° center drill</li><li>T02 · 19/32 drill (135° point)</li><li>T09 · 1-3/16 drill (135° point)</li><li>T04 · CNMG 431 80° boring bar</li><li>T06 · DNMG 431 55° boring bar</li><li>T10 · .118 cut-off blade</li></ul>
-  <h3>Machine and programming techniques</h3><ul><li>Constant surface speed (G96, capped by G50) for turning and boring; fixed RPM (G97) for the drills; feeds in inches per revolution (G99).</li><li>Drill speeds from Machinery's Handbook: 350 fpm for HSS in 6061-T6, so the 1-3/16 drill runs at 1,125 RPM. The smaller drills are limited by the machine's 1,800 RPM maximum.</li><li>The 19/32 hole is 3.7×D deep, so it is peck drilled with a full retract after each peck.</li><li>The center drill is posted without the canned cycle, so the tool retracts to X10 Z5 before the turret indexes.</li><li>The 1-3/16 depth comes from the drill-point geometry: with a 135° point, the tip may go no deeper than 1.424 so the cone stays inside the Ø.600 at the floor.</li><li>The Ø.600 is left as drilled (19/32 = .5938, inside ±.010), so the boring bars cut only the taper, the Ø1.200 and the floor.</li><li>Optional stop (M01) between tools.</li></ul>
-  <h3>Program review</h3><p>What I found and fixed in my earlier version:</p><ul><li>Corrected the model's bore depth from 1.51 to 1.30 to match the course drawing.</li><li>Removed a crash risk: there was no retract after the G74 center drill before the next tool change.</li><li>Deleted a 1/2 drill and a second center drill that cut only air.</li><li>Added pecking to the deep drill.</li><li>Stopped the boring bars from being asked to enter the Ø.594 hole.</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_ST20 lathe post; inch units (G20) added to the safety line.</li><li>Constant surface speed (G96, capped by G50) for turning and boring; fixed RPM (G97) for the drills; feeds in inches per revolution (G99).</li><li>Drill speeds from Machinery's Handbook: 350 fpm for HSS in 6061-T6, so the 1-3/16 drill runs at 1,125 RPM. The smaller drills are limited by the machine's 1,800 RPM maximum.</li><li>The 19/32 hole is 3.7×D deep, so it is peck drilled with a full retract after each peck.</li><li>The center drill is posted without the canned cycle, so the tool retracts to X10 Z5 before the turret indexes.</li><li>The 1-3/16 depth comes from the drill-point geometry: with a 135° point, the tip may go no deeper than 1.424 so the cone stays inside the Ø.600 at the floor.</li><li>The Ø.600 is left as drilled (19/32 = .5938, inside ±.010), so the boring bars cut only the taper, the Ø1.200 and the floor.</li><li>Optional stop (M01) between tools.</li></ul>
+  <h3>Program review</h3><p>What I found and fixed in my earlier version:</p><ul><li>Corrected the model's bore depth from 1.51 to 1.30 to match the course drawing.</li><li>Removed a crash risk: there was no retract after the G74 center drill before the next tool change.</li><li>Deleted a 1/2 drill and a second center drill that cut only air.</li><li>Added pecking to the deep drill.</li><li>Stopped the boring bars from being asked to enter the Ø.594 hole.</li><li>Added inch units (G20) to the safety line.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-taper.jpg" target="_blank" rel="noopener"><img src="img/dwg-taper.jpg" alt="Drawing RS-2003" loading="lazy"></a><figcaption><span class="fn">RS-2003 Rev A</span>My drawing: Section A-A, toleranced to ASME Y14.5-2018. Circular runout replaces concentricity, which the 2018 standard removed. Click to open full size. <a href="pdf/RS-2003-taper.pdf" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
     <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-taper.mp4" poster="img/cam-taper-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Face and turn the 4° taper, center drill, peck drill 19/32 and 1-3/16, bore the 8° taper and Ø1.200, cut off.</figcaption></figure>
     <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 249 lines</span><a href="prog/od-id-taper.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O0001
-G00 G18 G40 G80 G97 G99
+G00 G18 G20 G40 G80 G97 G99
 
 N1 ( Face Rough1 )
 G54
@@ -2318,63 +2299,61 @@ M30
 
 <template id="d-clamp-end" data-title="C-Clamp End">
   <div class="dgrid"><div class="dtext">
-    <dl class="meta"><div><dt>Machine</dt><dd>Haas CNC lathe</dd></div><div><dt>Material</dt><dd>Brass</dd></div><div><dt>Program</dt><dd>7 operations, one setup</dd></div><div><dt>Spindle</dt><dd>Max 3,000 RPM</dd></div></dl>
+    <dl class="meta"><div><dt>Machine</dt><dd>Haas CNC lathe</dd></div><div><dt>Material</dt><dd>Brass</dd></div><div><dt>Program</dt><dd>7 operations, one setup</dd></div><div><dt>Spindle</dt><dd>1,800 RPM; cut-off 1,200 RPM</dd></div></dl>
     <h3>What the part is</h3><p>The turned end of the C-clamp assembly: Ø.630 brass, .380 in long, half straight diameter and half 45° cone, with a Ø.189–.195 through hole and a Ø.25 counterbore .19 deep in the flat face. The hole is datum A, and the counterbore is held in position to it within Ø.010.</p>
     <h3>My CAM program</h3><ol><li>Face the end: rough with the 80° insert, finish with the 55°.</li><li>Rough the neck behind the part with the 0.118 in blade, then use the same blade for the finish pass on the Ø.630 diameter and the 45° cone.</li><li>Center drill, peck drill the hole with a #10 drill, then plunge a 1/4 in end mill on center for the Ø.25 counterbore, .19 deep.</li><li>Cut off at the small end of the cone.</li></ol>
     <h3>Tools</h3><ul class="tools"><li>T01 · CNMG 431 80° holder</li><li>T03 · DNMG 431 55° holder</li><li>T10 · 0.118 in cut-off blade</li><li>T05 · #3 60° center drill</li><li>T06 · #10 screw-machine drill</li><li>T07 · 1/4 in carbide 2-flute end mill</li></ul>
-  <h3>Machine and programming techniques</h3><ul><li>Haas CNC lathe, one setup in the chuck, work offset G54, XZ plane (G18).</li><li>Program built in SolidWorks CAM and posted to Haas G-code.</li><li>Constant surface speed (G96, capped by G50 at 3,000 RPM) for roughing and cut-off; fixed 1,800 RPM (G97) for finishing, grooving and drilling; feed per revolution (G99).</li><li>The hole is peck drilled in .100 in steps with a full retract after each peck to clear the chips.</li><li>One blade does the grooving, the finish profile and the cut-off, which keeps the cone and the diameter on the same tool and cuts tool changes.</li><li>Coolant on (M08) and an optional stop (M01) after each tool so the part can be checked.</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Haas CNC lathe, one setup in the chuck, work offset G54, XZ plane (G18).</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_ST20 lathe post; inch units (G20) added to the safety line.</li><li>Program zero (Z0) on the finished front face, set from a model vertex so it stays right if the stock length changes. The face finishes at Z0 and the cut-off at Z-.498 leaves the .380 length.</li><li>Fixed spindle speed (G97) for every tool: 1,800 RPM, 1,200 RPM for the cut-off; feed per revolution (G99).</li><li>The hole is peck drilled in .100 in steps with a full retract after each peck to clear the chips.</li><li>One blade does the grooving, the finish profile and the cut-off, which keeps the cone and the diameter on the same tool and cuts tool changes.</li><li>Coolant on (M08) and an optional stop (M01) after each tool so the part can be checked.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-clamp-end.jpg" target="_blank" rel="noopener"><img src="img/dwg-clamp-end.jpg" alt="Drawing RS-2004" loading="lazy"></a><figcaption><span class="fn">RS-2004 Rev B</span>My drawing, made from the SolidWorks model the part was machined to. Click to open full size. <a href="pdf/RS-2004-clamp-end.pdf" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
     <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-clamp-end.mp4" poster="img/cam-clamp-end-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Face, profile the cone with the grooving blade, drill, cut off.</figcaption></figure>
-    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 191 lines</span><a href="prog/c-clamp-end.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 186 lines</span><a href="prog/c-clamp-end.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O0001
-G00 G18 G40 G80 G97 G99
+G00 G18 G20 G40 G80 G97 G99
 
 N1 ( Face Rough1 )
 G54
 T0101 (CNMG 431 80DEG SQR HOLDER)
-G97 S1000 M03
-G99 G18 G00 Z3.0971
+G97 S1800 M03
+G99 G18 G00 Z.2171
 M08
-G50 S3000
-G96 S1800
 X.962
-G01 X.7479 Z2.99 F.0161
+G01 X.7479 Z.11 F.0161
 X-.0314
-X-.0455 Z2.9971
-G00 Z3.0971
+X-.0455 Z.1171
+G00 Z.2171
 X.7641
-Z2.8971
-G01 X.75 Z2.89
+Z.0171
+G01 X.75 Z.01
 X-.0314
-X-.0455 Z2.8971
-G00 Z3.0843
-Z2.9971
+X-.0455 Z.0171
+G00 Z.2043
+Z.1171
 X.9141
-G01 X.7 Z2.89 F.0161
-Z2.6743
-G03 X.6992 Z2.6681 R.0507
-G01 X.6681 Z2.5414
-Z2.5093
+G01 X.7 Z.01 F.0161
+Z-.2057
+G03 X.6992 Z-.2119 R.0507
+G01 X.6681 Z-.3386
+Z-.3707
 X.75
-X.7641 Z2.5164
+X.7641 Z-.3636
 X.7941
 G00 X.9641
-Z2.5414
+Z-.3386
 X.7125
 G01 X.6681
-X.6602 Z2.5093
+X.6602 Z-.3707
 X.6681
-X.6823 Z2.5164
+X.6823 Z-.3636
 G00 X.7837
-Z2.8971
+Z.0171
 X.6641
-G01 X.65 Z2.89
-Z2.6743
-G03 X.6496 Z2.6712 R.0257
-G01 X.6037 Z2.4843
+G01 X.65 Z.01
+Z-.2057
+G03 X.6496 Z-.2088 R.0257
+G01 X.6037 Z-.3957
 X.7186
-X.7327 Z2.4914
+X.7327 Z-.3886
 G00 X.9327
 X20. Z5. M09
 M01
@@ -2383,12 +2362,12 @@ N2 ( Face Finish1 )
 G54
 T0303 (DNMG 431 55DEG SQR HOLDER)
 G97 S1800 M03
-G99 G18 G00 Z2.9871
+G99 G18 G00 Z.1071
 M08
 X.8327
-G01 X.6186 Z2.88 F.005
+G01 X.6186 Z0 F.005
 X-.0314
-X-.0455 Z2.8871
+X-.0455 Z.0071
 G00 X20. Z5. M09
 M01
 
@@ -2396,56 +2375,55 @@ N3 ( Groove Rough2 )
 G54
 T1010 (0.118W CUT-OFF BLADE)
 G97 S1800 M03
-G99 G18 G00 Z3.0534
+G99 G18 G00 Z.1734
 M08
 X1.15
-G01 X.95 Z2.9534 F.0025
+G01 X.95 Z.0734 F.0025
 X.65
 G00 X.95
-Z2.9068
+Z.0268
 G01 X.65
 G00 X.95
-Z2.8602
+Z-.0198
 G01 X.65
 G00 X.95
-Z2.8136
+Z-.0664
 G01 X.65
 G00 X.95
-Z2.7671
+Z-.1129
 G01 X.65
 G00 X.95
-Z2.7205
+Z-.1595
 G01 X.65
 G00 X.95
-Z2.6739
+Z-.2061
 G01 X.65
 G00 X.95
-Z2.6273
+Z-.2527
 G01 X.65
 G00 X.95
-Z2.5807
+Z-.2993
 G01 X.65
 G00 X.95
-Z2.5341
+Z-.3459
 G01 X.5731
 G00 X.95
-Z2.4875
+Z-.3925
 G01 X.48
 G00 X.95
-Z2.4409
+Z-.4391
 G01 X.3868
 G00 X.95
-Z2.3943
+Z-.4857
 G01 X.2936
 X.95
-G00 X20. Z5.
-Z2.9281
+G00 Z.1681
 X.8441
-G01 X.63 Z2.821 F.0036
-Z2.5767
-X.2453 Z2.3843
+G01 X.63 Z.061 F.0036
+Z-.3033
+X.2453 Z-.4957
 X.75
-X.7641 Z2.3914
+X.7641 Z-.4886
 G00 X.9641
 X20. Z5. M09
 M01
@@ -2454,11 +2432,11 @@ N4 ( Center Drill1 )
 G54
 T0505 (#3 60DEG HSS CENTERDRILL)
 G97 S1800 M03
-G99 G18 G00 Z2.98
+G99 G18 G00 Z.22
 M08
 X0
-G01 Z2.78 F.0024
-G00 Z2.98
+G01 Z-.1 F.0024
+G00 Z.22
 X20. Z5. M09
 M01
 
@@ -2466,23 +2444,23 @@ N5 ( Drill1 )
 G54
 T0606 (#10 SCREW MACH DRILL)
 G97 S1800 M03
-G99 G18 G00 Z2.98
+G99 G18 G00 Z.1
 M08
 X0
-G01 Z2.78 F.0036
-G00 Z2.98
-Z2.88
-G01 Z2.68
-G00 Z2.98
-Z2.78
-G01 Z2.58
-G00 Z2.98
-Z2.68
-G01 Z2.48
-G00 Z2.98
-Z2.58
-G01 Z2.42
-G00 Z2.98
+G01 Z-.1 F.0036
+G00 Z.1
+Z0
+G01 Z-.2
+G00 Z.1
+Z-.1
+G01 Z-.3
+G00 Z.1
+Z-.2
+G01 Z-.4
+G00 Z.1
+Z-.3
+G01 Z-.46
+G00 Z.1
 X20. Z5. M09
 M01
 
@@ -2490,24 +2468,22 @@ N6 ( Drill2 )
 G54
 T0707 (1/4 EM CRB 2FL 3/4  LOC)
 G97 S1800 M03
-G99 G18 G00 Z2.98
+G99 G18 G00 Z.1
 M08
 X0
-G01 Z2.69 F.006
-G00 Z2.98
+G01 Z-.19 F.006
+G00 Z.1
 X20. Z5. M09
 M01
 
 N7 ( Cut Off1 )
 G54
 T1010 (0.118W CUT-OFF BLADE)
-G97 S1000 M03
-G99 G18 G00 Z2.482
+G97 S1200 M03
+G99 G18 G00 Z-.398
 M08
-G50 S3000
-G96 S1037
 X.666
-G01 Z2.382 F.0036
+G01 Z-.498 F.0036
 X.074
 G00 X.65
 X20. Z5. M09
@@ -2526,13 +2502,12 @@ M30
     <h3>What the part is</h3><p>A 0.900 in cube with Ø0.248 in reamed holes on two faces.</p>
     <h3>My CAM program</h3><ol><li>Setup 1: square the block with the end mill; spot, drill and ream the first hole; then the second.</li><li>Setup 2: flip the part and finish the last face to size.</li></ol>
     <h3>Tools</h3><ul class="tools"><li>T01 · 3/4 in carbide end mill, 2 flute</li><li>T03 · 1/4 in 90° spot drill</li><li>T04 · 6.1 mm drill</li><li>T05 · 0.2480 in reamer</li></ul>
-  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill (TM-1, Mini Mill or VF-2), part held in a vise on parallels.</li><li>Program built in SolidWorks CAM and posted to Haas G-code, one program per setup.</li><li>A separate work offset for each setup: G54 for Setup 1, G55 for the flipped part in Setup 2.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 spot drill with dwell, G81 drill, G85 ream (feeds in and out for a clean bore); G98 returns to the start plane between holes.</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill (TM-1, Mini Mill or VF-2), part held in a vise on parallels.</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_VF3 mill post, one program per setup.</li><li>One work offset per part orientation: G54 to square the block, G56 and G57 for the faces of the two holes, G55 for the flipped part in Setup 2.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 spot drill; G83 peck drill in .100 in pecks, since each hole is about 4×D deep; G85 ream (feeds in and out for a clean bore); G98 returns to the start plane between holes.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-cube.jpg?v=2" target="_blank" rel="noopener"><img src="img/dwg-cube.jpg?v=2" alt="Drawing RS-2005" loading="lazy"></a><figcaption><span class="fn">RS-2005 Rev A</span>My drawing, made from the SolidWorks model the part was machined to. Click to open full size. <a href="pdf/RS-2005-cube.pdf?v=2" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
     <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-cube.mp4" poster="img/cam-cube-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Square the block, then spot, drill and ream on two faces.</figcaption></figure>
-    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Setup 1 · 137 lines</span><a href="prog/reamed-cube-setup1.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Setup 1 · 136 lines</span><a href="prog/reamed-cube-setup1.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O00001
-(SPEEDS CHECKED FOR 6061 ALUMINUM - MAX 4000 RPM - TM-1 / MINI MILL / VF-2)
 N5 G20 G17 G40 G80 G90
 N10 T01 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
 N15 G54 G90 G94
@@ -2617,7 +2592,7 @@ N405 G00 Z.1
 N410 Z10. M09
 N415 G00 G90 G53 G49 H0 Z0 M05
 N420 T03 M06 (1/4 X 90DEG CBT SPOT DRILL)
-N425 G54 G90 G94
+N425 G56 G90 G94
 N430 S4000 M03
 N435 G90 X-.5 Y.5
 N440 G43 H03 Z1. M08
@@ -2625,15 +2600,15 @@ N445 G98 G82 Z-.08 R.05 P00 F14.4275
 N450 G80 Z1. M09
 N455 G00 G90 G53 G49 H0 Z0 M05
 N460 T04 M06 (6.1MM SCREW MACH DRILL)
-N465 G54 G90 G94
+N465 G56 G90 G94
 N470 S4000 M03
 N475 G90
 N480 G43 H04 Z1. M08
-N485 G98 G81 Z-.9997 R.05 F14.4202
+N485 G98 G83 Z-.9997 Q.1 R.05 F14.4202
 N490 G80 Z1. M09
 N495 G00 G90 G53 G49 H0 Z0 M05
 N500 T05 M06 (0.2480 HSS REAMER)
-N505 G54 G90 G94
+N505 G56 G90 G94
 N510 S2000 M03
 N515 G90
 N520 G43 H05 Z1. M08
@@ -2641,30 +2616,30 @@ N525 G98 G85 Z-.96 R.05 F10.4017
 N530 G80 Z10. M09
 N535 G00 G90 G53 G49 H0 Z0 M05
 N540 T03 M06 (1/4 X 90DEG CBT SPOT DRILL)
-N545 G54 G90 G94
+N545 G57 G90 G94
 N550 S4000 M03
-N555 G90 Y.5131
+N555 G90 X-.5 Y.5131
 N560 G43 H03 Z2. M08
 N565 G98 G82 Z.92 R1.05 P00 F14.4275
 N570 G80 Z2. M09
 N575 G00 G90 G53 G49 H0 Z0 M05
 N580 T04 M06 (6.1MM SCREW MACH DRILL)
-N585 G54 G90 G94
+N585 G57 G90 G94
 N590 S4000 M03
 N595 G90
 N600 G43 H04 Z2. M08
-N605 G98 G81 Z.0003 R1.05 F14.4202
+N605 G98 G83 Z0 Q.1 R1.05 F14.4202
 N610 G80 Z2. M09
 N615 G00 G90 G53 G49 H0 Z0 M05
 N620 T05 M06 (0.2480 HSS REAMER)
-N625 G54 G90 G94
+N625 G57 G90 G94
 N630 S2000 M03
 N635 G90
 N640 G43 H05 Z2. M08
 N645 G98 G85 Z.04 R1.05 F10.4017
 N650 G80 Z2. M09
 N655 G00 G90 G53 G49 H0 Z0 M05
-N660 G54 X0 Y0
+N660 G57 X0 Y0
 N665 M30
 %</pre></div><div class="prog"><div class="prog-head"><span>Setup 2 · 89 lines</span><a href="prog/reamed-cube-setup2.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O00001
@@ -2762,14 +2737,14 @@ N425 M30
   <div class="dgrid"><div class="dtext">
     <dl class="meta"><div><dt>Machines</dt><dd>Haas TM-1, Mini Mill or VF-2</dd></div><div><dt>Material</dt><dd>6061 aluminum</dd></div><div><dt>Setups</dt><dd>2</dd></div><div><dt>Spindle</dt><dd>Max 4,000 RPM</dd></div></dl>
     <h3>What the part is</h3><p>A stepped bar with two reamed Ø0.250 in holes.</p>
-    <h3>My CAM program</h3><ol><li>Setup 1: mill the steps; center drill, drill and ream the hole.</li><li>Setup 2: flip and finish the bar to size.</li></ol>
+    <h3>My CAM program</h3><ol><li>Setup 1: face the top and profile the outline .600 deep; center drill, drill and ream the two holes.</li><li>Setup 2: flip, face the bar to size and mill the three steps.</li></ol>
     <h3>Tools</h3><ul class="tools"><li>T04 · 3/4 in carbide end mill, 2 flute</li><li>T05 · #3 60° center drill</li><li>T24 · letter B drill</li><li>T23 · 0.2500 in reamer</li></ul>
-  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill (TM-1, Mini Mill or VF-2), part held in a vise on parallels.</li><li>Program built in SolidWorks CAM and posted to Haas G-code, one program per setup, both on work offset G54.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 center drill with a 1-second dwell, G81 drill, G85 ream; G98 returns to the start plane.</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill (TM-1, Mini Mill or VF-2), part held in a vise on parallels.</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_VF3 mill post, one program per setup: work offset G54 for Setup 1, G55 for the flipped part in Setup 2.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 center drill with a 1-second dwell, G81 drill, G85 ream; G98 returns to the start plane.</li></ul>
+  <h3>Program review</h3><p>Changes in the current version:</p><ul><li>Step walls corrected to 2.000, 1.500 and 1.000. The facing passes had overhung each wall by .075, a 10% side offset of the Ø.750 end mill, so every wall sat .075 short.</li><li>Outline profile taken to .600 deep (it stopped at .500).</li><li>Setup 2 on its own work offset, G55; both setups had used G54.</li><li>Setup 2 stock set to the bar left after Setup 1, so the flipped side is faced to size in passes of about .05 instead of one pass at Z0.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-step-bar.jpg?v=2" target="_blank" rel="noopener"><img src="img/dwg-step-bar.jpg?v=2" alt="Drawing RS-2006" loading="lazy"></a><figcaption><span class="fn">RS-2006 Rev A</span>My drawing, made from the SolidWorks model the part was machined to. Click to open full size. <a href="pdf/RS-2006-step-bar.pdf?v=2" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
-    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Setup 1 · 124 lines</span><a href="prog/milled-step-bar-setup1.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Setup 1 · 123 lines</span><a href="prog/milled-step-bar-setup1.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O00001
-(SPEEDS CHECKED FOR 6061 ALUMINUM - MAX 4000 RPM - TM-1 / MINI MILL / VF-2)
 N5 G20 G17 G40 G80 G90
 N10 T04 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
 N15 G54 G90 G94
@@ -2777,8 +2752,8 @@ N20 S4000 M03
 N25 G00 G90 X-.8875 Y1.725
 N30 G43 H04 Z.25 M08
 N35 G01 Z.1 F2.3447
-N40 X-.1 F99.6083
-N45 X2.6 F132.811
+N40 X-.1 F99.6
+N45 X2.6 F132.8
 N50 X3.0125
 N55 G02 Y1.2417 I0 J-.2417
 N60 G01 X2.6
@@ -2791,13 +2766,13 @@ N90 X3.0125
 N95 G02 Y.275 I0 J-.2417
 N100 G01 X2.6
 N105 X-.1
-N110 X-.8875 F99.6083
+N110 X-.8875 F99.6
 N115 G00 Z.25
 N120 G90 G54 X-.8875 Y1.725
 N125 Z.2
 N130 G01 Z.05 F2.3447
-N135 X-.1 F99.6083
-N140 X2.6 F132.811
+N135 X-.1 F99.6
+N140 X2.6 F132.8
 N145 X3.0125
 N150 G02 Y1.2417 I0 J-.2417
 N155 G01 X2.6
@@ -2810,13 +2785,13 @@ N185 X3.0125
 N190 G02 Y.275 I0 J-.2417
 N195 G01 X2.6
 N200 X-.1
-N205 X-.8875 F99.6083
+N205 X-.8875 F99.6
 N210 G00 Z.25
 N215 G90 G54 X-.8875 Y1.725
 N220 Z.15
 N225 G01 Z0 F2.3447
-N230 X-.1 F99.6083
-N235 X2.6 F132.811
+N230 X-.1 F99.6
+N235 X2.6 F132.8
 N240 X3.0125
 N245 G02 Y1.2417 I0 J-.2417
 N250 G01 X2.6
@@ -2829,7 +2804,7 @@ N280 X3.0125
 N285 G02 Y.275 I0 J-.2417
 N290 G01 X2.6
 N295 X-.1
-N300 X-.8875 F99.6083
+N300 X-.8875 F99.6
 N305 G00 Z.25
 N310 Z1.15
 N315 S3677
@@ -2848,7 +2823,7 @@ N375 G40 G01 X.8837 Y-.6727
 N380 G00 Z.25
 N385 G90 G54 X1.6163 Y-.6727
 N390 Z-.275
-N395 G01 Z-.5 F4.0448
+N395 G01 Z-.6 F4.0448
 N400 G90 G41 X1.3405 Y-.397 D04 F12.1345
 N405 G03 X1.2875 Y-.375 I-.053 J-.053
 N410 G01 X-.375 F16.1793
@@ -2890,144 +2865,503 @@ N585 G80 Z1.15 M09
 N590 G00 G90 G53 G49 H0 Z0 M05
 N595 G54 X0 Y0
 N600 M30
-%</pre></div><div class="prog"><div class="prog-head"><span>Setup 2 · 139 lines</span><a href="prog/milled-step-bar-setup2.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+%</pre></div><div class="prog"><div class="prog-head"><span>Setup 2 · 498 lines</span><a href="prog/milled-step-bar-setup2.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O00001
-(SPEEDS CHECKED FOR 6061 ALUMINUM - MAX 4000 RPM - TM-1 / MINI MILL / VF-2)
 N5 G20 G17 G40 G80 G90
 N10 T04 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
-N15 G54 G90 G94
+N15 G55 G90 G94
 N20 S4000 M03
-N25 G00 G90 X-.8875 Y-.275
-N30 G43 H04 Z.15 M08
-N35 G01 Z0 F2.3447
-N40 X-.1 F99.6083
-N45 X2.6 F132.811
+N25 G00 G90 X-.8875 Y-.3
+N30 G43 H04 Z.59 M08
+N35 G01 Z.44 F2.3447
+N40 X-.1 F99.6
+N45 X2.6 F132.8
 N50 X3.0125
-N55 G02 Y-.7583 I0 J-.2417
+N55 G02 Y-.7667 I0 J-.2333
 N60 G01 X2.6
 N65 X-.1
 N70 X-.5125
-N75 G03 Y-1.2417 I0 J-.2417
+N75 G03 Y-1.2333 I0 J-.2333
 N80 G01 X-.1
 N85 X2.6
 N90 X3.0125
-N95 G02 Y-1.725 I0 J-.2417
+N95 G02 Y-1.7 I0 J-.2333
 N100 G01 X2.6
 N105 X-.1
-N110 X-.8875 F99.6083
-N115 G00 Z.15
-N120 Z1.05
-N125 G90 G54 X2.3 Y-2.7875
-N130 Z.15
-N135 G01 Z0 F2.3447
-N140 Y-2. F99.6083
-N145 Y0 F132.811
-N150 Y.7875 F99.6083
-N155 G00 Z.15
-N160 G90 G54 X2.3 Y-2.7875
-N165 Z.1
-N170 G01 Z-.05 F2.3447
-N175 Y-2. F99.6083
-N180 Y0 F132.811
-N185 Y.7875 F99.6083
-N190 G00 Z.15
-N195 G90 G54 X2.3 Y-2.7875
-N200 Z.05
-N205 G01 Z-.1 F2.3447
-N210 Y-2. F99.6083
-N215 Y0 F132.811
-N220 Y.7875 F99.6083
-N225 G00 Z.15
-N230 G90 G54 X2.3 Y-2.7875
-N235 Z0
-N240 G01 Z-.15 F2.3447
-N245 Y-2. F99.6083
-N250 Y0 F132.811
-N255 Y.7875 F99.6083
-N260 G00 Z.15
-N265 G90 G54 X2.3 Y-2.7875
-N270 Z-.05
-N275 G01 Z-.2 F2.3447
-N280 Y-2. F99.6083
-N285 Y0 F132.811
-N290 Y.7875 F99.6083
-N295 G00 Z.15
-N300 G90 G54 X2.3 Y-2.7875
-N305 Z-.1
-N310 G01 Z-.25 F2.3447
-N315 Y-2. F99.6083
-N320 Y0 F132.811
-N325 Y.7875 F99.6083
-N330 G00 Z.15
-N335 G90 G54 X2.3 Y-2.7875
-N340 Z-.15
-N345 G01 Z-.3 F2.3447
-N350 Y-2. F99.6083
-N355 Y0 F132.811
-N360 Y.7875 F99.6083
-N365 G00 Z.15
-N370 Z1.05
-N375 G90 G54 X1.8 Y-2.7875
-N380 Z.15
-N385 G01 Z0 F2.3447
-N390 Y-2. F99.6083
-N395 Y0 F132.811
-N400 Y.7875 F99.6083
-N405 G00 Z.15
-N410 G90 G54 X1.8 Y-2.7875
-N415 Z.1
-N420 G01 Z-.05 F2.3447
-N425 Y-2. F99.6083
-N430 Y0 F132.811
-N435 Y.7875 F99.6083
-N440 G00 Z.15
-N445 G90 G54 X1.8 Y-2.7875
-N450 Z.05
-N455 G01 Z-.1 F2.3447
-N460 Y-2. F99.6083
-N465 Y0 F132.811
-N470 Y.7875 F99.6083
-N475 G00 Z.15
-N480 G90 G54 X1.8 Y-2.7875
-N485 Z0
-N490 G01 Z-.15 F2.3447
-N495 Y-2. F99.6083
-N500 Y0 F132.811
-N505 Y.7875 F99.6083
-N510 G00 Z.15
-N515 G90 G54 X1.8 Y-2.7875
-N520 Z-.05
-N525 G01 Z-.2 F2.3447
-N530 Y-2. F99.6083
-N535 Y0 F132.811
-N540 Y.7875 F99.6083
-N545 G00 Z.15
-N550 Z1.05
-N555 G90 G54 X1.3 Y-2.7875
-N560 Z.15
-N565 G01 Z0 F2.3447
-N570 Y-2. F99.6083
-N575 Y0 F132.811
-N580 Y.7875 F99.6083
-N585 G00 Z.15
-N590 G90 G54 X1.3 Y-2.7875
-N595 Z.1
-N600 G01 Z-.05 F2.3447
-N605 Y-2. F99.6083
-N610 Y0 F132.811
-N615 Y.7875 F99.6083
-N620 G00 Z.15
-N625 G90 G54 X1.3 Y-2.7875
-N630 Z.05
-N635 G01 Z-.1 F2.3447
-N640 Y-2. F99.6083
-N645 Y0 F132.811
-N650 Y.7875 F99.6083
-N655 G00 Z.15
-N660 Z1.05 M09
-N665 G00 G90 G53 G49 H0 Z0 M05
-N670 G54 X0 Y0
-N675 M30
+N110 X-.8875 F99.6
+N115 G00 Z.59
+N120 G90 G55 X-.8875 Y-.3
+N125 Z.54
+N130 G01 Z.3911 F2.3447
+N135 X-.1 F99.6
+N140 X2.6 F132.8
+N145 X3.0125
+N150 G02 Y-.7667 I0 J-.2333
+N155 G01 X2.6
+N160 X-.1
+N165 X-.5125
+N170 G03 Y-1.2333 I0 J-.2333
+N175 G01 X-.1
+N180 X2.6
+N185 X3.0125
+N190 G02 Y-1.7 I0 J-.2333
+N195 G01 X2.6
+N200 X-.1
+N205 X-.8875 F99.6
+N210 G00 Z.59
+N215 G90 G55 X-.8875 Y-.3
+N220 Z.4911
+N225 G01 Z.3422 F2.3447
+N230 X-.1 F99.6
+N235 X2.6 F132.8
+N240 X3.0125
+N245 G02 Y-.7667 I0 J-.2333
+N250 G01 X2.6
+N255 X-.1
+N260 X-.5125
+N265 G03 Y-1.2333 I0 J-.2333
+N270 G01 X-.1
+N275 X2.6
+N280 X3.0125
+N285 G02 Y-1.7 I0 J-.2333
+N290 G01 X2.6
+N295 X-.1
+N300 X-.8875 F99.6
+N305 G00 Z.59
+N310 G90 G55 X-.8875 Y-.3
+N315 Z.4422
+N320 G01 Z.2933 F2.3447
+N325 X-.1 F99.6
+N330 X2.6 F132.8
+N335 X3.0125
+N340 G02 Y-.7667 I0 J-.2333
+N345 G01 X2.6
+N350 X-.1
+N355 X-.5125
+N360 G03 Y-1.2333 I0 J-.2333
+N365 G01 X-.1
+N370 X2.6
+N375 X3.0125
+N380 G02 Y-1.7 I0 J-.2333
+N385 G01 X2.6
+N390 X-.1
+N395 X-.8875 F99.6
+N400 G00 Z.59
+N405 G90 G55 X-.8875 Y-.3
+N410 Z.3933
+N415 G01 Z.2444 F2.3447
+N420 X-.1 F99.6
+N425 X2.6 F132.8
+N430 X3.0125
+N435 G02 Y-.7667 I0 J-.2333
+N440 G01 X2.6
+N445 X-.1
+N450 X-.5125
+N455 G03 Y-1.2333 I0 J-.2333
+N460 G01 X-.1
+N465 X2.6
+N470 X3.0125
+N475 G02 Y-1.7 I0 J-.2333
+N480 G01 X2.6
+N485 X-.1
+N490 X-.8875 F99.6
+N495 G00 Z.59
+N500 G90 G55 X-.8875 Y-.3
+N505 Z.3444
+N510 G01 Z.1956 F2.3447
+N515 X-.1 F99.6
+N520 X2.6 F132.8
+N525 X3.0125
+N530 G02 Y-.7667 I0 J-.2333
+N535 G01 X2.6
+N540 X-.1
+N545 X-.5125
+N550 G03 Y-1.2333 I0 J-.2333
+N555 G01 X-.1
+N560 X2.6
+N565 X3.0125
+N570 G02 Y-1.7 I0 J-.2333
+N575 G01 X2.6
+N580 X-.1
+N585 X-.8875 F99.6
+N590 G00 Z.59
+N595 G90 G55 X-.8875 Y-.3
+N600 Z.2956
+N605 G01 Z.1467 F2.3447
+N610 X-.1 F99.6
+N615 X2.6 F132.8
+N620 X3.0125
+N625 G02 Y-.7667 I0 J-.2333
+N630 G01 X2.6
+N635 X-.1
+N640 X-.5125
+N645 G03 Y-1.2333 I0 J-.2333
+N650 G01 X-.1
+N655 X2.6
+N660 X3.0125
+N665 G02 Y-1.7 I0 J-.2333
+N670 G01 X2.6
+N675 X-.1
+N680 X-.8875 F99.6
+N685 G00 Z.59
+N690 G90 G55 X-.8875 Y-.3
+N695 Z.2467
+N700 G01 Z.0978 F2.3447
+N705 X-.1 F99.6
+N710 X2.6 F132.8
+N715 X3.0125
+N720 G02 Y-.7667 I0 J-.2333
+N725 G01 X2.6
+N730 X-.1
+N735 X-.5125
+N740 G03 Y-1.2333 I0 J-.2333
+N745 G01 X-.1
+N750 X2.6
+N755 X3.0125
+N760 G02 Y-1.7 I0 J-.2333
+N765 G01 X2.6
+N770 X-.1
+N775 X-.8875 F99.6
+N780 G00 Z.59
+N785 G90 G55 X-.8875 Y-.3
+N790 Z.1978
+N795 G01 Z.0489 F2.3447
+N800 X-.1 F99.6
+N805 X2.6 F132.8
+N810 X3.0125
+N815 G02 Y-.7667 I0 J-.2333
+N820 G01 X2.6
+N825 X-.1
+N830 X-.5125
+N835 G03 Y-1.2333 I0 J-.2333
+N840 G01 X-.1
+N845 X2.6
+N850 X3.0125
+N855 G02 Y-1.7 I0 J-.2333
+N860 G01 X2.6
+N865 X-.1
+N870 X-.8875 F99.6
+N875 G00 Z.59
+N880 G90 G55 X-.8875 Y-.3
+N885 Z.1489
+N890 G01 Z0 F2.3447
+N895 X-.1 F99.6
+N900 X2.6 F132.8
+N905 X3.0125
+N910 G02 Y-.7667 I0 J-.2333
+N915 G01 X2.6
+N920 X-.1
+N925 X-.5125
+N930 G03 Y-1.2333 I0 J-.2333
+N935 G01 X-.1
+N940 X2.6
+N945 X3.0125
+N950 G02 Y-1.7 I0 J-.2333
+N955 G01 X2.6
+N960 X-.1
+N965 X-.8875 F99.6
+N970 G00 Z.59
+N975 Z1.49
+N980 G90 G55 X2.375 Y-2.7875
+N985 Z.59
+N990 G01 Z.44 F2.3447
+N995 Y-2. F99.6
+N1000 Y0 F132.8
+N1005 Y.7875 F99.6
+N1010 G00 Z.59
+N1015 G90 G55 X2.375 Y-2.7875
+N1020 Z.54
+N1025 G01 Z.3907 F2.3447
+N1030 Y-2. F99.6
+N1035 Y0 F132.8
+N1040 Y.7875 F99.6
+N1045 G00 Z.59
+N1050 G90 G55 X2.375 Y-2.7875
+N1055 Z.4907
+N1060 G01 Z.3413 F2.3447
+N1065 Y-2. F99.6
+N1070 Y0 F132.8
+N1075 Y.7875 F99.6
+N1080 G00 Z.59
+N1085 G90 G55 X2.375 Y-2.7875
+N1090 Z.4413
+N1095 G01 Z.292 F2.3447
+N1100 Y-2. F99.6
+N1105 Y0 F132.8
+N1110 Y.7875 F99.6
+N1115 G00 Z.59
+N1120 G90 G55 X2.375 Y-2.7875
+N1125 Z.392
+N1130 G01 Z.2427 F2.3447
+N1135 Y-2. F99.6
+N1140 Y0 F132.8
+N1145 Y.7875 F99.6
+N1150 G00 Z.59
+N1155 G90 G55 X2.375 Y-2.7875
+N1160 Z.3427
+N1165 G01 Z.1933 F2.3447
+N1170 Y-2. F99.6
+N1175 Y0 F132.8
+N1180 Y.7875 F99.6
+N1185 G00 Z.59
+N1190 G90 G55 X2.375 Y-2.7875
+N1195 Z.2933
+N1200 G01 Z.144 F2.3447
+N1205 Y-2. F99.6
+N1210 Y0 F132.8
+N1215 Y.7875 F99.6
+N1220 G00 Z.59
+N1225 G90 G55 X2.375 Y-2.7875
+N1230 Z.244
+N1235 G01 Z.0947 F2.3447
+N1240 Y-2. F99.6
+N1245 Y0 F132.8
+N1250 Y.7875 F99.6
+N1255 G00 Z.59
+N1260 G90 G55 X2.375 Y-2.7875
+N1265 Z.1947
+N1270 G01 Z.0453 F2.3447
+N1275 Y-2. F99.6
+N1280 Y0 F132.8
+N1285 Y.7875 F99.6
+N1290 G00 Z.59
+N1295 G90 G55 X2.375 Y-2.7875
+N1300 Z.1453
+N1305 G01 Z-.004 F2.3447
+N1310 Y-2. F99.6
+N1315 Y0 F132.8
+N1320 Y.7875 F99.6
+N1325 G00 Z.59
+N1330 G90 G55 X2.375 Y-2.7875
+N1335 Z.096
+N1340 G01 Z-.0533 F2.3447
+N1345 Y-2. F99.6
+N1350 Y0 F132.8
+N1355 Y.7875 F99.6
+N1360 G00 Z.59
+N1365 G90 G55 X2.375 Y-2.7875
+N1370 Z.0467
+N1375 G01 Z-.1027 F2.3447
+N1380 Y-2. F99.6
+N1385 Y0 F132.8
+N1390 Y.7875 F99.6
+N1395 G00 Z.59
+N1400 G90 G55 X2.375 Y-2.7875
+N1405 Z-.0027
+N1410 G01 Z-.152 F2.3447
+N1415 Y-2. F99.6
+N1420 Y0 F132.8
+N1425 Y.7875 F99.6
+N1430 G00 Z.59
+N1435 G90 G55 X2.375 Y-2.7875
+N1440 Z-.052
+N1445 G01 Z-.2013 F2.3447
+N1450 Y-2. F99.6
+N1455 Y0 F132.8
+N1460 Y.7875 F99.6
+N1465 G00 Z.59
+N1470 G90 G55 X2.375 Y-2.7875
+N1475 Z-.1013
+N1480 G01 Z-.2507 F2.3447
+N1485 Y-2. F99.6
+N1490 Y0 F132.8
+N1495 Y.7875 F99.6
+N1500 G00 Z.59
+N1505 G90 G55 X2.375 Y-2.7875
+N1510 Z-.1507
+N1515 G01 Z-.3 F2.3447
+N1520 Y-2. F99.6
+N1525 Y0 F132.8
+N1530 Y.7875 F99.6
+N1535 G00 Z.59
+N1540 Z1.49
+N1545 G90 G55 X1.875 Y-2.7875
+N1550 Z.59
+N1555 G01 Z.44 F2.3447
+N1560 Y-2. F99.6
+N1565 Y0 F132.8
+N1570 Y.7875 F99.6
+N1575 G00 Z.59
+N1580 G90 G55 X1.875 Y-2.7875
+N1585 Z.54
+N1590 G01 Z.3908 F2.3447
+N1595 Y-2. F99.6
+N1600 Y0 F132.8
+N1605 Y.7875 F99.6
+N1610 G00 Z.59
+N1615 G90 G55 X1.875 Y-2.7875
+N1620 Z.4908
+N1625 G01 Z.3415 F2.3447
+N1630 Y-2. F99.6
+N1635 Y0 F132.8
+N1640 Y.7875 F99.6
+N1645 G00 Z.59
+N1650 G90 G55 X1.875 Y-2.7875
+N1655 Z.4415
+N1660 G01 Z.2923 F2.3447
+N1665 Y-2. F99.6
+N1670 Y0 F132.8
+N1675 Y.7875 F99.6
+N1680 G00 Z.59
+N1685 G90 G55 X1.875 Y-2.7875
+N1690 Z.3923
+N1695 G01 Z.2431 F2.3447
+N1700 Y-2. F99.6
+N1705 Y0 F132.8
+N1710 Y.7875 F99.6
+N1715 G00 Z.59
+N1720 G90 G55 X1.875 Y-2.7875
+N1725 Z.3431
+N1730 G01 Z.1938 F2.3447
+N1735 Y-2. F99.6
+N1740 Y0 F132.8
+N1745 Y.7875 F99.6
+N1750 G00 Z.59
+N1755 G90 G55 X1.875 Y-2.7875
+N1760 Z.2938
+N1765 G01 Z.1446 F2.3447
+N1770 Y-2. F99.6
+N1775 Y0 F132.8
+N1780 Y.7875 F99.6
+N1785 G00 Z.59
+N1790 G90 G55 X1.875 Y-2.7875
+N1795 Z.2446
+N1800 G01 Z.0954 F2.3447
+N1805 Y-2. F99.6
+N1810 Y0 F132.8
+N1815 Y.7875 F99.6
+N1820 G00 Z.59
+N1825 G90 G55 X1.875 Y-2.7875
+N1830 Z.1954
+N1835 G01 Z.0462 F2.3447
+N1840 Y-2. F99.6
+N1845 Y0 F132.8
+N1850 Y.7875 F99.6
+N1855 G00 Z.59
+N1860 G90 G55 X1.875 Y-2.7875
+N1865 Z.1462
+N1870 G01 Z-.0031 F2.3447
+N1875 Y-2. F99.6
+N1880 Y0 F132.8
+N1885 Y.7875 F99.6
+N1890 G00 Z.59
+N1895 G90 G55 X1.875 Y-2.7875
+N1900 Z.0969
+N1905 G01 Z-.0523 F2.3447
+N1910 Y-2. F99.6
+N1915 Y0 F132.8
+N1920 Y.7875 F99.6
+N1925 G00 Z.59
+N1930 G90 G55 X1.875 Y-2.7875
+N1935 Z.0477
+N1940 G01 Z-.1015 F2.3447
+N1945 Y-2. F99.6
+N1950 Y0 F132.8
+N1955 Y.7875 F99.6
+N1960 G00 Z.59
+N1965 G90 G55 X1.875 Y-2.7875
+N1970 Z-.0015
+N1975 G01 Z-.1508 F2.3447
+N1980 Y-2. F99.6
+N1985 Y0 F132.8
+N1990 Y.7875 F99.6
+N1995 G00 Z.59
+N2000 G90 G55 X1.875 Y-2.7875
+N2005 Z-.0508
+N2010 G01 Z-.2 F2.3447
+N2015 Y-2. F99.6
+N2020 Y0 F132.8
+N2025 Y.7875 F99.6
+N2030 G00 Z.59
+N2035 Z1.49
+N2040 G90 G55 X1.375 Y-2.7875
+N2045 Z.59
+N2050 G01 Z.44 F2.3447
+N2055 Y-2. F99.6
+N2060 Y0 F132.8
+N2065 Y.7875 F99.6
+N2070 G00 Z.59
+N2075 G90 G55 X1.375 Y-2.7875
+N2080 Z.54
+N2085 G01 Z.3909 F2.3447
+N2090 Y-2. F99.6
+N2095 Y0 F132.8
+N2100 Y.7875 F99.6
+N2105 G00 Z.59
+N2110 G90 G55 X1.375 Y-2.7875
+N2115 Z.4909
+N2120 G01 Z.3418 F2.3447
+N2125 Y-2. F99.6
+N2130 Y0 F132.8
+N2135 Y.7875 F99.6
+N2140 G00 Z.59
+N2145 G90 G55 X1.375 Y-2.7875
+N2150 Z.4418
+N2155 G01 Z.2927 F2.3447
+N2160 Y-2. F99.6
+N2165 Y0 F132.8
+N2170 Y.7875 F99.6
+N2175 G00 Z.59
+N2180 G90 G55 X1.375 Y-2.7875
+N2185 Z.3927
+N2190 G01 Z.2436 F2.3447
+N2195 Y-2. F99.6
+N2200 Y0 F132.8
+N2205 Y.7875 F99.6
+N2210 G00 Z.59
+N2215 G90 G55 X1.375 Y-2.7875
+N2220 Z.3436
+N2225 G01 Z.1945 F2.3447
+N2230 Y-2. F99.6
+N2235 Y0 F132.8
+N2240 Y.7875 F99.6
+N2245 G00 Z.59
+N2250 G90 G55 X1.375 Y-2.7875
+N2255 Z.2945
+N2260 G01 Z.1455 F2.3447
+N2265 Y-2. F99.6
+N2270 Y0 F132.8
+N2275 Y.7875 F99.6
+N2280 G00 Z.59
+N2285 G90 G55 X1.375 Y-2.7875
+N2290 Z.2455
+N2295 G01 Z.0964 F2.3447
+N2300 Y-2. F99.6
+N2305 Y0 F132.8
+N2310 Y.7875 F99.6
+N2315 G00 Z.59
+N2320 G90 G55 X1.375 Y-2.7875
+N2325 Z.1964
+N2330 G01 Z.0473 F2.3447
+N2335 Y-2. F99.6
+N2340 Y0 F132.8
+N2345 Y.7875 F99.6
+N2350 G00 Z.59
+N2355 G90 G55 X1.375 Y-2.7875
+N2360 Z.1473
+N2365 G01 Z-.0018 F2.3447
+N2370 Y-2. F99.6
+N2375 Y0 F132.8
+N2380 Y.7875 F99.6
+N2385 G00 Z.59
+N2390 G90 G55 X1.375 Y-2.7875
+N2395 Z.0982
+N2400 G01 Z-.0509 F2.3447
+N2405 Y-2. F99.6
+N2410 Y0 F132.8
+N2415 Y.7875 F99.6
+N2420 G00 Z.59
+N2425 G90 G55 X1.375 Y-2.7875
+N2430 Z.0491
+N2435 G01 Z-.1 F2.3447
+N2440 Y-2. F99.6
+N2445 Y0 F132.8
+N2450 Y.7875 F99.6
+N2455 G00 Z.59
+N2460 Z1.49 M09
+N2465 G00 G90 G53 G49 H0 Z0 M05
+N2470 G55 X0 Y0
+N2475 M30
 %</pre></div>
   </div></div>
 </template>

@@ -2,7 +2,7 @@
 
 Next action: None pending; change content in the private mock and rebuild.
 
-Last update: 2026-12-02, Claude Code.
+Last update: 2026-12-05, Claude Code.
 
 ## Status
 
@@ -64,6 +64,13 @@ Last update: 2026-12-02, Claude Code.
   been edited here by hand; the edit was moved into the mock and the site rebuilt.
   Local certificate copies that sat untracked in this folder were moved out of
   the repo.
+- 2026-12-05: SolidWorks CAM programs updated from the reviewed CAM files, built from
+  the mock: six `prog/*.nc` replaced (Face and Turn, OD & ID Taper, C-Clamp End,
+  Reamed Cube Setup 1, Milled Step Bar Setups 1 and 2; Reamed Cube Setup 2 was
+  unchanged). Panels updated: Haas posts (HAAS_ST20 lathe, HAAS_VF3 mill), fixed RPM
+  on Face and Turn and C-Clamp End, C-Clamp End program zero on the front face,
+  Reamed Cube offsets G54/G56/G57 and G83 peck drilling, Milled Step Bar setups
+  corrected and a program review added. Programs remain programmed and simulated only.
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 
