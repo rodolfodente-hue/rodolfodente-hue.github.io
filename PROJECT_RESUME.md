@@ -1,6 +1,6 @@
 # Project resume
 
-Next action: Update the Milled Step Bar to its one-program code once its Fix Sheet clears the MUST FIX; change content in the mock and rebuild.
+Next action: None pending; optionally drop "cut off" from the Face and Turn panel caption (its clip now ends at 7 s); change content in the mock and rebuild.
 
 Last update: 2026-12-07, Claude Code.
 
@@ -86,8 +86,10 @@ Last update: 2026-12-07, Claude Code.
   of 12, also a fourth home card), told as an engineering story with no Amazon link. Built
   from the mock.
 - 2026-12-07: Reamed Cube panel and card moved to the one-program code (three setups, M00 between
-  them, G54/G55/G56); `prog/reamed-cube.nc` replaces the two setup programs. Milled Step Bar not
-  changed (its Fix Sheet says MUST FIX). Built from the mock, tested locally.
+  them, G54/G55/G56); `prog/reamed-cube.nc` replaces the two setup programs. Milled Step Bar moved to its
+  one-program code the same evening (two setups, M00 before Setup 2, G54/G55, seven tools, CAM machine
+  time 10:37) after its Fix Sheet cleared the MUST FIX; `prog/milled-step-bar.nc` replaces its two
+  setup programs. Both built from the mock, tested locally.
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 

@@ -1316,7 +1316,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
       <article class="part" data-detail="d-taper"><img src="img/mfg-taper.jpg?v=2" alt="OD and ID Taper part model" loading="lazy"><div><span class="eyebrow">Lathe · Aluminum</span><h3>OD &amp; ID Taper</h3><p>Ø1.200 bore 1.300 deep, held to the OD with .005 circular runout. Program: 10 operations.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
       <article class="part" data-detail="d-clamp-end"><img src="img/mfg-clamp-end.jpg?v=2" alt="C-Clamp End part model" loading="lazy"><div><span class="eyebrow">Lathe · Brass</span><h3>C-Clamp End</h3><p>Ø.630 brass end with a 45° cone, a Ø.195 through hole and a Ø.25 counterbore. Program: 7 operations, from facing through drilling and cut-off, with the cone finished by the grooving blade.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
       <article class="part" data-detail="d-cube"><img src="img/mfg-cube.jpg?v=2" alt="Reamed Cube part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>Reamed Cube</h3><p>0.900 in cube with Ø0.248 reamed holes on two faces. One program, three setups: end mill, spot drill, drill, reamer.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
-      <article class="part" data-detail="d-step-bar"><img src="img/mfg-step-bar.jpg?v=2" alt="Milled Step Bar part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>Milled Step Bar</h3><p>Stepped bar with two reamed Ø0.250 holes. Two setups: end mill, center drill, drill, reamer.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
+      <article class="part" data-detail="d-step-bar"><img src="img/mfg-step-bar.jpg?v=2" alt="Milled Step Bar part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>Milled Step Bar</h3><p>Stepped bar with two reamed Ø0.250 holes. One program, two setups: face mill, end mills, center drill, drill, reamer.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
       <article class="part" data-detail="d-tslot"><img src="img/mfg-tslot.jpg?v=2" alt="T-Slot Nut part model" loading="lazy"><div><span class="eyebrow">Mill · Steel</span><h3>T-Slot Nut</h3><p>Milled T-profile with a tapped hole.</p><span><span class="pill p-cw">modeled</span></span></div></article>
       <article class="part" data-detail="d-clamp-body"><img src="img/mfg-clamp-body.jpg?v=2" alt="C-Clamp Body part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>C-Clamp Body</h3><p>3.50 × 2.00 in U-body with a 7/16-14 tapped hole held square to datum B.</p><span><span class="pill p-cw">modeled</span></span></div></article>
       <article class="part" data-detail="d-bore-slot"><img src="img/mfg-bore-slot.jpg?v=2" alt="Bore and Slot Block part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>Bore &amp; Slot Block</h3><p>Block with a bored hole and a milled slot.</p><span><span class="pill p-cw">modeled</span></span></div></article>
@@ -2855,15 +2855,15 @@ N1295 M30
 
 <template id="d-step-bar" data-title="Milled Step Bar">
   <div class="dgrid"><div class="dtext">
-    <dl class="meta"><div><dt>Machines</dt><dd>Haas TM-1, Mini Mill or VF-2</dd></div><div><dt>Material</dt><dd>6061 aluminum</dd></div><div><dt>Setups</dt><dd>2</dd></div><div><dt>Spindle</dt><dd>Max 4,000 RPM</dd></div></dl>
+    <dl class="meta"><div><dt>Machine</dt><dd>Haas vertical mill (HAAS_VF3 post)</dd></div><div><dt>Material</dt><dd>6061-T6 aluminum</dd></div><div><dt>Setups</dt><dd>2, one program</dd></div><div><dt>Spindle</dt><dd>Max 4,000 RPM</dd></div></dl>
     <h3>What the part is</h3><p>A stepped bar with two reamed Ø0.250 in holes.</p>
-    <h3>My CAM program</h3><ol><li>Setup 1: face the top and profile the outline .600 deep; center drill, drill and ream the two holes.</li><li>Setup 2: flip, face the bar to size and mill the three steps.</li></ol>
-    <h3>Tools</h3><ul class="tools"><li>T04 · 3/4 in carbide end mill, 2 flute</li><li>T05 · #3 60° center drill</li><li>T24 · letter B drill</li><li>T23 · 0.2500 in reamer</li></ul>
-  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill (TM-1, Mini Mill or VF-2), part held in a vise on parallels.</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_VF3 mill post, one program per setup: work offset G54 for Setup 1, G55 for the flipped part in Setup 2.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 center drill with a 1-second dwell, G81 drill, G85 ream; G98 returns to the start plane.</li></ul>
+    <h3>My CAM program</h3><ol><li>Setup 1 (G54): face the flat side and profile the outline .600 deep; center drill, drill and ream the two holes.</li><li>Setup 2 (G55): flip the part, face the step side to .500 with the 2 in face mill, then rough and finish the three steps.</li></ol>
+    <h3>Tools</h3><ul class="tools"><li>T04 · 3/4 in carbide end mill, 2 flute</li><li>T05 · #3 60° center drill</li><li>T24 · letter B drill</li><li>T23 · 0.2500 in reamer</li><li>T12 · 2 in face mill, 5 flute</li><li>T01 · 1/4 in carbide end mill, 2 flute</li><li>T02 · 3/8 in carbide end mill, 2 flute</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill, part held in a vise on parallels; the steps run across the full width, so the jaw tops must sit below the deepest step (Z-.3).</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_VF3 mill post, as one program for both setups; CAM machine time 10:37 (simulated).</li><li>An M00 program stop before Setup 2, with the operator note in the block: flip the part and set G55.</li><li>Work offset G54 for Setup 1, G55 for the flipped part in Setup 2.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 center drill with a 1-second dwell, G81 drill, G85 ream; G98 returns to the start plane.</li></ul>
   <h3>Program review</h3><p>Changes in the current version:</p><ul><li>Step walls corrected to 2.000, 1.500 and 1.000. The facing passes had overhung each wall by .075, a 10% side offset of the Ø.750 end mill, so every wall sat .075 short.</li><li>Outline profile taken to .600 deep (it stopped at .500).</li><li>Setup 2 on its own work offset, G55; both setups had used G54.</li><li>Setup 2 stock set to the bar left after Setup 1, so the flipped side is faced to size in passes of about .05 instead of one pass at Z0.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-step-bar.jpg?v=2" target="_blank" rel="noopener"><img src="img/dwg-step-bar.jpg?v=2" alt="Drawing RS-2006" loading="lazy"></a><figcaption><span class="fn">RS-2006 Rev A</span>My drawing, made from the SolidWorks model the part was machined to. Click to open full size. <a href="pdf/RS-2006-step-bar.pdf?v=2" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
-    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Setup 1 · 123 lines</span><a href="prog/milled-step-bar-setup1.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Both setups · 340 lines</span><a href="prog/milled-step-bar.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O00001
 N5 G20 G17 G40 G80 G90
 N10 T04 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
@@ -2970,7 +2970,7 @@ N510 G54 G90 G94
 N515 S4000 M03
 N520 G90 Y1.5
 N525 G43 H24 Z1.15 M08
-N530 G98 G81 Z-.5992 R.1 F14.4
+N530 G98 G81 Z-.6 R.1 F14.4
 N535 Y.5
 N540 G80 Z1.15 M09
 N545 G00 G90 G53 G49 H0 Z0 M05
@@ -2981,507 +2981,227 @@ N565 G90 Y1.5
 N570 G43 H23 Z1.15 M08
 N575 G98 G85 Z-.55 R.1 F11.4408
 N580 Y.5
-N585 G80 Z1.15 M09
+N585 G80 Z2. M09
 N590 G00 G90 G53 G49 H0 Z0 M05
-N595 G54 X0 Y0
-N600 M30
-%</pre></div><div class="prog"><div class="prog-head"><span>Setup 2 · 498 lines</span><a href="prog/milled-step-bar-setup2.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
-O00001
-N5 G20 G17 G40 G80 G90
-N10 T04 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
-N15 G55 G90 G94
-N20 S4000 M03
-N25 G00 G90 X-.8875 Y-.3
-N30 G43 H04 Z.59 M08
-N35 G01 Z.44 F2.3447
-N40 X-.1 F99.6
-N45 X2.6 F132.8
-N50 X3.0125
-N55 G02 Y-.7667 I0 J-.2333
-N60 G01 X2.6
-N65 X-.1
-N70 X-.5125
-N75 G03 Y-1.2333 I0 J-.2333
-N80 G01 X-.1
-N85 X2.6
-N90 X3.0125
-N95 G02 Y-1.7 I0 J-.2333
-N100 G01 X2.6
-N105 X-.1
-N110 X-.8875 F99.6
-N115 G00 Z.59
-N120 G90 G55 X-.8875 Y-.3
-N125 Z.54
-N130 G01 Z.3911 F2.3447
-N135 X-.1 F99.6
-N140 X2.6 F132.8
-N145 X3.0125
-N150 G02 Y-.7667 I0 J-.2333
-N155 G01 X2.6
-N160 X-.1
-N165 X-.5125
-N170 G03 Y-1.2333 I0 J-.2333
-N175 G01 X-.1
-N180 X2.6
-N185 X3.0125
-N190 G02 Y-1.7 I0 J-.2333
-N195 G01 X2.6
-N200 X-.1
-N205 X-.8875 F99.6
-N210 G00 Z.59
-N215 G90 G55 X-.8875 Y-.3
-N220 Z.4911
-N225 G01 Z.3422 F2.3447
-N230 X-.1 F99.6
-N235 X2.6 F132.8
-N240 X3.0125
-N245 G02 Y-.7667 I0 J-.2333
-N250 G01 X2.6
-N255 X-.1
-N260 X-.5125
-N265 G03 Y-1.2333 I0 J-.2333
-N270 G01 X-.1
-N275 X2.6
-N280 X3.0125
-N285 G02 Y-1.7 I0 J-.2333
-N290 G01 X2.6
-N295 X-.1
-N300 X-.8875 F99.6
-N305 G00 Z.59
-N310 G90 G55 X-.8875 Y-.3
-N315 Z.4422
-N320 G01 Z.2933 F2.3447
-N325 X-.1 F99.6
-N330 X2.6 F132.8
-N335 X3.0125
-N340 G02 Y-.7667 I0 J-.2333
-N345 G01 X2.6
-N350 X-.1
-N355 X-.5125
-N360 G03 Y-1.2333 I0 J-.2333
-N365 G01 X-.1
-N370 X2.6
-N375 X3.0125
-N380 G02 Y-1.7 I0 J-.2333
-N385 G01 X2.6
-N390 X-.1
-N395 X-.8875 F99.6
-N400 G00 Z.59
-N405 G90 G55 X-.8875 Y-.3
-N410 Z.3933
-N415 G01 Z.2444 F2.3447
-N420 X-.1 F99.6
-N425 X2.6 F132.8
-N430 X3.0125
-N435 G02 Y-.7667 I0 J-.2333
-N440 G01 X2.6
-N445 X-.1
-N450 X-.5125
-N455 G03 Y-1.2333 I0 J-.2333
-N460 G01 X-.1
-N465 X2.6
-N470 X3.0125
-N475 G02 Y-1.7 I0 J-.2333
-N480 G01 X2.6
-N485 X-.1
-N490 X-.8875 F99.6
-N495 G00 Z.59
-N500 G90 G55 X-.8875 Y-.3
-N505 Z.3444
-N510 G01 Z.1956 F2.3447
-N515 X-.1 F99.6
-N520 X2.6 F132.8
-N525 X3.0125
-N530 G02 Y-.7667 I0 J-.2333
-N535 G01 X2.6
-N540 X-.1
-N545 X-.5125
-N550 G03 Y-1.2333 I0 J-.2333
-N555 G01 X-.1
-N560 X2.6
-N565 X3.0125
-N570 G02 Y-1.7 I0 J-.2333
-N575 G01 X2.6
-N580 X-.1
-N585 X-.8875 F99.6
-N590 G00 Z.59
-N595 G90 G55 X-.8875 Y-.3
-N600 Z.2956
-N605 G01 Z.1467 F2.3447
-N610 X-.1 F99.6
-N615 X2.6 F132.8
-N620 X3.0125
-N625 G02 Y-.7667 I0 J-.2333
-N630 G01 X2.6
-N635 X-.1
-N640 X-.5125
-N645 G03 Y-1.2333 I0 J-.2333
-N650 G01 X-.1
-N655 X2.6
-N660 X3.0125
-N665 G02 Y-1.7 I0 J-.2333
-N670 G01 X2.6
-N675 X-.1
-N680 X-.8875 F99.6
-N685 G00 Z.59
-N690 G90 G55 X-.8875 Y-.3
-N695 Z.2467
-N700 G01 Z.0978 F2.3447
-N705 X-.1 F99.6
-N710 X2.6 F132.8
-N715 X3.0125
-N720 G02 Y-.7667 I0 J-.2333
-N725 G01 X2.6
-N730 X-.1
-N735 X-.5125
-N740 G03 Y-1.2333 I0 J-.2333
-N745 G01 X-.1
-N750 X2.6
-N755 X3.0125
-N760 G02 Y-1.7 I0 J-.2333
-N765 G01 X2.6
-N770 X-.1
-N775 X-.8875 F99.6
-N780 G00 Z.59
-N785 G90 G55 X-.8875 Y-.3
-N790 Z.1978
-N795 G01 Z.0489 F2.3447
-N800 X-.1 F99.6
-N805 X2.6 F132.8
-N810 X3.0125
-N815 G02 Y-.7667 I0 J-.2333
-N820 G01 X2.6
-N825 X-.1
-N830 X-.5125
-N835 G03 Y-1.2333 I0 J-.2333
-N840 G01 X-.1
-N845 X2.6
-N850 X3.0125
-N855 G02 Y-1.7 I0 J-.2333
-N860 G01 X2.6
-N865 X-.1
-N870 X-.8875 F99.6
-N875 G00 Z.59
-N880 G90 G55 X-.8875 Y-.3
-N885 Z.1489
-N890 G01 Z0 F2.3447
-N895 X-.1 F99.6
-N900 X2.6 F132.8
-N905 X3.0125
-N910 G02 Y-.7667 I0 J-.2333
-N915 G01 X2.6
-N920 X-.1
-N925 X-.5125
-N930 G03 Y-1.2333 I0 J-.2333
-N935 G01 X-.1
-N940 X2.6
-N945 X3.0125
-N950 G02 Y-1.7 I0 J-.2333
-N955 G01 X2.6
-N960 X-.1
-N965 X-.8875 F99.6
-N970 G00 Z.59
-N975 Z1.49
-N980 G90 G55 X2.375 Y-2.7875
-N985 Z.59
-N990 G01 Z.44 F2.3447
-N995 Y-2. F99.6
-N1000 Y0 F132.8
-N1005 Y.7875 F99.6
-N1010 G00 Z.59
-N1015 G90 G55 X2.375 Y-2.7875
-N1020 Z.54
-N1025 G01 Z.3907 F2.3447
-N1030 Y-2. F99.6
-N1035 Y0 F132.8
-N1040 Y.7875 F99.6
-N1045 G00 Z.59
-N1050 G90 G55 X2.375 Y-2.7875
-N1055 Z.4907
-N1060 G01 Z.3413 F2.3447
-N1065 Y-2. F99.6
-N1070 Y0 F132.8
-N1075 Y.7875 F99.6
-N1080 G00 Z.59
-N1085 G90 G55 X2.375 Y-2.7875
-N1090 Z.4413
-N1095 G01 Z.292 F2.3447
-N1100 Y-2. F99.6
-N1105 Y0 F132.8
-N1110 Y.7875 F99.6
-N1115 G00 Z.59
-N1120 G90 G55 X2.375 Y-2.7875
-N1125 Z.392
-N1130 G01 Z.2427 F2.3447
-N1135 Y-2. F99.6
-N1140 Y0 F132.8
-N1145 Y.7875 F99.6
-N1150 G00 Z.59
-N1155 G90 G55 X2.375 Y-2.7875
-N1160 Z.3427
-N1165 G01 Z.1933 F2.3447
-N1170 Y-2. F99.6
-N1175 Y0 F132.8
-N1180 Y.7875 F99.6
-N1185 G00 Z.59
-N1190 G90 G55 X2.375 Y-2.7875
-N1195 Z.2933
-N1200 G01 Z.144 F2.3447
-N1205 Y-2. F99.6
-N1210 Y0 F132.8
-N1215 Y.7875 F99.6
-N1220 G00 Z.59
-N1225 G90 G55 X2.375 Y-2.7875
-N1230 Z.244
-N1235 G01 Z.0947 F2.3447
-N1240 Y-2. F99.6
-N1245 Y0 F132.8
-N1250 Y.7875 F99.6
-N1255 G00 Z.59
-N1260 G90 G55 X2.375 Y-2.7875
-N1265 Z.1947
-N1270 G01 Z.0453 F2.3447
-N1275 Y-2. F99.6
-N1280 Y0 F132.8
-N1285 Y.7875 F99.6
-N1290 G00 Z.59
-N1295 G90 G55 X2.375 Y-2.7875
-N1300 Z.1453
-N1305 G01 Z-.004 F2.3447
-N1310 Y-2. F99.6
-N1315 Y0 F132.8
-N1320 Y.7875 F99.6
-N1325 G00 Z.59
-N1330 G90 G55 X2.375 Y-2.7875
-N1335 Z.096
-N1340 G01 Z-.0533 F2.3447
-N1345 Y-2. F99.6
-N1350 Y0 F132.8
-N1355 Y.7875 F99.6
-N1360 G00 Z.59
-N1365 G90 G55 X2.375 Y-2.7875
-N1370 Z.0467
-N1375 G01 Z-.1027 F2.3447
-N1380 Y-2. F99.6
-N1385 Y0 F132.8
-N1390 Y.7875 F99.6
-N1395 G00 Z.59
-N1400 G90 G55 X2.375 Y-2.7875
-N1405 Z-.0027
-N1410 G01 Z-.152 F2.3447
-N1415 Y-2. F99.6
-N1420 Y0 F132.8
-N1425 Y.7875 F99.6
-N1430 G00 Z.59
-N1435 G90 G55 X2.375 Y-2.7875
-N1440 Z-.052
-N1445 G01 Z-.2013 F2.3447
-N1450 Y-2. F99.6
-N1455 Y0 F132.8
-N1460 Y.7875 F99.6
-N1465 G00 Z.59
-N1470 G90 G55 X2.375 Y-2.7875
-N1475 Z-.1013
-N1480 G01 Z-.2507 F2.3447
-N1485 Y-2. F99.6
-N1490 Y0 F132.8
-N1495 Y.7875 F99.6
-N1500 G00 Z.59
-N1505 G90 G55 X2.375 Y-2.7875
-N1510 Z-.1507
-N1515 G01 Z-.3 F2.3447
-N1520 Y-2. F99.6
-N1525 Y0 F132.8
-N1530 Y.7875 F99.6
-N1535 G00 Z.59
-N1540 Z1.49
-N1545 G90 G55 X1.875 Y-2.7875
-N1550 Z.59
-N1555 G01 Z.44 F2.3447
-N1560 Y-2. F99.6
-N1565 Y0 F132.8
-N1570 Y.7875 F99.6
-N1575 G00 Z.59
-N1580 G90 G55 X1.875 Y-2.7875
-N1585 Z.54
-N1590 G01 Z.3908 F2.3447
-N1595 Y-2. F99.6
-N1600 Y0 F132.8
-N1605 Y.7875 F99.6
-N1610 G00 Z.59
-N1615 G90 G55 X1.875 Y-2.7875
-N1620 Z.4908
-N1625 G01 Z.3415 F2.3447
-N1630 Y-2. F99.6
-N1635 Y0 F132.8
-N1640 Y.7875 F99.6
-N1645 G00 Z.59
-N1650 G90 G55 X1.875 Y-2.7875
-N1655 Z.4415
-N1660 G01 Z.2923 F2.3447
-N1665 Y-2. F99.6
-N1670 Y0 F132.8
-N1675 Y.7875 F99.6
-N1680 G00 Z.59
-N1685 G90 G55 X1.875 Y-2.7875
-N1690 Z.3923
-N1695 G01 Z.2431 F2.3447
-N1700 Y-2. F99.6
-N1705 Y0 F132.8
-N1710 Y.7875 F99.6
-N1715 G00 Z.59
-N1720 G90 G55 X1.875 Y-2.7875
-N1725 Z.3431
-N1730 G01 Z.1938 F2.3447
-N1735 Y-2. F99.6
-N1740 Y0 F132.8
-N1745 Y.7875 F99.6
-N1750 G00 Z.59
-N1755 G90 G55 X1.875 Y-2.7875
-N1760 Z.2938
-N1765 G01 Z.1446 F2.3447
-N1770 Y-2. F99.6
-N1775 Y0 F132.8
-N1780 Y.7875 F99.6
-N1785 G00 Z.59
-N1790 G90 G55 X1.875 Y-2.7875
-N1795 Z.2446
-N1800 G01 Z.0954 F2.3447
-N1805 Y-2. F99.6
-N1810 Y0 F132.8
-N1815 Y.7875 F99.6
-N1820 G00 Z.59
-N1825 G90 G55 X1.875 Y-2.7875
-N1830 Z.1954
-N1835 G01 Z.0462 F2.3447
-N1840 Y-2. F99.6
-N1845 Y0 F132.8
-N1850 Y.7875 F99.6
-N1855 G00 Z.59
-N1860 G90 G55 X1.875 Y-2.7875
-N1865 Z.1462
-N1870 G01 Z-.0031 F2.3447
-N1875 Y-2. F99.6
-N1880 Y0 F132.8
-N1885 Y.7875 F99.6
-N1890 G00 Z.59
-N1895 G90 G55 X1.875 Y-2.7875
-N1900 Z.0969
-N1905 G01 Z-.0523 F2.3447
-N1910 Y-2. F99.6
-N1915 Y0 F132.8
-N1920 Y.7875 F99.6
-N1925 G00 Z.59
-N1930 G90 G55 X1.875 Y-2.7875
-N1935 Z.0477
-N1940 G01 Z-.1015 F2.3447
-N1945 Y-2. F99.6
-N1950 Y0 F132.8
-N1955 Y.7875 F99.6
-N1960 G00 Z.59
-N1965 G90 G55 X1.875 Y-2.7875
-N1970 Z-.0015
-N1975 G01 Z-.1508 F2.3447
-N1980 Y-2. F99.6
-N1985 Y0 F132.8
-N1990 Y.7875 F99.6
-N1995 G00 Z.59
-N2000 G90 G55 X1.875 Y-2.7875
-N2005 Z-.0508
-N2010 G01 Z-.2 F2.3447
-N2015 Y-2. F99.6
-N2020 Y0 F132.8
-N2025 Y.7875 F99.6
-N2030 G00 Z.59
-N2035 Z1.49
-N2040 G90 G55 X1.375 Y-2.7875
-N2045 Z.59
-N2050 G01 Z.44 F2.3447
-N2055 Y-2. F99.6
-N2060 Y0 F132.8
-N2065 Y.7875 F99.6
-N2070 G00 Z.59
-N2075 G90 G55 X1.375 Y-2.7875
-N2080 Z.54
-N2085 G01 Z.3909 F2.3447
-N2090 Y-2. F99.6
-N2095 Y0 F132.8
-N2100 Y.7875 F99.6
-N2105 G00 Z.59
-N2110 G90 G55 X1.375 Y-2.7875
-N2115 Z.4909
-N2120 G01 Z.3418 F2.3447
-N2125 Y-2. F99.6
-N2130 Y0 F132.8
-N2135 Y.7875 F99.6
-N2140 G00 Z.59
-N2145 G90 G55 X1.375 Y-2.7875
-N2150 Z.4418
-N2155 G01 Z.2927 F2.3447
-N2160 Y-2. F99.6
-N2165 Y0 F132.8
-N2170 Y.7875 F99.6
-N2175 G00 Z.59
-N2180 G90 G55 X1.375 Y-2.7875
-N2185 Z.3927
-N2190 G01 Z.2436 F2.3447
-N2195 Y-2. F99.6
-N2200 Y0 F132.8
-N2205 Y.7875 F99.6
-N2210 G00 Z.59
-N2215 G90 G55 X1.375 Y-2.7875
-N2220 Z.3436
-N2225 G01 Z.1945 F2.3447
-N2230 Y-2. F99.6
-N2235 Y0 F132.8
-N2240 Y.7875 F99.6
-N2245 G00 Z.59
-N2250 G90 G55 X1.375 Y-2.7875
-N2255 Z.2945
-N2260 G01 Z.1455 F2.3447
-N2265 Y-2. F99.6
-N2270 Y0 F132.8
-N2275 Y.7875 F99.6
-N2280 G00 Z.59
-N2285 G90 G55 X1.375 Y-2.7875
-N2290 Z.2455
-N2295 G01 Z.0964 F2.3447
-N2300 Y-2. F99.6
-N2305 Y0 F132.8
-N2310 Y.7875 F99.6
-N2315 G00 Z.59
-N2320 G90 G55 X1.375 Y-2.7875
-N2325 Z.1964
-N2330 G01 Z.0473 F2.3447
-N2335 Y-2. F99.6
-N2340 Y0 F132.8
-N2345 Y.7875 F99.6
-N2350 G00 Z.59
-N2355 G90 G55 X1.375 Y-2.7875
-N2360 Z.1473
-N2365 G01 Z-.0018 F2.3447
-N2370 Y-2. F99.6
-N2375 Y0 F132.8
-N2380 Y.7875 F99.6
-N2385 G00 Z.59
-N2390 G90 G55 X1.375 Y-2.7875
-N2395 Z.0982
-N2400 G01 Z-.0509 F2.3447
-N2405 Y-2. F99.6
-N2410 Y0 F132.8
-N2415 Y.7875 F99.6
-N2420 G00 Z.59
-N2425 G90 G55 X1.375 Y-2.7875
-N2430 Z.0491
-N2435 G01 Z-.1 F2.3447
-N2440 Y-2. F99.6
-N2445 Y0 F132.8
-N2450 Y.7875 F99.6
-N2455 G00 Z.59
-N2460 Z1.49 M09
-N2465 G00 G90 G53 G49 H0 Z0 M05
-N2470 G55 X0 Y0
-N2475 M30
+M00 (FLIP PART, SET G55)
+
+N595 T12 M06 (2 5FL FACE MILL)
+N600 G55 G90 G94
+N605 S3199 M03
+N610 G90 X-3.45 Y.525
+N615 G43 H12 Z.45 M08
+N620 G01 Z.3 F20.
+N625 X-1.35 F60.
+N630 X1.35 F80.
+N635 X2.45
+N640 G02 Y-.525 I0 J-.525
+N645 G01 X1.35
+N650 X-1.35
+N655 X-3.45 F60.
+N660 G00 Z.45
+N665 G90 G55 X-3.45 Y.525
+N670 Z.4
+N675 G01 Z.25 F20.
+N680 X-1.35 F60.
+N685 X1.35 F80.
+N690 X2.45
+N695 G02 Y-.525 I0 J-.525
+N700 G01 X1.35
+N705 X-1.35
+N710 X-3.45 F60.
+N715 G00 Z.45
+N720 G90 G55 X-3.45 Y.525
+N725 Z.35
+N730 G01 Z.2 F20.
+N735 X-1.35 F60.
+N740 X1.35 F80.
+N745 X2.45
+N750 G02 Y-.525 I0 J-.525
+N755 G01 X1.35
+N760 X-1.35
+N765 X-3.45 F60.
+N770 G00 Z.45
+N775 G90 G55 X-3.45 Y.525
+N780 Z.3
+N785 G01 Z.15 F20.
+N790 X-1.35 F60.
+N795 X1.35 F80.
+N800 X2.45
+N805 G02 Y-.525 I0 J-.525
+N810 G01 X1.35
+N815 X-1.35
+N820 X-3.45 F60.
+N825 G00 Z.45
+N830 G90 G55 X-3.45 Y.525
+N835 Z.25
+N840 G01 Z.1 F20.
+N845 X-1.35 F60.
+N850 X1.35 F80.
+N855 X2.45
+N860 G02 Y-.525 I0 J-.525
+N865 G01 X1.35
+N870 X-1.35
+N875 X-3.45 F60.
+N880 G00 Z.45
+N885 G90 G55 X-3.45 Y.525
+N890 Z.2
+N895 G01 Z.05 F20.
+N900 X-1.35 F60.
+N905 X1.35 F80.
+N910 X2.45
+N915 G02 Y-.525 I0 J-.525
+N920 G01 X1.35
+N925 X-1.35
+N930 X-3.45 F60.
+N935 G00 Z.45
+N940 G90 G55 X-3.45 Y.525
+N945 Z.15
+N950 G01 Z0 F20.
+N955 X-1.35 F60.
+N960 X1.35 F80.
+N965 X2.45
+N970 G02 Y-.525 I0 J-.525
+N975 G01 X1.35
+N980 X-1.35
+N985 X-3.45 F60.
+N990 G00 Z.45
+N995 Z1.35 M09
+N1000 G00 G90 G53 G49 H0 Z0 M05
+N1005 T04 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
+N1010 G55 G90 G94
+N1015 S3677 M03
+N1020 G90 X1.5823 Y1.9375
+N1025 G43 H04 Z.1 M08
+N1030 G01 Z-.1 F4.0448
+N1035 Y-1.9375 F16.1793
+N1040 G00 Z.1
+N1045 G90 G55 X1.2929 Y-1.9375
+N1050 G01 Z-.1 F4.0448
+N1055 Y1.9375 F16.1793
+N1060 G00 Z.1
+N1065 G90 G55 X1.0034 Y1.9375
+N1070 G01 Z-.1 F4.0448
+N1075 Y-1.9375 F16.1793
+N1080 G00 Z.1
+N1085 G90 G55 X.7139 Y-1.9375
+N1090 G01 Z-.1 F4.0448
+N1095 Y1.9375 F16.1793
+N1100 G00 Z.1
+N1105 G90 G55 X.4245 Y1.9375
+N1110 G01 Z-.1 F4.0448
+N1115 Y-1.9375 F16.1793
+N1120 G00 Z.1
+N1125 G90 G55 X.135 Y-1.9375
+N1130 G01 Z-.1 F4.0448
+N1135 Y1.9375 F16.1793
+N1140 Y-1.9375
+N1145 G00 Z.1
+N1150 Z1.35 M09
+N1155 G00 G90 G53 G49 H0 Z0 M05
+N1160 T01 M06 (1/4 EM CRB 2FL 3/4  LOC)
+N1165 G55 G90 G94
+N1170 S4000 M03
+N1175 G90 X-.0258 Y1.1346
+N1180 G43 H01 Z.1 M08
+N1185 G01 Z-.1 F5.
+N1190 G90 G41 X-.1177 Y1.0427 D01 F10.8
+N1195 G03 X-.125 Y1.025 I.0177 J-.0177
+N1200 G01 Y-1.025 F14.4
+N1205 G03 X-.1177 Y-1.0427 I.025 J0
+N1210 G40 G01 X-.0258 Y-1.1346
+N1215 G00 Z.1
+N1220 Z1.35 M09
+N1225 G00 G90 G53 G49 H0 Z0 M05
+N1230 T04 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
+N1235 G55 G90 G94
+N1240 S3677 M03
+N1245 G90 X1.8071 Y1.9375
+N1250 G43 H04 Z0 M08
+N1255 G01 Z-.2 F4.0448
+N1260 Y-1.9375 F16.1793
+N1265 G00 Z0
+N1270 G90 G55 X1.5141 Y-1.9375
+N1275 G01 Z-.2 F4.0448
+N1280 Y1.9375 F16.1793
+N1285 G00 Z0
+N1290 G90 G55 X1.221 Y1.9375
+N1295 G01 Z-.2 F4.0448
+N1300 Y-1.9375 F16.1793
+N1305 G00 Z0
+N1310 G90 G55 X.928 Y-1.9375
+N1315 G01 Z-.2 F4.0448
+N1320 Y1.9375 F16.1793
+N1325 G00 Z0
+N1330 G90 G55 X.635 Y1.9375
+N1335 G01 Z-.2 F4.0448
+N1340 Y-1.9375 F16.1793
+N1345 G00 Z0
+N1350 G90 G55 X.635 Y1.9375
+N1355 G01 Z-.2 F4.0448
+N1360 Y-1.9375 F16.1793
+N1365 G00 Z0
+N1370 Z1.35 M09
+N1375 G00 G90 G53 G49 H0 Z0 M05
+N1380 T01 M06 (1/4 EM CRB 2FL 3/4  LOC)
+N1385 G55 G90 G94
+N1390 S4000 M03
+N1395 G90 X.4742 Y1.1346
+N1400 G43 H01 Z0 M08
+N1405 G01 Z-.2 F5.
+N1410 G90 G41 X.3823 Y1.0427 D01 F10.8
+N1415 G03 X.375 Y1.025 I.0177 J-.0177
+N1420 G01 Y-1.025 F14.4
+N1425 G03 X.3823 Y-1.0427 I.025 J0
+N1430 G40 G01 X.4742 Y-1.1346
+N1435 G00 Z0
+N1440 Z1.35 M09
+N1445 G00 G90 G53 G49 H0 Z0 M05
+N1450 T02 M06 (3/8 EM CRB 2FL 1 LOC)
+N1455 G55 G90 G94
+N1460 S4000 M03
+N1465 G90 X1.516 Y1.4687
+N1470 G43 H02 Z-.1 M08
+N1475 G01 Z-.3 F4.4
+N1480 Y-1.4688 F17.6
+N1485 G00 Z-.1
+N1490 G90 G55 X1.3739 Y-1.4688
+N1495 G01 Z-.3 F4.4
+N1500 Y1.4687 F17.6
+N1505 G00 Z-.1
+N1510 G90 G55 X1.2318 Y1.4687
+N1515 G01 Z-.3 F4.4
+N1520 Y-1.4688 F17.6
+N1525 G00 Z-.1
+N1530 G90 G55 X1.0896 Y-1.4688
+N1535 G01 Z-.3 F4.4
+N1540 Y1.4687 F17.6
+N1545 G00 Z-.1
+N1550 G90 G55 X.9475 Y1.4687
+N1555 G01 Z-.3 F4.4
+N1560 Y-1.4688 F17.6
+N1565 G00 Z-.1
+N1570 G90 G55 X.9475 Y1.4687
+N1575 G01 Z-.3 F4.4
+N1580 Y-1.4688 F17.6
+N1585 G00 Z-.1
+N1590 Z1.35 M09
+N1595 G00 G90 G53 G49 H0 Z0 M05
+N1600 T01 M06 (1/4 EM CRB 2FL 3/4  LOC)
+N1605 G55 G90 G94
+N1610 S4000 M03
+N1615 G90 X.9742 Y1.1346
+N1620 G43 H01 Z-.1 M08
+N1625 G01 Z-.3 F5.
+N1630 G90 G41 X.8823 Y1.0427 D01 F10.8
+N1635 G03 X.875 Y1.025 I.0177 J-.0177
+N1640 G01 Y-1.025 F14.4
+N1645 G03 X.8823 Y-1.0427 I.025 J0
+N1650 G40 G01 X.9742 Y-1.1346
+N1655 G00 Z-.1
+N1660 Z1.35 M09
+N1665 G00 G90 G53 G49 H0 Z0 M05
+N1670 G55 X0 Y0
+N1675 M30
 %</pre></div>
   </div></div>
 </template>
