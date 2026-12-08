@@ -1315,7 +1315,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
       <article class="part" data-detail="d-cylinder"><img src="img/mfg-cylinder.jpg?v=2" alt="Simple Cylinder part model" loading="lazy"><div><span class="eyebrow">Lathe · Aluminum</span><h3>Simple Cylinder</h3><p>Turned cylinder, first lathe exercise.</p><span><span class="pill p-sim">simulated</span></span></div></article>
       <article class="part" data-detail="d-taper"><img src="img/mfg-taper.jpg?v=2" alt="OD and ID Taper part model" loading="lazy"><div><span class="eyebrow">Lathe · Aluminum</span><h3>OD &amp; ID Taper</h3><p>Ø1.200 bore 1.300 deep, held to the OD with .005 circular runout. Program: 10 operations.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
       <article class="part" data-detail="d-clamp-end"><img src="img/mfg-clamp-end.jpg?v=2" alt="C-Clamp End part model" loading="lazy"><div><span class="eyebrow">Lathe · Brass</span><h3>C-Clamp End</h3><p>Ø.630 brass end with a 45° cone, a Ø.195 through hole and a Ø.25 counterbore. Program: 7 operations, from facing through drilling and cut-off, with the cone finished by the grooving blade.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
-      <article class="part" data-detail="d-cube"><img src="img/mfg-cube.jpg?v=2" alt="Reamed Cube part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>Reamed Cube</h3><p>0.900 in cube with Ø0.248 reamed holes on two faces. Two setups: end mill, spot drill, drill, reamer.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
+      <article class="part" data-detail="d-cube"><img src="img/mfg-cube.jpg?v=2" alt="Reamed Cube part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>Reamed Cube</h3><p>0.900 in cube with Ø0.248 reamed holes on two faces. One program, three setups: end mill, spot drill, drill, reamer.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
       <article class="part" data-detail="d-step-bar"><img src="img/mfg-step-bar.jpg?v=2" alt="Milled Step Bar part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>Milled Step Bar</h3><p>Stepped bar with two reamed Ø0.250 holes. Two setups: end mill, center drill, drill, reamer.</p><span><span class="pill p-app">CAM programmed</span> <span class="pill p-sim">simulated</span></span></div></article>
       <article class="part" data-detail="d-tslot"><img src="img/mfg-tslot.jpg?v=2" alt="T-Slot Nut part model" loading="lazy"><div><span class="eyebrow">Mill · Steel</span><h3>T-Slot Nut</h3><p>Milled T-profile with a tapped hole.</p><span><span class="pill p-cw">modeled</span></span></div></article>
       <article class="part" data-detail="d-clamp-body"><img src="img/mfg-clamp-body.jpg?v=2" alt="C-Clamp Body part model" loading="lazy"><div><span class="eyebrow">Mill · Aluminum</span><h3>C-Clamp Body</h3><p>3.50 × 2.00 in U-body with a 7/16-14 tapped hole held square to datum B.</p><span><span class="pill p-cw">modeled</span></span></div></article>
@@ -2578,15 +2578,15 @@ M30
 
 <template id="d-cube" data-title="Reamed Cube">
   <div class="dgrid"><div class="dtext">
-    <dl class="meta"><div><dt>Machines</dt><dd>Haas TM-1, Mini Mill or VF-2</dd></div><div><dt>Material</dt><dd>6061 aluminum</dd></div><div><dt>Setups</dt><dd>2</dd></div><div><dt>Spindle</dt><dd>Max 4,000 RPM</dd></div></dl>
+    <dl class="meta"><div><dt>Machine</dt><dd>Haas vertical mill (HAAS_VF3 post)</dd></div><div><dt>Material</dt><dd>6061-T6 aluminum</dd></div><div><dt>Setups</dt><dd>3, one program</dd></div><div><dt>Spindle</dt><dd>Max 4,000 RPM</dd></div></dl>
     <h3>What the part is</h3><p>A 0.900 in cube with Ø0.248 in reamed holes on two faces.</p>
-    <h3>My CAM program</h3><ol><li>Setup 1: square the block with the end mill; spot, drill and ream the first hole; then the second.</li><li>Setup 2: flip the part and finish the last face to size.</li></ol>
+    <h3>My CAM program</h3><ol><li>Setup 1 (G54): face the top, contour the sides, then spot, drill and ream Hole A.</li><li>Setup 2 (G55): flip the part and face the bottom to the 0.900 in size.</li><li>Setup 3 (G56): part on its side; spot, drill and ream Hole B.</li></ol>
     <h3>Tools</h3><ul class="tools"><li>T01 · 3/4 in carbide end mill, 2 flute</li><li>T03 · 1/4 in 90° spot drill</li><li>T04 · 6.1 mm drill</li><li>T05 · 0.2480 in reamer</li></ul>
-  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill (TM-1, Mini Mill or VF-2), part held in a vise on parallels.</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_VF3 mill post, one program per setup.</li><li>One work offset per part orientation: G54 to square the block, G56 and G57 for the faces of the two holes, G55 for the flipped part in Setup 2.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 spot drill; G83 peck drill in .100 in pecks, since each hole is about 4×D deep; G85 ream (feeds in and out for a clean bore); G98 returns to the start plane between holes.</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill, part on parallels; on the last setup the drill tip goes 0.10 in below the part, so the parallels are kept clear of the hole.</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_VF3 mill post, as one program for all three setups.</li><li>An M00 program stop before each new setup, with the operator note in the block: flip the part and set G55, then put the part on its side and set G56.</li><li>One work offset per part orientation: G54 for the top face and Hole A, G55 for the flipped part, G56 for the Hole B face.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 spot drill; G83 peck drill in .100 in pecks, since each hole is about 4×D deep; G85 ream (feeds in and out for a clean bore); G98 returns to the start plane between holes.</li></ul>
   </div><div class="dmedia">
     <figure class="fig"><a href="img/dwg-cube.jpg?v=2" target="_blank" rel="noopener"><img src="img/dwg-cube.jpg?v=2" alt="Drawing RS-2005" loading="lazy"></a><figcaption><span class="fn">RS-2005 Rev A</span>My drawing, made from the SolidWorks model the part was machined to. Click to open full size. <a href="pdf/RS-2005-cube.pdf?v=2" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
-    <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-cube.mp4" poster="img/cam-cube-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Square the block, then spot, drill and ream on two faces.</figcaption></figure>
-    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Setup 1 · 136 lines</span><a href="prog/reamed-cube-setup1.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+    <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-cube.mp4" poster="img/cam-cube-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Square the block, then spot, drill and ream on two faces. Recorded before the setups were merged into one program.</figcaption></figure>
+    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>All three setups · 264 lines</span><a href="prog/reamed-cube.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O00001
 N5 G20 G17 G40 G80 G90
 N10 T01 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
@@ -2669,146 +2669,186 @@ N390 Y.4625
 N395 G03 X1.347 Y.4095 I.075 J0
 N400 G40 G01 X1.6227 Y.1337
 N405 G00 Z.1
-N410 Z10. M09
+N410 Z1. M09
 N415 G00 G90 G53 G49 H0 Z0 M05
 N420 T03 M06 (1/4 X 90DEG CBT SPOT DRILL)
-N425 G56 G90 G94
+N425 G54 G90 G94
 N430 S4000 M03
-N435 G90 X-.5 Y.5
+N435 G90 X.5 Y.5
 N440 G43 H03 Z1. M08
 N445 G98 G82 Z-.08 R.05 P00 F14.4275
 N450 G80 Z1. M09
 N455 G00 G90 G53 G49 H0 Z0 M05
 N460 T04 M06 (6.1MM SCREW MACH DRILL)
-N465 G56 G90 G94
+N465 G54 G90 G94
 N470 S4000 M03
 N475 G90
 N480 G43 H04 Z1. M08
-N485 G98 G83 Z-.9997 Q.1 R.05 F14.4202
+N485 G98 G83 Z-1.05 Q.1 R.05 F14.4202
 N490 G80 Z1. M09
 N495 G00 G90 G53 G49 H0 Z0 M05
 N500 T05 M06 (0.2480 HSS REAMER)
-N505 G56 G90 G94
+N505 G54 G90 G94
 N510 S2000 M03
 N515 G90
 N520 G43 H05 Z1. M08
-N525 G98 G85 Z-.96 R.05 F10.4017
-N530 G80 Z10. M09
+N525 G98 G85 Z-1. R.05 F10.4017
+N530 G80 Z1. M09
 N535 G00 G90 G53 G49 H0 Z0 M05
-N540 T03 M06 (1/4 X 90DEG CBT SPOT DRILL)
-N545 G57 G90 G94
+N537 M00 (FLIP PART - SET G55 - X0 Y0 PART CENTER - Z0 FINISHED BOTTOM FACE)
+N540 T01 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
+N545 G55 G90 G94
 N550 S4000 M03
-N555 G90 X-.5 Y.5131
-N560 G43 H03 Z2. M08
-N565 G98 G82 Z.92 R1.05 P00 F14.4275
-N570 G80 Z2. M09
-N575 G00 G90 G53 G49 H0 Z0 M05
-N580 T04 M06 (6.1MM SCREW MACH DRILL)
-N585 G57 G90 G94
-N590 S4000 M03
-N595 G90
-N600 G43 H04 Z2. M08
-N605 G98 G83 Z0 Q.1 R1.05 F14.4202
-N610 G80 Z2. M09
-N615 G00 G90 G53 G49 H0 Z0 M05
-N620 T05 M06 (0.2480 HSS REAMER)
-N625 G57 G90 G94
-N630 S2000 M03
-N635 G90
-N640 G43 H05 Z2. M08
-N645 G98 G85 Z.04 R1.05 F10.4017
-N650 G80 Z2. M09
-N655 G00 G90 G53 G49 H0 Z0 M05
-N660 G57 X0 Y0
-N665 M30
-%</pre></div><div class="prog"><div class="prog-head"><span>Setup 2 · 89 lines</span><a href="prog/reamed-cube-setup2.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
-O00001
-(SPEEDS CHECKED FOR 6061 ALUMINUM - MAX 4000 RPM - TM-1 / MINI MILL / VF-2)
-N5 G20 G17 G40 G80 G90
-N10 T01 M06 (3/4 EM CRB 2FL 1-1/2 LOC)
-N15 G55 G90 G94
-N20 S4000 M03
-N25 G00 G90 X-.7875 Y-.3
-N30 G43 H01 Z.1 M08
-N35 G01 Z-.05 F11.4286
-N40 X0 F99.6
-N45 X1. F132.8
-N50 X1.4125
-N55 G02 Y-.7 I0 J-.2
-N60 G01 X1.
-N65 X0
-N70 X-.7875 F99.6
-N75 G00 Z.1
-N80 G90 G55 X-.7875 Y-.3
-N85 Z.05
-N90 G01 Z-.148 F11.4286
-N95 X0 F99.6
-N100 X1. F132.8
-N105 X1.4125
-N110 G02 Y-.7 I0 J-.2
-N115 G01 X1.
-N120 X0
-N125 X-.7875 F99.6
-N130 G00 Z.1
-N135 G90 G55 X-.7875 Y-.3
-N140 Z-.048
-N145 G01 Z-.246 F11.4286
-N150 X0 F99.6
-N155 X1. F132.8
-N160 X1.4125
-N165 G02 Y-.7 I0 J-.2
-N170 G01 X1.
-N175 X0
-N180 X-.7875 F99.6
-N185 G00 Z.1
-N190 G90 G55 X-.7875 Y-.3
-N195 Z-.146
-N200 G01 Z-.344 F11.4286
-N205 X0 F99.6
-N210 X1. F132.8
-N215 X1.4125
-N220 G02 Y-.7 I0 J-.2
-N225 G01 X1.
-N230 X0
-N235 X-.7875 F99.6
-N240 G00 Z.1
-N245 G90 G55 X-.7875 Y-.3
-N250 Z-.244
-N255 G01 Z-.442 F11.4286
-N260 X0 F99.6
-N265 X1. F132.8
-N270 X1.4125
-N275 G02 Y-.7 I0 J-.2
-N280 G01 X1.
-N285 X0
-N290 X-.7875 F99.6
-N295 G00 Z.1
-N300 G90 G55 X-.7875 Y-.3
-N305 Z-.342
-N310 G01 Z-.54 F11.4286
-N315 X0 F99.6
-N320 X1. F132.8
-N325 X1.4125
-N330 G02 Y-.7 I0 J-.2
-N335 G01 X1.
-N340 X0
-N345 X-.7875 F99.6
-N350 G00 Z.1
-N355 G90 G55 X-.7875 Y-.3
-N360 Z-.44
-N365 G01 Z-.55 F11.4286
-N370 X0 F99.6
-N375 X1. F132.8
-N380 X1.4125
-N385 G02 Y-.7 I0 J-.2
-N390 G01 X1.
-N395 X0
-N400 X-.7875 F99.6
-N405 G00 Z.1
-N410 Z1. M09
-N415 G00 G90 G53 G49 H0 Z0 M05
-N420 G55 X0 Y0
-N425 M30
+N555 G90 X-1.2875 Y.2
+N560 G43 H01 Z.65 M08
+N565 G01 Z.5 F6.0123
+N570 X-.5 F18.0368
+N575 X.5 F24.0491
+N580 X.9125
+N585 G02 Y-.2 I0 J-.2
+N590 G01 X.5
+N595 X-.5
+N600 X-1.2875 F18.0368
+N605 G00 Z.65
+N610 G90 G55 X-1.2875 Y.2
+N615 Z.6
+N620 G01 Z.45 F6.0123
+N625 X-.5 F18.0368
+N630 X.5 F24.0491
+N635 X.9125
+N640 G02 Y-.2 I0 J-.2
+N645 G01 X.5
+N650 X-.5
+N655 X-1.2875 F18.0368
+N660 G00 Z.65
+N665 G90 G55 X-1.2875 Y.2
+N670 Z.55
+N675 G01 Z.4 F6.0123
+N680 X-.5 F18.0368
+N685 X.5 F24.0491
+N690 X.9125
+N695 G02 Y-.2 I0 J-.2
+N700 G01 X.5
+N705 X-.5
+N710 X-1.2875 F18.0368
+N715 G00 Z.65
+N720 G90 G55 X-1.2875 Y.2
+N725 Z.5
+N730 G01 Z.35 F6.0123
+N735 X-.5 F18.0368
+N740 X.5 F24.0491
+N745 X.9125
+N750 G02 Y-.2 I0 J-.2
+N755 G01 X.5
+N760 X-.5
+N765 X-1.2875 F18.0368
+N770 G00 Z.65
+N775 G90 G55 X-1.2875 Y.2
+N780 Z.45
+N785 G01 Z.3 F6.0123
+N790 X-.5 F18.0368
+N795 X.5 F24.0491
+N800 X.9125
+N805 G02 Y-.2 I0 J-.2
+N810 G01 X.5
+N815 X-.5
+N820 X-1.2875 F18.0368
+N825 G00 Z.65
+N830 G90 G55 X-1.2875 Y.2
+N835 Z.4
+N840 G01 Z.25 F6.0123
+N845 X-.5 F18.0368
+N850 X.5 F24.0491
+N855 X.9125
+N860 G02 Y-.2 I0 J-.2
+N865 G01 X.5
+N870 X-.5
+N875 X-1.2875 F18.0368
+N880 G00 Z.65
+N885 G90 G55 X-1.2875 Y.2
+N890 Z.35
+N895 G01 Z.2 F6.0123
+N900 X-.5 F18.0368
+N905 X.5 F24.0491
+N910 X.9125
+N915 G02 Y-.2 I0 J-.2
+N920 G01 X.5
+N925 X-.5
+N930 X-1.2875 F18.0368
+N935 G00 Z.65
+N940 G90 G55 X-1.2875 Y.2
+N945 Z.3
+N950 G01 Z.15 F6.0123
+N955 X-.5 F18.0368
+N960 X.5 F24.0491
+N965 X.9125
+N970 G02 Y-.2 I0 J-.2
+N975 G01 X.5
+N980 X-.5
+N985 X-1.2875 F18.0368
+N990 G00 Z.65
+N995 G90 G55 X-1.2875 Y.2
+N1000 Z.25
+N1005 G01 Z.1 F6.0123
+N1010 X-.5 F18.0368
+N1015 X.5 F24.0491
+N1020 X.9125
+N1025 G02 Y-.2 I0 J-.2
+N1030 G01 X.5
+N1035 X-.5
+N1040 X-1.2875 F18.0368
+N1045 G00 Z.65
+N1050 G90 G55 X-1.2875 Y.2
+N1055 Z.2
+N1060 G01 Z.05 F6.0123
+N1065 X-.5 F18.0368
+N1070 X.5 F24.0491
+N1075 X.9125
+N1080 G02 Y-.2 I0 J-.2
+N1085 G01 X.5
+N1090 X-.5
+N1095 X-1.2875 F18.0368
+N1100 G00 Z.65
+N1105 G90 G55 X-1.2875 Y.2
+N1110 Z.15
+N1115 G01 Z0 F6.0123
+N1120 X-.5 F18.0368
+N1125 X.5 F24.0491
+N1130 X.9125
+N1135 G02 Y-.2 I0 J-.2
+N1140 G01 X.5
+N1145 X-.5
+N1150 X-1.2875 F18.0368
+N1155 G00 Z.65
+N1160 Z1. M09
+N1165 G00 G90 G53 G49 H0 Z0 M05
+N1167 M00 (PART ON SIDE - SET G56 - X0 Y0 HOLE B FACE CENTER - Z0 TOP FACE)
+N1170 T03 M06 (1/4 X 90DEG CBT SPOT DRILL)
+N1175 G56 G90 G94
+N1180 S4000 M03
+N1185 G90 X0 Y0
+N1190 G43 H03 Z1.05 M08
+N1195 G98 G82 Z-.03 R.1 P00 F14.4275
+N1200 G80 Z1.05 M09
+N1205 G00 G90 G53 G49 H0 Z0 M05
+N1210 T04 M06 (6.1MM SCREW MACH DRILL)
+N1215 G56 G90 G94
+N1220 S4000 M03
+N1225 G90
+N1230 G43 H04 Z1.05 M08
+N1235 G98 G83 Z-1. Q.1 R.1 F14.4202
+N1240 G80 Z1.05 M09
+N1245 G00 G90 G53 G49 H0 Z0 M05
+N1250 T05 M06 (0.2480 HSS REAMER)
+N1255 G56 G90 G94
+N1260 S2000 M03
+N1265 G90
+N1270 G43 H05 Z1.05 M08
+N1275 G98 G85 Z-.95 R.1 F10.4017
+N1280 G80 Z1.05 M09
+N1285 G00 G90 G53 G49 H0 Z0 M05
+N1290 G56 X0 Y0
+N1295 M30
 %</pre></div>
   </div></div>
 </template>

@@ -1,8 +1,8 @@
 # Project resume
 
-Next action: None pending; optionally drop "cut off" from the Face and Turn panel caption (its clip now ends at 7 s); change content in the mock and rebuild.
+Next action: Update the Milled Step Bar to its one-program code once its Fix Sheet clears the MUST FIX; change content in the mock and rebuild.
 
-Last update: 2026-12-05, Claude Code.
+Last update: 2026-12-07, Claude Code.
 
 ## Status
 
@@ -85,6 +85,9 @@ Last update: 2026-12-05, Claude Code.
   Handbook cover); new work sample "The Machinist GD&T Handbook" (`#p-book`, case study 12
   of 12, also a fourth home card), told as an engineering story with no Amazon link. Built
   from the mock.
+- 2026-12-07: Reamed Cube panel and card moved to the one-program code (three setups, M00 between
+  them, G54/G55/G56); `prog/reamed-cube.nc` replaces the two setup programs. Milled Step Bar not
+  changed (its Fix Sheet says MUST FIX). Built from the mock, tested locally.
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 
