@@ -1260,37 +1260,25 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Medical stent DOE</p>
     <h1>Medical Stent DOE and Six Sigma Project</h1>
-    <p class="lede">Using a medical manufacturer's test data, I ran a designed experiment on a stent's barb geometry and found settings that meet all three strength targets at once, then built the full DMAIC project around it.</p>
+    <p class="lede"><strong>Design of experiments and multi-response optimization of a medical stent's barb geometry.</strong> Barb height, length, overlap and orientation drive tensile strength, compression and barb retention in opposite directions; retention, which keeps the stent in place, was the critical requirement. A 2⁴ full factorial on manufacturer test data, run inside a DMAIC framework, identified optimal settings (height, length and overlap high; orientation at either level) that meet all three targets, with predicted retention of 0.327 against a 0.250 target.</p>
     <dl class="meta">
-      <div><dt>Data</dt><dd>Provided by a medical device manufacturer</dd></div>
-      <div><dt>Design</dt><dd>2⁴ full factorial, 4 center points, 20 runs</dd></div>
-      <div><dt>Tools</dt><dd>Minitab, ANOVA, regression, desirability</dd></div>
-      <div><dt>Framework</dt><dd>Six Sigma DMAIC</dd></div>
+      <div><dt>Experiment</dt><dd>2⁴ full factorial, 4 center points, 20 runs, manufacturer test data</dd></div>
+      <div><dt>Analysis</dt><dd>ANOVA, regression, curvature check, desirability optimization in Minitab</dd></div>
+      <div><dt>Framework</dt><dd>Six Sigma DMAIC: measurement plan, FMEA, control plan</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>1.00</b><span class="k">Composite desirability</span><span class="pill p-calc">predicted</span></div><div class="kpi"><b>0.327</b><span class="k">Barb retention vs 0.250 target</span><span class="pill p-calc">predicted</span></div><div class="kpi"><b>98.3%</b><span class="k">Tensile model R²</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>20</b><span class="k">Runs: 2⁴ factorial + 4 center points</span><span class="pill p-cw">scope</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · How I found it</span><h3>Three targets, one design</h3><p>Barb depth, barb length, overlap and orientation all affect tensile strength, compression and barb retention, and they pull in different directions.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>Retention is safety</h3><p>Barb retention keeps the stent from moving after it's placed. It was the hardest of the three to hit.</p></div>
-      <div><span class="step">3 · What I did</span><h3>DOE inside DMAIC</h3><p>Defined retention as the critical requirement, planned the measurement, ran the factorial and checked each model, optimized all three responses together, then wrote the FMEA and control plan.</p></div>
-      <div class="out"><span class="step">4 · What changed</span><h3>Desirability 1.00</h3><p>Two settings meet all three targets. Predicted retention 0.327 against a 0.250 target.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
     <div class="figs">
       <div class="fig-pair">
         <figure class="fig"><img src="img/stent-pareto.jpg" alt="Pareto chart of standardized effects for tensile" loading="lazy">
-          <figcaption><span class="fn">Fig. 1</span>Which factors matter for tensile strength. Bars past the red line are significant.</figcaption></figure>
+          <figcaption><span class="fn">Fig. 1</span>Pareto of standardized effects for tensile strength; bars beyond the reference line are significant.</figcaption></figure>
         <figure class="fig"><img src="img/stent-retention.jpg" alt="Main effects plot for barb retention" loading="lazy">
-          <figcaption><span class="fn">Fig. 2</span>Barb retention rises with depth and length, the opposite of what tensile wants.</figcaption></figure>
+          <figcaption><span class="fn">Fig. 2</span>Main effects for barb retention: retention rises with height and length, opposite to tensile.</figcaption></figure>
       </div>
       <figure class="fig"><img src="img/stent-optimizer.jpg" alt="Response optimizer reaching composite desirability 1.0" loading="lazy">
-        <figcaption><span class="fn">Fig. 3</span>The optimizer: one setting that satisfies all three responses.<span class="sk">Skills: DOE · multi-response optimization</span></figcaption></figure>
+        <figcaption><span class="fn">Fig. 3</span>Response optimizer: composite desirability 1.00 across all three responses.</figcaption></figure>
     </div>
   </div></section>
 
@@ -1299,25 +1287,26 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
     <div class="tbl-wrap"><table>
       <thead><tr><th>Response</th><th>Model fit (R² / predicted)</th><th>Target</th><th>Predicted at best setting</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Tensile</td><td class="num">98.3% / 93.0%</td><td class="num">1.250</td><td class="num">1.445</td><td><span class="pill p-calc">predicted</span></td></tr>
-        <tr><td>Compression</td><td class="num">65.4% / weak</td><td class="num">0.075</td><td class="num">0.0875</td><td><span class="pill p-calc">predicted</span></td></tr>
-        <tr><td><b>Barb retention</b></td><td class="num">96.4% / 88.3%</td><td class="num">0.250</td><td class="num"><b>0.327</b></td><td><span class="pill p-calc">predicted</span></td></tr>
+        <tr><td>Tensile</td><td class="num">98.3% / 93.0%</td><td class="num">1.250</td><td class="num">1.445</td><td>Predicted</td></tr>
+        <tr><td>Compression</td><td class="num">65.4% / 0.0%</td><td class="num">0.075</td><td class="num">0.0875</td><td>Predicted</td></tr>
+        <tr><td><b>Barb retention</b></td><td class="num">96.4% / 88.3%</td><td class="num">0.250</td><td class="num"><b>0.327</b></td><td>Predicted</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">What I learned</h2>
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
     <div class="lessons">
-      <div><h3>Trade-offs are visible</h3><p>Depth helps retention and hurts tensile. The DOE put a number on that instead of an argument.</p></div>
-      <div><h3>Say when a model is weak</h3><p>The compression model wasn't significant (p = 0.079). It stayed in, flagged, instead of being trusted.</p></div>
-      <div><h3>Optimize together</h3><p>Tuning one response at a time would have broken another. Optimizing all three at once found settings that satisfy every target.</p></div>
+      <div><h3>Quantified trade-offs</h3><p>Height raises retention and lowers tensile; the DOE puts a number on the trade-off.</p></div>
+      <div><h3>Model adequacy</h3><p>Center points showed no curvature; the compression model was not significant (p = 0.079, predicted R² 0%) and is flagged.</p></div>
+      <div><h3>Simultaneous optimization</h3><p>Desirability balances all three responses; one-at-a-time tuning breaks another.</p></div>
+      <div><h3>Critical requirement first</h3><p>Barb retention, the safety requirement, set the priority.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>DOE / ANOVA · regression · multi-response optimization · DMAIC · process capability · FMEA</dd></div><div><dt>Tools</dt><dd>Minitab</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>DOE | ANOVA | Regression | Multi-response optimization | DMAIC | Process capability | FMEA</dd></div><div><dt>Tools</dt><dd>Minitab</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
