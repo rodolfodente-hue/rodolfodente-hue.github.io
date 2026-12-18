@@ -1573,25 +1573,13 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / GD&amp;T inspection methods</p>
     <h1>The Machinist GD&amp;T Handbook</h1>
-    <p class="lede">A feature control frame states what the part must meet, not how to check it. I took every geometric control in ASME Y14.5-2018 and worked out its tolerance zone, the setup that simulates its datums, the measurement steps and the accept or reject rule, using shop tools and a CMM. The result is a 144-page shop-floor reference.</p>
+    <p class="lede"><strong>Inspection methods for every geometric control in ASME Y14.5-2018.</strong> A feature control frame states the requirement, not the check. For each of the 14 controls, the handbook defines the tolerance zone, the setup that simulates the datums, the measurement steps and the accept or reject rule, using surface plate tools, functional gauges and a CMM. Published as a 144-page shop-floor reference, with 50 flagged technical points checked against published sources before print.</p>
     <dl class="meta">
-      <div><dt>Problem</dt><dd>Turning GD&amp;T callouts into repeatable inspections</dd></div>
+      <div><dt>Scope</dt><dd>14 geometric controls, 8 shop inspection topics, 4 worked parts</dd></div>
       <div><dt>Standard</dt><dd>ASME Y14.5-2018, inch units</dd></div>
       <div><dt>Methods</dt><dd>Surface plate, indicators, functional gauges, pins and gauge blocks, CMM</dd></div>
-      <div><dt>Result type</dt><dd>Calculated · published</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>14</b><span class="k">Geometric controls, each with a zone, a setup and a decision rule</span><span class="pill p-cw">scope</span></div><div class="kpi"><b>8</b><span class="k">Shop inspection topics, from the surface plate and gauges to the CMM and the record</span><span class="pill p-cw">scope</span></div><div class="kpi"><b>4</b><span class="k">Worked parts, from the drawing to the inspection record</span><span class="pill p-cw">scope</span></div><div class="kpi"><b>50</b><span class="k">Flagged technical points checked against published sources before print</span><span class="pill p-cw">scope</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · The problem</span><h3>The callout is not the check</h3><p>In machinist training, GD&amp;T callouts were the hardest part of the print to inspect. The frame gives the requirement; the setup decides what is actually measured. Resting a part on its opposite face checks parallelism, not flatness.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>False accepts and false rejects</h3><p>Three-point leveling on a surface plate can only read high, so a flat part can look bad. Ignoring bonus tolerance rejects good holes. Forcing a part onto a gauge hides a bad one.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Zone, setup, steps, decision</h3><p>For each control: the tolerance zone and what it does not control, then the datum setup, the measurement steps and a pass, record or re-check rule. Bonus tolerance, virtual condition and gauge sizes worked out with numbers; four parts ballooned and checked callout by callout.</p></div>
-      <div class="out"><span class="step">4 · Result</span><h3>Every control has a shop check</h3><p>Each of the 14 controls maps to an inspection with common shop tools or a CMM, and every result is recorded as a number, not "OK". Published as a 144-page reference.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Worked example: position at MMC</h2>
@@ -1599,12 +1587,12 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
     <div class="tbl-wrap"><table>
       <thead><tr><th>Step</th><th>Value</th><th>How</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Hole at MMC (smallest)</td><td class="num">Ø.276</td><td>.281 − .005</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Position zone at MMC</td><td class="num">Ø.010</td><td>As stated in the frame</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Zone with the hole at .280</td><td class="num">Ø.014</td><td>.010 + bonus .004</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Zone at LMC (.286)</td><td class="num">Ø.020</td><td>.010 + bonus .010</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Virtual condition = gauge pin size</td><td class="num">Ø.266</td><td>.276 − .010; pins at basic locations, rails for B and C</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Sample record: hole .280, CMM position</td><td class="num">Ø.0128</td><td>Allowed Ø.014 at that size: accept</td><td><span class="pill p-calc">calculated</span></td></tr>
+        <tr><td>Hole at MMC (smallest)</td><td class="num">Ø.276</td><td>.281 − .005</td><td>Calculated</td></tr>
+        <tr><td>Position zone at MMC</td><td class="num">Ø.010</td><td>As stated in the frame</td><td>Calculated</td></tr>
+        <tr><td>Zone with the hole at .280</td><td class="num">Ø.014</td><td>.010 + bonus .004</td><td>Calculated</td></tr>
+        <tr><td>Zone at LMC (.286)</td><td class="num">Ø.020</td><td>.010 + bonus .010</td><td>Calculated</td></tr>
+        <tr><td>Virtual condition = gauge pin size</td><td class="num">Ø.266</td><td>.276 − .010; pins at basic locations, rails for B and C</td><td>Calculated</td></tr>
+        <tr><td>Sample record: hole .280, CMM position</td><td class="num">Ø.0128</td><td>Allowed Ø.014 at that size: accept</td><td>Calculated</td></tr>
       </tbody>
     </table></div>
   </div></section>
@@ -1612,15 +1600,25 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
     <div class="figs">
-      <figure class="fig"><img src="img/book-flatness.jpg" alt="Flatness: tolerance zone on the left, surface plate check on the right" loading="lazy"><figcaption><span class="fn">Fig. 1</span>Flatness. Left: the callout and its zone, two parallel planes .003 apart with no datum. Right: the check. Level the part on three jacks, sweep the whole surface, flatness = highest − lowest reading.<span class="sk">Skills: GD&amp;T · surface plate inspection</span></figcaption></figure>
-      <figure class="fig"><img src="img/book-position-mmc.jpg" alt="Position at MMC: zone growth with bonus and the datum setup" loading="lazy"><figcaption><span class="fn">Fig. 2</span>Position at MMC. The zone grows from Ø.010 to Ø.020 with hole size; the part is held on A (surface plate), B (angle plate) and C (stop); the Ø.266 virtual condition governs.<span class="sk">Skills: bonus tolerance · datum setup</span></figcaption></figure>
-      <figure class="fig"><img src="img/book-drive-shaft.jpg" alt="Drive shaft worked part with ballooned callouts" loading="lazy"><figcaption><span class="fn">Fig. 3</span>Worked part, drive shaft. Two journals form a common axis A-B, used for every runout check because the shaft runs on its journals; each callout explained in balloon order.<span class="sk">Skills: datum structure · runout</span></figcaption></figure>
+      <figure class="fig"><img src="img/book-flatness.jpg" alt="Flatness: tolerance zone on the left, surface plate check on the right" loading="lazy"><figcaption><span class="fn">Fig. 1</span>Flatness: two parallel planes .003 apart, no datum; part leveled on three jacks, flatness = highest − lowest reading.</figcaption></figure>
+      <figure class="fig"><img src="img/book-position-mmc.jpg" alt="Position at MMC: zone growth with bonus and the datum setup" loading="lazy"><figcaption><span class="fn">Fig. 2</span>Position at MMC: zone grows from Ø.010 to Ø.020 with hole size; part held on datums A, B and C; Ø.266 virtual condition governs.</figcaption></figure>
+      <figure class="fig"><img src="img/book-drive-shaft.jpg" alt="Drive shaft worked part with ballooned callouts" loading="lazy"><figcaption><span class="fn">Fig. 3</span>Drive shaft: journals form common axis A-B, the datum for every runout check because the shaft runs on them.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
+    <div class="lessons">
+      <div><h3>The setup is the measurement</h3><p>Resting a part on its opposite face checks parallelism, not flatness.</p></div>
+      <div><h3>Know the error direction</h3><p>Three-point leveling on a surface plate can only read high, so a flat part can look bad.</p></div>
+      <div><h3>Apply the bonus</h3><p>Ignoring bonus tolerance at MMC rejects good holes.</p></div>
+      <div><h3>Record values, not "OK"</h3><p>Forcing a part onto a gauge hides a bad one; every result is recorded as a number.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>GD&amp;T interpretation (ASME Y14.5-2018) · inspection planning · datum setups · bonus tolerance and virtual condition · technical writing</dd></div><div><dt>Methods</dt><dd>Surface plate, dial and test indicators, functional gauges, pins and gauge blocks, V-blocks and centers, CMM</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>GD&amp;T interpretation (ASME Y14.5-2018) | Inspection planning | Datum setups | Bonus tolerance and virtual condition | Technical writing</dd></div><div><dt>Tools</dt><dd>Surface plate | Dial and test indicators | Functional gauges | Pins and gauge blocks | V-blocks and centers | CMM</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
