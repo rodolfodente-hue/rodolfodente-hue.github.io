@@ -893,25 +893,13 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Aircraft shaft reliability</p>
     <h1>Aircraft Shaft Reliability and Process Capability</h1>
-    <p class="lede">One in three aircraft shafts needed scrap or rework. A reliability model of the whole line pointed at one grinding step, and a capability study showed the problem was process variation, not the drawing.</p>
+    <p class="lede"><strong>Reliability modeling and process capability analysis on a precision aircraft shaft line.</strong> One in three shafts was scrapped or reworked. A reliability model of the line traced the largest share of failures to one grinding operation, and a capability study showed the cause was process variation, not the drawing. In-process air gauging, a reaction plan, updated SOPs and operator training raised first-pass yield at the grind from 84.4% to 97.75%.</p>
     <dl class="meta">
-      <div><dt>Product</dt><dd>High-precision aircraft shafts, 240 per year</dd></div>
-      <div><dt>Line</dt><dd>9 operations in sequence</dd></div>
-      <div><dt>Tools</dt><dd>Series reliability, Pareto, FMEA, Cp/Cpk, SPC</dd></div>
-      <div><dt>Fix</dt><dd>In-process air gauging, reaction plan, SOPs, training</dd></div>
+      <div><dt>Product</dt><dd>High-precision aircraft shafts, 240 per year, 9-operation line</dd></div>
+      <div><dt>Analysis</dt><dd>Series reliability, Pareto, PFMEA, Cp/Cpk, SPC</dd></div>
+      <div><dt>Corrective action</dt><dd>In-process air gauging, reaction plan, SOPs, operator training</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>84.4% → 97.75%</b><span class="k">First-pass yield at Grind</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>Cp 0.50 → 1.10</b><span class="k">Process capability</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>−54%</b><span class="k">Grind variation (σ)</span><span class="pill p-meas">measured</span></div><div class="kpi"><b>0.71 → 0.80</b><span class="k">Line reliability</span><span class="pill p-calc">calculated</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · How I found it</span><h3>Follow failures to the source</h3><p>Final inspection caught 35% of failures, but inspection doesn't make defects. Moving each catch back to the operation that caused it showed Grind behind 41% of all failures.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>80 of 240 shafts</h3><p>The line's overall reliability was 0.71. Grind ran at 0.86 while every other step was 0.95 to 0.97, so it capped the whole line.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Variation, not the spec</h3><p>FMEA ranked the ID grind highest (RPN 640). The capability study gave Cp 0.50 on a ±0.00025 in tolerance. I added an air gauge at the machine, a drift reaction plan, updated SOPs and operator training.</p></div>
-      <div class="out"><span class="step">4 · What changed</span><h3>84.4% → 97.75% first-pass</h3><p>Variation fell 54%. Line reliability rose from 0.71 to 0.80, and Cp more than doubled, from 0.50 to 1.10.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
@@ -956,7 +944,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 <text x="39" y="221" font-size="10" class="t-mut">Op. 8 final inspection catches were traced back to the operation that caused them.</text>
 </svg>
 </div>
-        <figcaption><span class="fn">Fig. 1</span>The series model. Line reliability is the product of each step, so one weak step drags the whole line down.<span class="sk">Skills: reliability modeling</span></figcaption></figure>
+        <figcaption><span class="fn">Fig. 1</span>Series reliability model: line reliability is the product of each operation's reliability.</figcaption></figure>
       <div class="fig-pair">
         <figure class="fig"><div class="fig-scroll">
 <svg style="min-width:480px" viewBox="0 0 560 300" role="img" aria-labelledby="sh2t sh2d">
@@ -1003,7 +991,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 <text x="54" y="284" font-size="10" class="t-mut">outside tolerance (155,731 PPM)</text>
 </svg>
 </div>
-          <figcaption><span class="fn">Fig. 2</span>Before: σ = 0.000166 in on a 0.0005 in tolerance. The spread is wider than the window, so 15.6% of parts fall outside it.</figcaption></figure>
+          <figcaption><span class="fn">Fig. 2</span>Before: σ = 0.000166 in on a 0.0005 in tolerance; 15.6% outside limits.</figcaption></figure>
         <figure class="fig"><div class="fig-scroll">
 <svg style="min-width:480px" viewBox="0 0 560 300" role="img" aria-labelledby="sh3t sh3d">
 <title id="sh3t">Grind ID capability after the air gauge</title>
@@ -1049,7 +1037,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 <text x="54" y="284" font-size="10" class="t-mut">outside tolerance (22,536 PPM)</text>
 </svg>
 </div>
-          <figcaption><span class="fn">Fig. 3</span>After the in-process air gauge: σ = 0.000076 in, less than half. The rejected share falls from 15.6% to 2.25%.</figcaption></figure>
+          <figcaption><span class="fn">Fig. 3</span>After in-process air gauging: σ = 0.000076 in; rejects fall from 15.6% to 2.25%.</figcaption></figure>
       </div>
       <figure class="fig"><div class="fig-scroll">
 <svg viewBox="0 0 700 310" role="img" aria-labelledby="sh4t sh4d">
@@ -1097,38 +1085,41 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 <text x="372.3" y="244" font-size="11" class="t-ink" font-weight="600">0.800</text>
 </svg>
 </div>
-        <figcaption><span class="fn">Fig. 4</span>Each operation before and after. Only Grind changed, from 0.863 to 0.9775, and that alone lifted the line from 0.71 to 0.80.<span class="sk">Skills: process capability · root cause</span></figcaption></figure>
+        <figcaption><span class="fn">Fig. 4</span>Reliability by operation: only Grind changed (0.863 → 0.9775), lifting the line from 0.71 to 0.80.</figcaption></figure>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Results</h2>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>What</th><th>Before</th><th>After</th><th>Type</th></tr></thead>
+      <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Grind standard deviation</td><td class="num">0.000166 in</td><td class="num">0.000076 in</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td>Process capability (Cp)</td><td class="num">0.50</td><td class="num">1.10</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td><b>First-pass yield at Grind</b></td><td class="num">84.4%</td><td class="num"><b>97.75%</b></td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Rejects (PPM)</td><td class="num">155,731</td><td class="num">22,536</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Line reliability</td><td class="num">0.71</td><td class="num">0.80</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Grind failures per year</td><td class="num">33</td><td class="num">~6</td><td><span class="pill p-calc">projected</span></td></tr>
-        <tr><td>Annual savings vs cost</td><td class="num" colspan="2">~$810K vs $100K</td><td><span class="pill p-calc">projected</span></td></tr>
+        <tr><td>Share of line failures traced to Grind</td><td class="num">41%</td><td class="num">–</td><td>Calculated</td></tr>
+        <tr><td>PFMEA RPN, ID grind (highest)</td><td class="num">640</td><td class="num">–</td><td>Calculated</td></tr>
+        <tr><td>Grind standard deviation</td><td class="num">0.000166 in</td><td class="num">0.000076 in</td><td>Measured</td></tr>
+        <tr><td>Process capability (Cp)</td><td class="num">0.50</td><td class="num">1.10</td><td>Calculated</td></tr>
+        <tr><td><b>First-pass yield at Grind</b></td><td class="num">84.4%</td><td class="num"><b>97.75%</b></td><td>Calculated</td></tr>
+        <tr><td>Rejects (PPM)</td><td class="num">155,731</td><td class="num">22,536</td><td>Calculated</td></tr>
+        <tr><td>Line reliability</td><td class="num">0.71</td><td class="num">0.80</td><td>Calculated</td></tr>
+        <tr><td>Grind failures per year</td><td class="num">33</td><td class="num">~6</td><td>Projected</td></tr>
+        <tr><td>Annual savings vs cost</td><td class="num" colspan="2">~$810K vs $100K</td><td>Projected</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">What I learned</h2>
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
     <div class="lessons">
-      <div><h3>Inspection is not a cause</h3><p>The biggest bar on the first Pareto was the inspection step. Re-assigning catches to their source changed the answer.</p></div>
-      <div><h3>Check the spread first</h3><p>When Cp is low, tightening the operator or the drawing won't help. The process itself has to get steadier.</p></div>
-      <div><h3>Control at the machine</h3><p>Measuring at the grinder, with a clear reaction plan, catches drift before the part moves on.</p></div>
+      <div><h3>Source attribution</h3><p>Assign failures to the operation that causes them, not the inspection step that catches them.</p></div>
+      <div><h3>Capability first</h3><p>Low Cp calls for less process variation, not tighter specs or operator pressure.</p></div>
+      <div><h3>Point-of-use control</h3><p>In-process gauging with a reaction plan stops drift at the machine.</p></div>
+      <div><h3>Weakest link</h3><p>In a series line, one weak operation caps total reliability.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>Series reliability · Pareto · PFMEA · process capability (Cp/Cpk) · root cause analysis · corrective action · cost-benefit</dd></div><div><dt>Tools</dt><dd>Air gauge</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>Series reliability | Pareto | PFMEA | Process capability (Cp/Cpk) | Root cause analysis | Corrective action | Cost-benefit analysis</dd></div><div><dt>Tools</dt><dd>Air gauge</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
