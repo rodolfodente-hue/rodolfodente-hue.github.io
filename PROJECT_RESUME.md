@@ -1,6 +1,6 @@
 # Project resume
 
-Next action: Rodolfo approves the first-person cleanup in the mock (home intro, Skills page header, "Drawing:" captions, "Corrections for Rev A"); then rebuild and push. Change content in the mock and rebuild.
+Next action: None pending; change content in the mock and rebuild.
 
 Last update: 2026-12-18, Claude Code.
 
