@@ -1396,32 +1396,20 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Steel shelf bracket FEA</p>
     <h1>Steel Shelf Bracket FEA and Verification</h1>
-    <p class="lede">Checking a formed steel shelf bracket against a safety factor of 2, I found a stress peak that was a modeling error, not a real stress. Fixing the supports gave a result that matched hand calculations within 0.9%.</p>
+    <p class="lede"><strong>Finite element analysis and verification of a formed steel shelf bracket.</strong> A mesh convergence study showed the peak stress at the fixed edge rising with every refinement: a support singularity, not a real stress. Modeling the actual screw supports and wall bearing placed the governing stress at the inner bend, within 0.9% of curved-beam theory, for a factor of safety of 3.9 against a target of 2.</p>
     <dl class="meta">
-      <div><dt>Part</dt><dd>ASTM A36 bracket, 0.250 in plate, 6 × 4 × 2 in</dd></div>
-      <div><dt>Load</dt><dd>50 lbf on the shelf, factor-of-safety target 2</dd></div>
-      <div><dt>Tools</dt><dd>Abaqus/Standard, SOLIDWORKS, hand calculations</dd></div>
+      <div><dt>Part</dt><dd>ASTM A36 bracket, 0.250 in plate, 6 × 4 × 2 in; 50 lbf design load</dd></div>
+      <div><dt>Analysis</dt><dd>Linear static FEA, mesh convergence, hand-calculation verification, topology study</dd></div>
       <div><dt>Drawing</dt><dd>ASME Y14.5-2018, third-angle</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>3.9</b><span class="k">Factor of safety, target 2</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>0.9%</b><span class="k">From curved-beam theory</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>0.7%</b><span class="k">Spread across three meshes</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>50 lbf</b><span class="k">Design load</span><span class="pill p-cw">scope</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · How I found it</span><h3>A peak that kept growing</h3><p>Across four meshes, deflection changed less than 0.25%, but the peak stress at the fixed edge climbed from 11,461 to 19,350 psi.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>A false failure</h3><p>Taken at face value, that peak would have rejected a bracket that is actually safe.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Find the cause, then verify</h3><p>Traced it to a rigid support edge (a singularity). Replaced it with screw patches and wall bearing, then checked equilibrium, three meshes and beam theory.</p></div>
-      <div class="out"><span class="step">4 · What changed</span><h3>FoS 3.9, verified</h3><p>The real governing stress is at the inner bend: 9,233 psi, within 0.9% of curved-beam theory.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
     <div class="figs">
       <div class="fig-pair">
         <figure class="fig"><img src="img/bracket-iso.jpg" alt="Steel shelf bracket model, shelf on top and leg down the wall" loading="lazy">
-          <figcaption><span class="fn">Fig. 1</span>The bracket as installed: shelf on top, leg against the wall. The governing stress is at the inside of the bend.</figcaption></figure>
+          <figcaption><span class="fn">Fig. 1</span>Bracket as installed: shelf on top, leg against the wall; governing stress at the inner bend.</figcaption></figure>
         <figure class="fig">
           <div class="tbl-wrap"><table>
             <thead><tr><th>Check</th><th>Model</th><th>Reference</th></tr></thead>
@@ -1433,7 +1421,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
               <tr><td>Shelf-tip deflection</td><td class="num">0.0265 in</td><td class="num">0.025–0.027 in</td></tr>
             </tbody>
           </table></div>
-          <figcaption><span class="fn">Fig. 2</span>Verification checks. Every model result has an independent reference.<span class="sk">Skills: FEA · V&amp;V</span></figcaption>
+          <figcaption><span class="fn">Fig. 2</span>Verification checks: each model result against an independent reference.</figcaption>
         </figure>
       </div>
     </div>
@@ -1442,27 +1430,29 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Results</h2>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>What</th><th>Value</th><th>How I know</th><th>Type</th></tr></thead>
+      <thead><tr><th>Result</th><th>Value</th><th>Basis</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Governing stress (inner bend)</td><td class="num">9,233 psi</td><td>Three meshes and curved-beam theory</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td><b>Factor of safety</b></td><td class="num"><b>3.9</b></td><td>Yield 36,259 psi ÷ governing stress (target 2)</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Material that could come out</td><td>Lower leg and shelf tip</td><td>Topology study, 70% volume limit</td><td><span class="pill p-sim">simulated</span></td></tr>
+        <tr><td>Peak stress at rigid support edge, four meshes</td><td class="num">11,461 → 19,350 psi</td><td>Did not converge while deflection changed &lt;0.25%: singularity</td><td>Simulated</td></tr>
+        <tr><td>Governing stress (inner bend)</td><td class="num">9,233 psi</td><td>Three meshes and curved-beam theory</td><td>Calculated</td></tr>
+        <tr><td><b>Factor of safety</b></td><td class="num"><b>3.9</b></td><td>Yield 36,259 psi ÷ governing stress (target 2)</td><td>Calculated</td></tr>
+        <tr><td>Material that could come out</td><td>Lower leg and shelf tip</td><td>Topology study, 70% volume limit</td><td>Simulated</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">What I learned</h2>
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
     <div class="lessons">
-      <div><h3>Converge or question</h3><p>A stress that grows with every refinement is a warning about the model, not the part.</p></div>
-      <div><h3>Check the reactions</h3><p>A reaction-force review caught a support placed in the wrong spot.</p></div>
-      <div><h3>Verify every number</h3><p>Each model result was checked against an independent reference: equilibrium, a mesh study and hand calculations.</p></div>
+      <div><h3>Converge or question</h3><p>A stress that grows with every mesh refinement points to the model, not the part.</p></div>
+      <div><h3>Real boundary conditions</h3><p>Screw patches and wall bearing replace an idealized rigid edge that creates false peaks.</p></div>
+      <div><h3>Check the reactions</h3><p>A reaction-force review catches a support placed in the wrong location.</p></div>
+      <div><h3>Verify every number</h3><p>Equilibrium, mesh study and hand calculations give each model result an independent reference.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>FEA · verification and validation · mesh convergence · root cause analysis · GD&amp;T drawing · topology optimization</dd></div><div><dt>Tools</dt><dd>Abaqus/CAE, SOLIDWORKS, Python (Abaqus scripting)</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>FEA | Verification and validation | Mesh convergence | Root cause analysis | Hand calculations | GD&amp;T drawing | Topology optimization</dd></div><div><dt>Tools</dt><dd>Abaqus/CAE | Abaqus/Standard | SOLIDWORKS | Python (Abaqus scripting)</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
