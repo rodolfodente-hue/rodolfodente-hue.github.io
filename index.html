@@ -1516,30 +1516,18 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Product launch schedule</p>
     <h1>Product Launch Schedule: Critical Path</h1>
-    <p class="lede">A new-product launch with 25 activities across R&amp;D, marketing and advertising. I built the network and Gantt chart, found the 11 activities that set the launch date, and priced the cheapest way to finish sooner.</p>
+    <p class="lede"><strong>Critical path scheduling and crash-cost analysis for a new-product launch.</strong> A 25-activity launch across R&amp;D, marketing and advertising was modeled as an activity-on-node network with forward and backward passes. Eleven zero-slack activities set the 52-week earliest finish, and crash analysis priced each week saved, from 4 weeks for $7,200 to the 6-week maximum for $14,200.</p>
     <dl class="meta">
-      <div><dt>Scope</dt><dd>25 activities, three departments</dd></div>
-      <div><dt>Tools</dt><dd>Activity-on-node network, Gantt chart, crash analysis in Excel</dd></div>
-      <div><dt>Schedule</dt><dd>52 weeks, earliest finish</dd></div>
-      <div><dt>Result type</dt><dd>Calculated</dd></div>
+      <div><dt>Scope</dt><dd>25 activities across R&amp;D, marketing and advertising</dd></div>
+      <div><dt>Analysis</dt><dd>Activity-on-node network, forward and backward pass, slack, crash cost per week</dd></div>
+      <div><dt>Output</dt><dd>Gantt chart, critical path, crash-cost options</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>52 wk</b><span class="k">Earliest-finish schedule</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>11</b><span class="k">Zero-slack activities on the critical path</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>−6 wk</b><span class="k">Maximum crash, $14,200 added</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>25</b><span class="k">Activities across three departments</span><span class="pill p-cw">scope</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · The question</span><h3>When can we launch?</h3><p>Three departments, many hand-offs, and a launch date nobody could defend.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>Know what can't slip</h3><p>Only some tasks decide the date. Managers need to know which ones to protect.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Network, then crash</h3><p>Forward and backward pass for every activity, slack for each, then cost per week saved for the activities that could be shortened.</p></div>
-      <div class="out"><span class="step">4 · Result</span><h3>52 weeks, or 46 for $14,200</h3><p>11 zero-slack activities set the date. Cutting 4 weeks costs $7,200; the full 6 weeks costs $14,200.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
     <div class="figs">
-      <figure class="fig"><img src="img/plan-gantt.jpg" alt="Gantt chart with critical path tasks in red" loading="lazy"><figcaption><span class="fn">Fig. 1</span>Gantt chart. Critical-path tasks are marked red.<span class="sk">Skills: scheduling · critical path</span></figcaption></figure>
+      <figure class="fig"><img src="img/plan-gantt.jpg" alt="Gantt chart with critical path tasks in red" loading="lazy"><figcaption><span class="fn">Fig. 1</span>Gantt chart with critical-path activities in red.</figcaption></figure>
       <figure class="fig"><img src="img/plan-aon.jpg" alt="Activity-on-node network and crash analysis" loading="lazy"><figcaption><span class="fn">Fig. 2</span>Activity-on-node network and the crash-cost table.</figcaption></figure>
     </div>
   </div></section>
@@ -1549,17 +1537,27 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
     <div class="tbl-wrap"><table>
       <thead><tr><th>Option</th><th>Duration</th><th>Added cost</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Earliest-finish schedule</td><td class="num">52 weeks</td><td class="num">—</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Crash 4 weeks</td><td class="num">48 weeks</td><td class="num">$7,200</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Crash 5 weeks</td><td class="num">47 weeks</td><td class="num">$10,700</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Crash 6 weeks (maximum)</td><td class="num">46 weeks</td><td class="num">$14,200</td><td><span class="pill p-calc">calculated</span></td></tr>
+        <tr><td>Earliest-finish schedule</td><td class="num">52 weeks</td><td class="num">—</td><td>Calculated</td></tr>
+        <tr><td>Crash 4 weeks</td><td class="num">48 weeks</td><td class="num">$7,200</td><td>Calculated</td></tr>
+        <tr><td>Crash 5 weeks</td><td class="num">47 weeks</td><td class="num">$10,700</td><td>Calculated</td></tr>
+        <tr><td>Crash 6 weeks (maximum)</td><td class="num">46 weeks</td><td class="num">$14,200</td><td>Calculated</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
+    <div class="lessons">
+      <div><h3>Protect the critical path</h3><p>Only the 11 zero-slack activities move the launch date; they get the closest tracking.</p></div>
+      <div><h3>Slack is buffer</h3><p>Activities off the critical path can slip within their slack without delaying launch.</p></div>
+      <div><h3>Crash cheapest first</h3><p>Shorten the critical activity with the lowest cost per week saved, then recheck the path.</p></div>
+      <div><h3>Speed gets expensive</h3><p>The first 4 weeks average $1,800 per week; weeks 5 and 6 cost $3,500 each.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>Critical path · crash analysis · project scheduling</dd></div><div><dt>Tools</dt><dd>Microsoft Excel</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>Critical path method | Crash analysis | Project scheduling | Gantt charts</dd></div><div><dt>Tools</dt><dd>Microsoft Excel</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
