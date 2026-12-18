@@ -1136,32 +1136,20 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Forestry harvester FMEA</p>
     <h1>Forestry Harvester Hose FMEA</h1>
-    <p class="lede">The crane's rotator hoses on a forestry harvester kept bursting in the field with no warning. An FMEA showed the real risk was that nobody could see a failure coming.</p>
+    <p class="lede"><strong>Failure mode and effects analysis of hydraulic hoses on a forestry harvester crane.</strong> Hose ruptures caused unplanned machine downtime in the field. System sectioning and 5 Whys root cause analysis localized the critical failures to the head rotator, where hoses impact and snag on wood. The FMEA ranked impact as the top risk (RPN 160), driven by low detectability; recommended controls are hose rerouting and guarding, abrasion sleeves, shift-inspection checks and operator retraining.</p>
     <dl class="meta">
-      <div><dt>Machine</dt><dd>John Deere 1270D harvester, hydraulic crane</dd></div>
+      <div><dt>Machine</dt><dd>John Deere 1270E harvester, hydraulic crane</dd></div>
       <div><dt>Component</dt><dd>Rotator hydraulic hoses, up to 41.5 MPa</dd></div>
-      <div><dt>Tools</dt><dd>FMEA, RPN scoring, root-cause analysis, field data</dd></div>
-      <div><dt>Context</dt><dd>John Deere internship and senior project in reliability-centered maintenance</dd></div>
+      <div><dt>Analysis</dt><dd>5 Whys, FMEA, RPN scoring, field data</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>RPN 160</b><span class="k">Top risk: impact from the head and from trees</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>4</b><span class="k">Failure modes scored</span><span class="pill p-cw">scope</span></div><div class="kpi"><b>Detection 8</b><span class="k">The score behind the top risks</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>4</b><span class="k">Controls recommended</span><span class="pill p-qual">recommended</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · How I found it</span><h3>Sudden ruptures</h3><p>Rotator hoses failed by impact from the harvester head and from trees, by snagging, and by rubbing against each other. Each one stopped the crane.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>Downtime far from a shop</h3><p>A burst hose means a stopped machine in the forest, emergency repair and hydraulic oil on the ground.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Score, then attack detection</h3><p>I scored each failure mode for severity, occurrence and detection. The top RPNs (160) came from poor detection: hoses show almost no warning before they burst.</p></div>
-      <div class="out"><span class="step">4 · What I delivered</span><h3>Critical components identified</h3><p>A completed FMEA that ranks every hose failure mode by risk and names the critical components, with a recommended control for each.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
     <div class="figs">
       <div class="fig-pair">
         <figure class="fig"><img src="img/fmea-hoses.jpg" alt="Harvester head with the rotator hoses circled" loading="lazy">
-          <figcaption><span class="fn">Fig. 1</span>The rotator hoses in the field (circled). Exposed to the head, to trees and to each other.</figcaption></figure>
+          <figcaption><span class="fn">Fig. 1</span>Rotator hoses in the field (circled), exposed to the head, trees and each other.</figcaption></figure>
         <figure class="fig">
           <div class="tbl-wrap"><table>
             <thead><tr><th>Failure mode</th><th>S</th><th>O</th><th>D</th><th>RPN</th></tr></thead>
@@ -1172,37 +1160,38 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
               <tr><td>Hose-to-hose wear</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">100</td></tr>
             </tbody>
           </table></div>
-          <figcaption><span class="fn">Fig. 2</span>The FMEA. Detection scores of 8 drive the top risks.<span class="sk">Skills: FMEA · RPN prioritization</span></figcaption>
+          <figcaption><span class="fn">Fig. 2</span>FMEA scoring: detection scores of 8 drive the top risks (RPN 160).</figcaption>
         </figure>
       </div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">My recommendations</h2>
+    <h2 style="margin-bottom:18px">Recommended controls</h2>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>Risk</th><th>Control</th><th>Type</th></tr></thead>
+      <thead><tr><th>Risk</th><th>Control</th></tr></thead>
       <tbody>
-        <tr><td>Impact (head, trees)</td><td>Reroute and secure hoses, heavy-duty sleeve, deflectors</td><td><span class="pill p-qual">recommended</span></td></tr>
-        <tr><td>Snagging</td><td>Routing check added to the pre- and post-shift inspection</td><td><span class="pill p-qual">recommended</span></td></tr>
-        <tr><td>Wear</td><td>Abrasion sleeves and a written wear limit</td><td><span class="pill p-qual">recommended</span></td></tr>
-        <tr><td>Operator pressure</td><td>Retraining on speed limits and risk awareness</td><td><span class="pill p-qual">recommended</span></td></tr>
+        <tr><td>Impact (head, trees)</td><td>Reroute and secure hoses, heavy-duty sleeve, deflectors</td></tr>
+        <tr><td>Snagging</td><td>Routing check added to the pre- and post-shift inspection</td></tr>
+        <tr><td>Wear</td><td>Abrasion sleeves and a written wear limit</td></tr>
+        <tr><td>Operator pressure</td><td>Retraining on speed limits and risk awareness</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">What I learned</h2>
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
     <div class="lessons">
-      <div><h3>Detection is a design choice</h3><p>When a part gives no warning, the inspection plan has to create one.</p></div>
-      <div><h3>People are part of the system</h3><p>Production targets pushed operators to work faster near the hoses. Training belongs in the fix.</p></div>
-      <div><h3>Rank before you spend</h3><p>The RPN ranking shows where inspection time and money should go first.</p></div>
+      <div><h3>Detection by design</h3><p>When a component gives no warning, the inspection plan must create one.</p></div>
+      <div><h3>Fixed severity</h3><p>With severity constant, risk falls only through better detection or lower occurrence.</p></div>
+      <div><h3>Human factors</h3><p>Production pressure near the hoses belongs in the corrective action.</p></div>
+      <div><h3>Risk-based priority</h3><p>RPN ranking directs inspection time and spend.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>FMEA · RPN prioritization · root cause analysis · corrective action · reliability-centered maintenance · field data</dd></div><div><dt>Tools</dt><dd>FMEA worksheet, field inspection data</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>5 Whys | FMEA | RPN prioritization | Root cause analysis | Corrective action | Reliability-centered maintenance | Field data analysis</dd></div><div><dt>Tools</dt><dd>FMEA worksheet | Field inspection data</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
