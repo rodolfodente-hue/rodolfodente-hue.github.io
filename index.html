@@ -728,7 +728,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Defect tracking</p>
     <h1>Defect Tracking and Production Visibility</h1>
-    <p class="lede"><strong>Defect traceability that moved defect detection from the customer to the line.</strong> Defects and rework were not tracked, so customers found some of them: four or five complaint emails a day. A production control system, built from scratch with quality tracking, now logs each defect by type and station, traces who worked on each part, and feeds a Pareto review in the daily morning meeting. Customer complaint emails fell to one or two a day, with some days at zero (measured).</p>
+    <p class="lede"><strong>Defect traceability that moved defect detection from the customer to the line.</strong> Defects and rework were not tracked, so customers found some of them: four or five complaint emails a day. A production control system, built from scratch with quality tracking, now logs each defect by type and station, traces who worked on each part, and feeds a Pareto review in the daily morning meeting. Customer complaint emails fell to one or two a day, with some days at zero.</p>
     <dl class="meta">
       <div><dt>Quality system</dt><dd>Defect categories, station logging, rework case tracking, operator traceability; 25 operators trained</dd></div>
       <div><dt>Reporting</dt><dd>Pareto and trend reports, live dashboard, daily morning review</dd></div>
@@ -804,25 +804,13 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Production interruption loss analysis</p>
     <h1>Production Interruption Loss Analysis</h1>
-    <p class="lede">I logged and timed every interruption on the line by cause and ranked the losses with a Pareto. The third-largest loss, late restarts around breaks, cost almost nothing to fix. The team chose to attack it, and that loss fell by half.</p>
+    <p class="lede"><strong>Time study and Pareto analysis to reduce line interruption loss.</strong> Interruptions logged by cause and duration across 9 loss categories; late restarts around breaks ranked third, at ~14% of lost time. Countermeasure: a fully automated PA system for production support, developed and installed, with scheduled break calls and station-screen banners on two lines. Break-related loss reduced 50% and still falling.</p>
     <dl class="meta">
-      <div><dt>Role</dt><dd>Logged and ranked the losses, led the team's choice, set up the countermeasure</dd></div>
-      <div><dt>Where</dt><dd>Fully custom, made-to-order production line, Massachusetts</dd></div>
-      <div><dt>Tools</dt><dd>Stopwatch time study, Excel interruption log, Pareto</dd></div>
-      <div><dt>Status</dt><dd>Break calls in daily use on two lines</dd></div>
+      <div><dt>Analysis</dt><dd>Time study, loss logging by cause, Pareto prioritization</dd></div>
+      <div><dt>Countermeasure</dt><dd>Automated PA system, developed and installed; scheduled break calls and station-screen banners</dd></div>
+      <div><dt>Equipment</dt><dd>Automated PA system, Raspberry Pi screens, Excel</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>9</b><span class="k">Causes of lost time logged and ranked</span><span class="pill p-meas">measured</span></div><div class="kpi"><b>~14%</b><span class="k">Lost time from late restarts around breaks, #3 in the Pareto</span><span class="pill p-meas">measured</span></div><div class="kpi"><b>−50%</b><span class="k">Break-related loss after the change</span><span class="pill p-meas">measured</span></div><div class="kpi"><b>2 lines</b><span class="k">Break calls in daily use</span><span class="pill p-qual">implemented</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · How I found it</span><h3>Log every stop</h3><p>During the flow study I logged and timed every interruption on the line, with its cause and length, in an Excel log. Breaks kept showing up: the line stopped before the break and restarted late after it.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>Rank the losses</h3><p>A Pareto of the 9 causes put late restarts around breaks third, at about 14% of all lost time. It was a top-three loss and needed no equipment to fix.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Team chose, I built it</h3><p>I took the Pareto to the team and we chose which loss to attack. The countermeasure: a scheduled call at the start and end of each break, with an on-screen banner, on both lines.</p></div>
-      <div class="out"><span class="step">4 · What changed</span><h3>−50% break loss</h3><p>Measured with the same time study as the baseline. Since the loss became visible, it has kept going down.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
@@ -843,7 +831,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
             <text x="639.6" y="314" font-size="10" class="t-mut" text-anchor="end">bars: share of all lost line time &#183; line: cumulative share</text>
           </svg>
         </div>
-        <figcaption><span class="fn">Fig. 1</span>Every interruption in the time study, logged with its cause and length in an Excel log and ranked as a share of all lost time. The line is the cumulative share, calculated from the rounded values. Late restarts around breaks were the third-largest loss, and the team chose to attack it.<span class="sk">Skills: time study &#183; interruption loss analysis &#183; Pareto prioritization</span></figcaption>
+        <figcaption><span class="fn">Fig. 1</span>Lost line time by cause, share of total, with cumulative share (calculated from rounded values). Late restarts around breaks ranked third.</figcaption>
       </figure>
       <figure class="fig">
         <div class="fig-scroll">
@@ -860,7 +848,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
             </g>
           </svg>
         </div>
-        <figcaption><span class="fn">Fig. 2</span>The countermeasure: what the log showed around each break, and what changed. Illustration, not to scale.<span class="sk">Skills: standard work · visual management</span></figcaption>
+        <figcaption><span class="fn">Fig. 2</span>Break timeline before and after the countermeasure. Illustration, not to scale.</figcaption>
       </figure>
     </div>
   </div></section>
@@ -868,29 +856,27 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Results</h2>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>What</th><th>Value</th><th>How I know</th><th>Type</th></tr></thead>
+      <thead><tr><th>Metric</th><th>Value</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Causes of lost time logged and ranked</td><td class="num">9</td><td>Time study and Excel interruption log</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td>Share of lost time from late restarts around breaks, before</td><td class="num">~14% (#3)</td><td>Pareto of the interruption log</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td><b>Break-related loss after the change</b></td><td class="num"><b>−50%</b></td><td>Same time study as the baseline</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td>Trend since</td><td class="num">Still falling</td><td>Ongoing interruption tracking</td><td><span class="pill p-meas">measured</span></td></tr>
+        <tr><td>Lost time from late restarts around breaks, before</td><td class="num">~14% (#3 of 9 causes)</td><td>Measured</td></tr>
+        <tr><td>Break-related loss after the change</td><td class="num">−50%, still falling</td><td>Measured</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">What I learned</h2>
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
     <div class="lessons">
-      <div><h3>Small losses add up</h3><p>A few minutes per break looked like nothing until the log added them up across the line.</p></div>
-      <div><h3>Let the team pick</h3><p>The fix came from the team meeting, so nobody had to be sold on it.</p></div>
-      <div><h3>Same signal for all</h3><p>One call and one visual cue mean nobody depends on a coworker to know it's time.</p></div>
-      <div><h3>Visibility sustains it</h3><p>Once the loss was measured and shared, the crew kept pushing it down.</p></div>
+      <div><h3>Loss quantification</h3><p>Short, repeated stops add up to a top-three loss.</p></div>
+      <div><h3>Team selection</h3><p>Countermeasures chosen by the team are adopted faster.</p></div>
+      <div><h3>Standardized signals</h3><p>One audible and visual cue removes operator dependence.</p></div>
+      <div><h3>Sustainment</h3><p>Measured, visible losses keep declining.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>Time study · interruption loss analysis · Pareto prioritization · team problem-solving · standard work · visual management</dd></div><div><dt>Tools</dt><dd>Stopwatch, Microsoft Excel (interruption log), shop PA system, Raspberry Pi station screens</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>Time study | Interruption loss analysis | Pareto prioritization | Team problem-solving | Standard work | Visual management | Production automation</dd></div><div><dt>Tools</dt><dd>Stopwatch | Microsoft Excel | Automated PA system | Raspberry Pi station screens</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
