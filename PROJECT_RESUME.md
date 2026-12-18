@@ -1,11 +1,12 @@
 # Project resume
 
-Next action: None pending; optionally drop "cut off" from the Face and Turn panel caption (its clip now ends at 7 s); change content in the mock and rebuild.
+Next action: Rodolfo approves the first-person cleanup in the mock (home intro, Skills page header, "Drawing:" captions, "Corrections for Rev A"); then rebuild and push. Change content in the mock and rebuild.
 
 Last update: 2026-12-18, Claude Code.
 
 ## Status
 
+- 2026-12-18 (Claude Code): all 12 work sample pages rebuilt to the page standard (bold capability intro, three-item fact list, no story/KPI/pills, Results with plain Type column, four Engineering takeaways, " | " footer); work cards show picture, category box, title, skill boxes; badges removed site-wide; Work Samples header "Engineering work samples"; course/school/training labels removed from pages, Skills page and part popups; home video caption rewritten. Last site commit 1358755.
 - Live at https://rodolfosilva.engineer (custom domain, HTTPS enforced). The old
   `rodolfodente-hue.github.io` addresses redirect to it.
 - The portfolio at the site root is built from the private mock (v15 plus later
