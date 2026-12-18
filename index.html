@@ -550,47 +550,17 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Production line flow</p>
     <h1>Production Line Flow and Capacity Improvement</h1>
-    <p class="lede">I mapped a fully custom, made-to-order production line, where every order is different, and found that almost all of its lead time was waiting. Rebalancing the line around its slowest station raised daily output by 24%.</p>
+    <p class="lede"><strong>Value stream mapping, bottleneck analysis and simulation on a made-to-order production line.</strong> The line reached about 94% of plan, and only 0.26% of its lead time added value. A time study, daily queue counts and a Plant Simulation model traced the gap to one finishing station 7% too slow for demand. Rebalancing labor around that station with painted floor zones and move rules raised daily output 24%.</p>
     <dl class="meta">
-      <div><dt>Scope</dt><dd>Order release to shipping, 17 steps</dd></div>
-      <div><dt>Team</dt><dd>I led the study; the crew and managers ran the changes</dd></div>
-      <div><dt>Tools</dt><dd>Stopwatch time study, Excel, Siemens Plant Simulation</dd></div>
-      <div><dt>Where</dt><dd>Fully custom, made-to-order production line, Massachusetts</dd></div>
+      <div><dt>Scope</dt><dd>Made-to-order products, order release to shipping, 17 steps</dd></div>
+      <div><dt>Analysis</dt><dd>Value stream map, time study, Little's Law queue analysis, discrete-event simulation</dd></div>
+      <div><dt>Implementation</dt><dd>Labor rebalancing, painted floor zones, move rules; five improvement programs presented to the owners</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>+24%</b><span class="k">Daily output after rebalancing</span><span class="pill p-meas">measured</span></div><div class="kpi"><b>0.26%</b><span class="k">Share of lead time that adds value</span><span class="pill p-meas">measured</span></div><div class="kpi"><b>2.9×</b><span class="k">Queue before Station 11 vs what it needs</span><span class="pill p-meas">measured</span></div><div class="kpi"><b>+48%</b><span class="k">Long-term future state</span><span class="pill p-sim">simulated</span></div></div>
   </div>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · How I found it</span><h3>A map of where time goes</h3><p>I walked every order from release to shipping with a stopwatch and counted the units waiting at each handoff. Only 0.26% of the lead time changed the product.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>The plan kept slipping</h3><p>The line hit about 94% of its plan. One finishing station was 7% too slow for demand, and queues in front of it hid the real problem.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Measure, model, rebalance</h3><p>Daily queue counts and a stoppage log (its losses are ranked in <a href="#p-breaks">Production Interruption Loss Analysis</a>), a simulation to test the idea, then painted floor zones and simple move rules so people shift to where the work is.</p></div>
-      <div class="out"><span class="step">4 · What changed</span><h3>+24% daily output</h3><p>Measured in production after the change, against the capacity baseline from the study. The simulation shows room for more.</p></div>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap split">
-    <div class="prose">
-      <h2>The line</h2>
-      <p>Solid-wood products, every one built to a customer's order. Each unit passes through 17 steps: cutting and kitting, joinery machining, assembly, three rounds of sanding, two coats of finish and final QC.</p>
-      <p>Putty needs 10 minutes to set and each coat needs 20 minutes to cure. Those waits are part of the process. Anything longer than that is a queue, and queues were where the time went.</p>
-    </div>
-    <div class="prose">
-      <h2>My part</h2>
-      <ul>
-        <li>Mapped the line and the paperwork that drives it.</li>
-        <li>Timed every station and separated real work from handling.</li>
-        <li>Built the Excel workbook the floor data went into.</li>
-        <li>Built the line in Siemens Plant Simulation.</li>
-        <li>Presented five improvement programs to the owners and managers.</li>
-      </ul>
-      <p>Operators explained the work and its exceptions. Managers picked the programs, and the crew made them stick.</p>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">Evidence</h2>
+    <h2 style="margin-bottom:8px">Evidence</h2>
+    <p style="margin:0 0 18px">Stoppage losses from the same study are ranked in <a href="#p-breaks">Production Interruption Loss Analysis</a>.</p>
     <div class="figs">
       <figure class="fig" id="fig-route">
         <div class="fig-scroll">
@@ -606,7 +576,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
             <text x="376" y="22" font-size="10" class="t-mut">+10 min set after S7 · +20 min cure after S10 and S12</text>
           </svg>
         </div>
-        <figcaption><span class="fn">Fig. 2</span>Time per unit at each station (station time divided by the people on it), from my stopwatch study. Station 12, in finishing, was the slowest station and set the pace for the whole line, so every fix had to protect it.<span class="sk">Skills: time study · bottleneck identification</span></figcaption>
+        <figcaption><span class="fn">Fig. 2</span><strong>Time study and bottleneck identification.</strong> Station 12 runs 59.8 s per unit, the slowest station: it sets line capacity, so every change protects it.</figcaption>
       </figure>
 
       <figure class="fig" id="fig-wip">
@@ -624,7 +594,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
             <text x="330" y="160" font-size="10" class="t-mut">target 24</text>
           </svg>
         </div>
-        <figcaption><span class="fn">Fig. 3</span>Units waiting at each handoff, counted at the same times every day, against the minimum each queue needs (black marker, from Little's Law). * includes a required cure or set area. The queue before Station 11 held almost three times what it needed, which told me upstream was pushing work, not protecting the line.<span class="sk">Skills: WIP analysis · Little's Law · Excel</span></figcaption>
+        <figcaption><span class="fn">Fig. 3</span><strong>WIP analysis with Little's Law.</strong> The queue before Station 11 averages 68.4 units against a 24-unit minimum (2.9×): upstream pushes work instead of pacing to the bottleneck. * Includes a required cure or set area.</figcaption>
       </figure>
 
       <figure class="fig" id="fig-sim">
@@ -644,7 +614,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
             <text x="542" y="118" font-size="10" class="t-saf">+24.5</text>
           </svg>
         </div>
-        <figcaption><span class="fn">Fig. 4</span>I built the line in Siemens Plant Simulation to test the idea before changing anything on the floor. Units sat in the first cure area 24.5 minutes longer than they needed to, because Station 11 couldn't take them. That pointed the fix at Station 11's pace.<span class="sk">Skills: discrete-event simulation</span></figcaption>
+        <figcaption><span class="fn">Fig. 4</span><strong>Discrete-event simulation (Plant Simulation).</strong> Units wait 44.5 min in Cure 1 against 20 required: Station 11 capacity, not cure time, limits flow. The rebalance was tested in the model before any floor change.</figcaption>
       </figure>
 
       <figure class="fig" id="fig-zones">
@@ -674,7 +644,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
             <text x="24" y="201" font-size="12" class="t-mut">Nobody has to call it. The floor shows when to move.</text>
           </svg>
         </div>
-        <figcaption><span class="fn">Fig. 5</span>The floor-zone standard I designed for finishing, redrawn here. Painted zones show what each spot is for, and a full cure area tells people where to go next. This is how the rebalancing actually happens on a busy day.<span class="sk">Skills: visual management · standard work</span></figcaption>
+        <figcaption><span class="fn">Fig. 5</span><strong>Visual management and standard work.</strong> Painted zones and one rule (cure area full → Station 10 operator moves to Station 11) shift labor to the bottleneck in real time, with no one calling it.</figcaption>
       </figure>
     </div>
   </div></section>
@@ -682,31 +652,31 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Results</h2>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>What</th><th>Value</th><th>How I know</th><th>Type</th></tr></thead>
+      <thead><tr><th>Result</th><th>Value</th><th>Basis</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Share of lead time that adds value</td><td class="num">0.26%</td><td>Time study and value stream map</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td>Queue before Station 11 vs what it needs</td><td class="num">2.9×</td><td>Daily queue counts vs Little's Law</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td>Defects per 100 units, before</td><td class="num">3.5</td><td>Set-aside logging during the study</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td>Extra time in the first cure area</td><td class="num">+24.5 min</td><td>Plant Simulation model</td><td><span class="pill p-sim">simulated</span></td></tr>
-        <tr><td><b>Daily output after rebalancing</b></td><td class="num"><b>+24%</b></td><td>Production count vs the study's capacity baseline</td><td><span class="pill p-meas">measured</span></td></tr>
-        <tr><td>Long-term future state</td><td class="num">+48%</td><td>Plant Simulation future-state model</td><td><span class="pill p-sim">simulated</span></td></tr>
+        <tr><td>Share of lead time that adds value</td><td class="num">0.26%</td><td>Time study and value stream map</td><td>Measured</td></tr>
+        <tr><td>Queue before Station 11 vs what it needs</td><td class="num">2.9×</td><td>Daily queue counts vs Little's Law</td><td>Measured</td></tr>
+        <tr><td>Defects per 100 units, before</td><td class="num">3.5</td><td>Set-aside logging during the study</td><td>Measured</td></tr>
+        <tr><td>Extra time in the first cure area</td><td class="num">+24.5 min</td><td>Plant Simulation model</td><td>Simulated</td></tr>
+        <tr><td><b>Daily output after rebalancing</b></td><td class="num"><b>+24%</b></td><td>Production count vs the study's capacity baseline</td><td>Measured</td></tr>
+        <tr><td>Long-term future state</td><td class="num">+48%</td><td>Plant Simulation future-state model</td><td>Simulated</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">What I learned</h2>
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
     <div class="lessons">
-      <div><h3>Count, don't guess</h3><p>Counting queues at the same times every day turned "there's too much on the floor" into a number for each handoff.</p></div>
-      <div><h3>Partial data lies</h3><p>Counting only some queues made lead time look like hours. Counting all of them showed days.</p></div>
-      <div><h3>Fix the queue, not the people</h3><p>The line didn't need more people. It needed people at the right station at the right time.</p></div>
-      <div><h3>Test before you move</h3><p>The simulation proved the idea before anything changed on the floor, and it maps the path to the +48% future state.</p></div>
+      <div><h3>Count, don't guess</h3><p>Queue counts at fixed times every day turned "too much on the floor" into a number for each handoff.</p></div>
+      <div><h3>Partial data misleads</h3><p>Counting only some queues made lead time look like hours; counting all of them showed days.</p></div>
+      <div><h3>Place people, don't add them</h3><p>The line needed operators at the right station at the right time, not more operators.</p></div>
+      <div><h3>Simulate before moving</h3><p>The model tested the rebalance before any floor change and maps the path to a +48% future state.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>Value stream mapping · time study · takt and capacity · bottleneck · WIP / Little's Law · line balancing · discrete-event simulation · visual management · standard work</dd></div><div><dt>Tools</dt><dd>Stopwatch, Microsoft Excel, Siemens Tecnomatix Plant Simulation</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>Value stream mapping | Time study | Takt and capacity | Bottleneck analysis | WIP and Little's Law | Line balancing | Discrete-event simulation | Visual management | Standard work</dd></div><div><dt>Tools</dt><dd>Microsoft Excel | Siemens Tecnomatix Plant Simulation</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
@@ -876,7 +846,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>Time study | Interruption loss analysis | Pareto prioritization | Team problem-solving | Standard work | Visual management | Production automation</dd></div><div><dt>Tools</dt><dd>Stopwatch | Microsoft Excel | Automated PA system | Raspberry Pi station screens</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>Time study | Interruption loss analysis | Pareto prioritization | Team problem-solving | Standard work | Visual management | Production automation</dd></div><div><dt>Tools</dt><dd>Microsoft Excel | Automated PA system | Raspberry Pi station screens</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
