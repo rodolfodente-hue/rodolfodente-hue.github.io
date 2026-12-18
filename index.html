@@ -1323,25 +1323,13 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
   <div class="wrap cs-head" style="padding-block:40px 0">
     <p class="crumb"><a href="#work">Work samples</a> / Production flow and lead time</p>
     <h1>Production Flow, Line Balancing and Lead Time</h1>
-    <p class="lede">A line that couldn't reach 28 units a day without overtime, and a 9-week lead time. Takt math, a variation study and a batch-size change fixed both on paper without new equipment.</p>
+    <p class="lede"><strong>Takt time, line balancing and batch sizing to meet demand and cut lead time.</strong> Two stations exceeded the 1,029 s takt, forcing daily overtime to reach 28 units per day, and inventory stretched total lead time to about 9 weeks. Rebalancing work across stations, reducing machining variation and moving molding from weekly to daily batches meets demand with the same 10 operators and no overtime, cutting projected lead time 64%, to about 3.2 weeks.</p>
     <dl class="meta">
-      <div><dt>Case</dt><dd>Graduate operations case, assembly, machining and molding</dd></div>
-      <div><dt>Demand</dt><dd>28 units per day</dd></div>
-      <div><dt>Tools</dt><dd>Takt time, line balancing, variation analysis, batch sizing</dd></div>
-      <div><dt>Result type</dt><dd>Modeled and projected</dd></div>
+      <div><dt>Demand</dt><dd>28 units per day, takt 1,029 s, 10 operators</dd></div>
+      <div><dt>Analysis</dt><dd>Takt time, line balancing, variation analysis, batch sizing</dd></div>
+      <div><dt>Scope</dt><dd>Assembly, machining and molding</dd></div>
     </dl>
-    <div class="kpis" aria-label="Key results"><div class="kpi"><b>−64%</b><span class="k">Total lead time, ~9 to ~3.2 weeks</span><span class="pill p-calc">projected</span></div><div class="kpi"><b>No overtime</b><span class="k">Assembly at 28 units per day</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>7.0 → 2.2 wk</b><span class="k">Molding inventory lead time</span><span class="pill p-calc">calculated</span></div><div class="kpi"><b>10</b><span class="k">Operators, same as before</span><span class="pill p-calc">calculated</span></div></div>
   </div>
-
-  <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">The story</h2>
-    <div class="arc">
-      <div><span class="step">1 · How I found it</span><h3>Two stations over takt</h3><p>Takt is 1,029 s. Electronics took 1,440 s (40% over) and one assembly station 1,152 s. Every other station had spare time.</p></div>
-      <div><span class="step">2 · Why it mattered</span><h3>Overtime and a long wait</h3><p>The line needed overtime every day, and inventory made total lead time about 9 weeks.</p></div>
-      <div><span class="step">3 · What I did</span><h3>Three fixes, three areas</h3><p>Moved work off the two slow stations. In machining, compared a faster process against a steadier one. In molding, cut batches from weekly to daily.</p></div>
-      <div class="out"><span class="step">4 · What changed</span><h3>No overtime, −64% lead time</h3><p>Balanced labor content is 999 s per unit, under takt with the same 10 people. Lead time drops from ~9 to ~3.2 weeks.</p></div>
-    </div>
-  </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Evidence</h2>
@@ -1360,7 +1348,7 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
             </g>
           </svg>
         </div>
-        <figcaption><span class="fn">Fig. 1</span>Cycle time by station against takt. Two stations are over; the rest have room to take work.<span class="sk">Skills: line balancing · takt time</span></figcaption>
+        <figcaption><span class="fn">Fig. 1</span>Station cycle times against the 1,029 s takt: Electronics (1,440 s) and one assembly station (1,152 s) exceed it.</figcaption>
       </figure>
     </div>
   </div></section>
@@ -1370,26 +1358,28 @@ dialog.detail::backdrop{background:rgba(10,15,20,.6)}
     <div class="tbl-wrap"><table>
       <thead><tr><th>Area</th><th>Before</th><th>After</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Assembly</td><td>Overtime to reach 28/day</td><td>28/day, no overtime</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td>Machining buffer (cut variation 50%)</td><td class="num">2 weeks</td><td class="num">1 week</td><td><span class="pill p-calc">projected</span></td></tr>
-        <tr><td>Molding (weekly → daily batches)</td><td class="num">7.0 weeks</td><td class="num">2.2 weeks</td><td><span class="pill p-calc">calculated</span></td></tr>
-        <tr><td><b>Total lead time</b></td><td class="num">~9 weeks</td><td class="num"><b>~3.2 weeks</b></td><td><span class="pill p-calc">projected</span></td></tr>
+        <tr><td>Balanced labor content per unit</td><td>Two stations over takt</td><td class="num">999 s, under takt</td><td>Calculated</td></tr>
+        <tr><td>Assembly</td><td>Overtime to reach 28/day</td><td>28/day, no overtime</td><td>Calculated</td></tr>
+        <tr><td>Machining buffer (cut variation 50%)</td><td class="num">2 weeks</td><td class="num">1 week</td><td>Projected</td></tr>
+        <tr><td>Molding (weekly → daily batches)</td><td class="num">7.0 weeks</td><td class="num">2.2 weeks</td><td>Calculated</td></tr>
+        <tr><td><b>Total lead time</b></td><td class="num">~9 weeks</td><td class="num"><b>~3.2 weeks</b></td><td>Projected</td></tr>
       </tbody>
     </table></div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <h2 style="margin-bottom:18px">What I learned</h2>
+    <h2 style="margin-bottom:18px">Engineering takeaways</h2>
     <div class="lessons">
-      <div><h3>Steady beats fast</h3><p>In machining, halving the variation did more for lead time than cutting the average time by 10%.</p></div>
-      <div><h3>Batch size is lead time</h3><p>More setups cost a little scrap but freed five weeks of inventory.</p></div>
-      <div><h3>Balance before you buy</h3><p>The line met demand with the same 10 people by moving work between stations, not by adding equipment.</p></div>
+      <div><h3>Constraint first</h3><p>Only two stations exceeded takt; rebalancing targets them.</p></div>
+      <div><h3>Variation over speed</h3><p>Halving machining variation shortened lead time more than a 10% faster process.</p></div>
+      <div><h3>Batch size is lead time</h3><p>Daily batches add setups but free about five weeks of inventory.</p></div>
+      <div><h3>Balance before buying</h3><p>Redistributed work met demand with the same 10 operators and no new equipment.</p></div>
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:18px">Skills and tools</h2>
-    <dl class="cs-foot"><div><dt>Skills</dt><dd>Takt time · line balancing · variation reduction · batch sizing · Lean</dd></div><div><dt>Tools</dt><dd>Microsoft Excel</dd></div></dl>
+    <dl class="cs-foot"><div><dt>Skills</dt><dd>Takt time | Line balancing | Variation reduction | Batch sizing | Lean manufacturing</dd></div><div><dt>Tools</dt><dd>Microsoft Excel</dd></div></dl>
   </div></section>
 
   <section class="band"><div class="wrap">
