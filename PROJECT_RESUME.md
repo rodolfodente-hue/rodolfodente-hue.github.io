@@ -2,7 +2,7 @@
 
 Next action: None pending; optionally drop "cut off" from the Face and Turn panel caption (its clip now ends at 7 s); change content in the mock and rebuild.
 
-Last update: 2026-12-09, Claude Code.
+Last update: 2026-12-18, Claude Code.
 
 ## Status
 
@@ -92,6 +92,12 @@ Last update: 2026-12-09, Claude Code.
   setup programs. Both built from the mock, tested locally.
 - 2026-12-09: Reamed Cube toolpath video replaced by the new one-program recording (all three setups,
   `?v=2`, new caption); the home reel's cube clip rebuilt from it. Built from the mock.
+- 2026-12-18: Education page trimmed on Rodolfo's request: M.S. title now "M.S. Engineering
+  Management, Design & Manufacturing Concentration" (home list too), "in progress" dropped; card
+  subtitles cut to the school name (UCAM, UNILESTE, North Shore Community College, Essex North Shore
+  Agricultural & Technical School; "Danvers, MA", hours and topic lists removed); D&M certificate card
+  titled "Design and Manufacturing"; Six Sigma Black Belt shows Kennesaw State University and
+  Construction Management shows Columbia University. Built from the mock (commits `4235d7b`, `43b6528`).
 - `cert/` holds the certificate and diploma copies linked from the Education page.
 - `job-bot/` holds the two pages required by Google's app settings.
 
