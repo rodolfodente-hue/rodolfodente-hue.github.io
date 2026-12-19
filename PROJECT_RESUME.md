@@ -2,10 +2,11 @@
 
 Next action: None pending; change content in the mock and rebuild.
 
-Last update: 2026-12-18, Claude Code.
+Last update: 2026-12-18 (evening), Claude Code.
 
 ## Status
 
+- 2026-12-18, evening (Claude Code): 13th work sample "Plastic Pump Cover Redesign" (`#p-pump`) built from the mock and published (site aae9967); details in the work-samples repo's CHANGELOG.
 - 2026-12-18 (Claude Code): all 12 work sample pages rebuilt to the page standard (bold capability intro, three-item fact list, no story/KPI/pills, Results with plain Type column, four Engineering takeaways, " | " footer); work cards show picture, category box, title, skill boxes; badges removed site-wide; Work Samples header "Engineering work samples"; course/school/training labels removed from pages, Skills page and part popups; home video caption rewritten. Last site commit 1358755.
 - Live at https://rodolfosilva.engineer (custom domain, HTTPS enforced). The old
   `rodolfodente-hue.github.io` addresses redirect to it.
