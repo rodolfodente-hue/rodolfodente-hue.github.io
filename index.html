@@ -2030,13 +2030,194 @@ M30
 
 <template id="d-cylinder" data-title="Simple Cylinder">
   <div class="dgrid"><div class="dtext">
-    <dl class="meta"><div><dt>Machine</dt><dd>Lathe</dd></div><div><dt>Material</dt><dd>Aluminum</dd></div><div><dt>Status</dt><dd>Toolpaths simulated</dd></div></dl>
-    <h3>What the part is</h3><p>A turned cylinder with a drilled and bored inside diameter: the first lathe exercise.</p>
-    <h3>Process</h3><ol><li>Saw the bar to length.</li><li>Face and turn the outside diameter.</li><li>Drill from the tailstock, then bore the inside diameter to size.</li></ol>
-  <h3>Machine and programming techniques</h3><ul><li>Lathe. The toolpaths are simulated in SolidWorks CAM; no program was posted for this part.</li></ul>
+    <dl class="meta"><div><dt>Machine</dt><dd>Haas CNC lathe</dd></div><div><dt>Material</dt><dd>Aluminum</dd></div><div><dt>Program</dt><dd>7 operations, one setup</dd></div><div><dt>Spindle</dt><dd>1,800 SFM (G96), max 3,000 RPM; drill and bore 1,800 RPM</dd></div></dl>
+    <h3>What the part is</h3><p>A Ø1.450 aluminum sleeve, 1.450 long, with a Ø1.350 step .750 long. Inside, a Ø1.000 through bore (datum A) and a Ø1.100 counterbore 1.000 deep, held to .010 circular runout to datum A. 4X R.020 max inside corners, sharp edges broken .005–.015.</p>
+    <h3>CAM program</h3><ol><li>Face the end and rough both outside diameters with the 80° insert, then finish the face and diameters with the 55°.</li><li>Center drill, then peck drill through with a 3/4 in drill.</li><li>Rough the Ø1.000 bore and Ø1.100 counterbore with the 80° boring bar, finish them with the 55°.</li><li>Cut off with the 0.118 in blade.</li></ol>
+    <h3>Tools</h3><ul class="tools"><li>T01 · CNMG 431 80° holder</li><li>T03 · DNMG 431 55° holder</li><li>T05 · #3 60° HSS center drill</li><li>T07 · 3/4 in screw-machine drill</li><li>T02 · CNMG 431 80° boring bar</li><li>T04 · DNMG 431 55° boring bar</li><li>T10 · 0.118 in cut-off blade</li></ul>
+  <h3>Machine and programming techniques</h3><ul><li>Haas CNC lathe, one setup in the chuck, work offset G54, XZ plane (G18).</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_ST20 lathe post; inch units (G20) added to the safety line.</li><li>Constant surface speed (G96) for facing, turning and cut-off, with the spindle capped at 3,000 RPM (G50). Fixed speed (G97) for the hole tools: 1,200 RPM center drill, 1,800 RPM drill and boring bars. Feed per revolution (G99).</li><li>Roughing at .016 in/rev, finish passes at .005 in/rev, outside and inside.</li><li>The 3/4 in drill pecks .500 deep, then .200 at a time, with a full retract after each peck to clear the chips.</li><li>The cut-off is pecked in steps and ends at Ø.724, inside the Ø1.000 bore, which parts the sleeve off the bar.</li><li>Roughing and finishing split between two inserts on both the outside and the bore: 80° for stock removal, 55° for the finish profile.</li><li>Coolant on (M08) and an optional stop (M01) after each tool so the part can be checked.</li><li>SolidWorks CAM estimates the cycle at 1 min 14 s.</li></ul>
   </div><div class="dmedia">
-    <figure class="fig"><a href="img/dwg-cylinder.jpg" target="_blank" rel="noopener"><img src="img/dwg-cylinder.jpg" alt="Drawing RS-2002" loading="lazy"></a><figcaption><span class="fn">RS-2002 Rev A</span>Drawing: Section A-A, toleranced to ASME Y14.5-2018. Datum A is the Ø1.000 bore; circular runout on the Ø1.100 counterbore replaces concentricity, which the 2018 standard removed. Click to open full size. <a href="pdf/RS-2002-cylinder.pdf" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
-    <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-cylinder.mp4" poster="img/cam-cylinder-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Lathe toolpaths for the turned cylinder.</figcaption></figure>
+    <figure class="fig"><a href="img/dwg-cylinder.jpg?v=2" target="_blank" rel="noopener"><img src="img/dwg-cylinder.jpg?v=2" alt="Drawing RS-2002" loading="lazy"></a><figcaption><span class="fn">RS-2002 Rev A</span>Drawing: Section A-A, toleranced to ASME Y14.5-2018. Datum A is the Ø1.000 bore; circular runout on the Ø1.100 counterbore replaces concentricity, which the 2018 standard removed. Click to open full size. <a href="pdf/RS-2002-cylinder.pdf?v=2" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
+    <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-cylinder.mp4?v=2" poster="img/cam-cylinder-poster.jpg?v=2" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Face and turn, center drill, peck drill, rough and finish bore, cut-off.</figcaption></figure>
+    <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 180 lines</span><a href="prog/simple-cylinder.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
+O0001
+G00 G18 G20 G40 G80 G97 G99
+
+N1 ( Face Rough1 )
+G54
+T0101 (CNMG 431 80DEG SQR HOLDER)
+G97 S1000 M03
+G99 G18 G00 Z.1171
+M08
+G50 S3000
+G96 S1800
+X1.7141
+G01 X1.5 Z.01 F.0161
+X-.0314
+X-.0455 Z.0171
+G00 Z.1343
+Z.1171
+X1.6341
+G01 X1.42 Z.01 F.0161
+Z-.715
+G03 X1.5 Z-.7355 R.0507
+G01 X1.5198 Z-.7369
+G00 X1.7198
+Z.0171
+X1.3841
+G01 X1.37 Z.01
+Z-.74
+X1.4186
+G03 X1.47 Z-.7657 R.0257
+G01 Z-1.4657
+X1.4841 Z-1.4728
+G00 X1.6841
+X20. Z5. M09
+M01
+
+N2 ( Face Finish1 )
+G54
+T0303 (DNMG 431 55DEG SQR HOLDER)
+G97 S1000 M03
+G99 G18 G00 Z.1071
+M08
+G50 S3000
+G96 S1800
+X1.5527
+G01 X1.3386 Z0 F.005
+X-.0314
+X-.0455 Z.0071
+G00 Z.0914
+X1.5641
+G01 X1.35 Z-.0157 F.005
+Z-.7457
+G02 X1.3586 Z-.75 R.0043
+G01 X1.4186
+G03 X1.45 Z-.7657 R.0157
+G01 Z-1.4668
+X1.4641 Z-1.4738
+X1.4686
+G00 X1.6641
+X20. Z5. M09
+M01
+
+N3 ( Center Drill1 )
+G54
+T0505 (#3 60DEG HSS CENTERDRILL)
+G97 S1200 M03
+G99 G18 G00 Z.1
+M08
+X0
+G01 Z-.1 F.0024
+G00 Z.1
+X20. Z5. M09
+M01
+
+N4 ( Drill1 )
+G54
+T0707 (3/4 SCREW MACH DRILL)
+G97 S1800 M03
+G99 G18 G00 Z.1774
+M08
+X0
+Z.0774
+G01 Z-.4226 F.015
+G00 Z.0774
+Z-.3226
+G01 Z-.6226
+G00 Z.0774
+Z-.5226
+G01 Z-.8226
+G00 Z.0774
+Z-.7226
+G01 Z-1.0226
+G00 Z.0774
+Z-.9226
+G01 Z-1.2226
+G00 Z.0774
+Z-1.1226
+G01 Z-1.4226
+G00 Z.0774
+Z-1.3226
+G01 Z-1.6226
+G00 Z.0774
+Z-1.5226
+G01 Z-1.75
+G00 Z.0774
+X20. Z5. M09
+M01
+
+N5 ( Bore Rough1 )
+G54
+T0202 (CNMG 431 80DEG BORE BAR)
+G97 S1800 M03
+G99 G18 G00 X.6659
+M08
+Z.1071
+G01 X.88 Z0 F.005
+Z-.9154
+G02 X.78 Z-1.0157 R.1257
+G01 Z-1.3657
+X.75
+X.7359 Z-1.3586
+G00 X.5359
+Z.0071
+X1.0659
+G01 X1.08 Z0
+Z-.99
+X1.0314
+G02 X.98 Z-1.0157 R.0257
+G01 Z-1.4657
+X.7814
+X.7673 Z-1.4586
+G00 X.5673
+Z.1
+X20. Z5. M09
+M01
+
+N6 ( Bore Finish1 )
+G54
+T0404 (DNMG 431 55DEG BORE BAR)
+G97 S1800 M03
+G99 G18 G00 Z.0914
+M08
+X.8859
+G01 X1.1 Z-.0157 F.005
+Z-.9957
+G03 X1.0914 Z-1. R.0043
+G01 X1.0314
+G02 X1. Z-1.0157 R.0157
+G01 Z-1.4668
+X.9859 Z-1.4738
+X.7859
+G00 Z.1
+X20. Z5. M09
+M01
+
+N7 ( Cut Off1 )
+G54
+T1010 (0.118W CUT-OFF BLADE)
+G97 S1000 M03
+G99 G18 G00 Z-1.468
+M08
+G50 S3000
+G96 S1037
+X1.866
+G01 Z-1.568 F.0036
+X1.266
+G00 X1.466
+G01 X1.066
+G00 X1.266
+G01 X.866
+G00 X1.066
+G01 X.724
+G00 X1.85
+X20. Z5. M09
+M01
+
+M05
+/ M99
+M30
+%</pre></div>
   </div></div>
 </template>
 
@@ -2050,7 +2231,7 @@ M30
   <h3>Machine and programming techniques</h3><ul><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_ST20 lathe post; inch units (G20) added to the safety line.</li><li>Constant surface speed (G96, capped by G50) for turning and boring; fixed RPM (G97) for the drills; feeds in inches per revolution (G99).</li><li>Drill speeds from Machinery's Handbook: 350 fpm for HSS in 6061-T6, so the 1-3/16 drill runs at 1,125 RPM. The smaller drills are limited by the machine's 1,800 RPM maximum.</li><li>The 19/32 hole is 3.7×D deep, so it is peck drilled with a full retract after each peck.</li><li>The center drill is posted without the canned cycle, so the tool retracts to X10 Z5 before the turret indexes.</li><li>The 1-3/16 depth comes from the drill-point geometry: with a 135° point, the tip may go no deeper than 1.424 so the cone stays inside the Ø.600 at the floor.</li><li>The Ø.600 is left as drilled (19/32 = .5938, inside ±.010), so the boring bars cut only the taper, the Ø1.200 and the floor.</li><li>Optional stop (M01) between tools.</li></ul>
   <h3>Program review</h3><p>Corrections from the first version:</p><ul><li>Corrected the model's bore depth from 1.51 to 1.30 to match the drawing.</li><li>Removed a crash risk: there was no retract after the G74 center drill before the next tool change.</li><li>Deleted a 1/2 drill and a second center drill that cut only air.</li><li>Added pecking to the deep drill.</li><li>Stopped the boring bars from being asked to enter the Ø.594 hole.</li><li>Added inch units (G20) to the safety line.</li></ul>
   </div><div class="dmedia">
-    <figure class="fig"><a href="img/dwg-taper.jpg" target="_blank" rel="noopener"><img src="img/dwg-taper.jpg" alt="Drawing RS-2003" loading="lazy"></a><figcaption><span class="fn">RS-2003 Rev A</span>Drawing: Section A-A, toleranced to ASME Y14.5-2018. Circular runout replaces concentricity, which the 2018 standard removed. Click to open full size. <a href="pdf/RS-2003-taper.pdf" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
+    <figure class="fig"><a href="img/dwg-taper.jpg?v=2" target="_blank" rel="noopener"><img src="img/dwg-taper.jpg?v=2" alt="Drawing RS-2003" loading="lazy"></a><figcaption><span class="fn">RS-2003 Rev A</span>Drawing: Section A-A, toleranced to ASME Y14.5-2018. Circular runout replaces concentricity, which the 2018 standard removed. Click to open full size. <a href="pdf/RS-2003-taper.pdf?v=2" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
     <h3 class="media-h">Toolpath simulation</h3><figure class="fig"><video src="img/cam-taper.mp4" poster="img/cam-taper-poster.jpg" controls muted playsinline preload="none" aria-label="SolidWorks CAM toolpath simulation"></video><figcaption><span class="fn">SolidWorks CAM</span>Face and turn the 4° taper, center drill, peck drill 19/32 and 1-3/16, bore the 8° taper and Ø1.200, cut off.</figcaption></figure>
     <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Lathe program · 249 lines</span><a href="prog/od-id-taper.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O0001
@@ -2789,7 +2970,7 @@ N1295 M30
   <h3>Machine and programming techniques</h3><ul><li>Haas vertical mill, part held in a vise on parallels; the steps run across the full width, so the jaw tops must sit below the deepest step (Z-.3).</li><li>Program built in SolidWorks CAM and posted to Haas G-code with the HAAS_VF3 mill post, as one program for both setups; CAM machine time 10:37 (simulated).</li><li>An M00 program stop before Setup 2, with the operator note in the block: flip the part and set G55.</li><li>Work offset G54 for Setup 1, G55 for the flipped part in Setup 2.</li><li>Tool length compensation (G43 H) on every tool and cutter radius compensation (G41 D) on the profile, so size can be tuned at the machine.</li><li>Inch units (G20), absolute positioning (G90), feed per minute (G94); Z sent to machine home (G53) before each tool change.</li><li>Canned cycles: G82 center drill with a 1-second dwell, G81 drill, G85 ream; G98 returns to the start plane.</li></ul>
   <h3>Program review</h3><p>Changes in the current version:</p><ul><li>Step walls corrected to 2.000, 1.500 and 1.000. The facing passes had overhung each wall by .075, a 10% side offset of the Ø.750 end mill, so every wall sat .075 short.</li><li>Outline profile taken to .600 deep (it stopped at .500).</li><li>Setup 2 on its own work offset, G55; both setups had used G54.</li><li>Setup 2 stock set to the bar left after Setup 1, so the flipped side is faced to size in passes of about .05 instead of one pass at Z0.</li></ul>
   </div><div class="dmedia">
-    <figure class="fig"><a href="img/dwg-step-bar.jpg?v=2" target="_blank" rel="noopener"><img src="img/dwg-step-bar.jpg?v=2" alt="Drawing RS-2006" loading="lazy"></a><figcaption><span class="fn">RS-2006 Rev A</span>Drawing, made from the SolidWorks model the part was machined to. Click to open full size. <a href="pdf/RS-2006-step-bar.pdf?v=2" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
+    <figure class="fig"><a href="img/dwg-step-bar.jpg?v=3" target="_blank" rel="noopener"><img src="img/dwg-step-bar.jpg?v=3" alt="Drawing RS-2006" loading="lazy"></a><figcaption><span class="fn">RS-2006 Rev A</span>Drawing, made from the SolidWorks model the part was machined to. Click to open full size. <a href="pdf/RS-2006-step-bar.pdf?v=3" target="_blank" rel="noopener">Open the PDF</a></figcaption></figure>
     <h3 class="media-h">CNC program</h3><div class="prog"><div class="prog-head"><span>Both setups · 340 lines</span><a href="prog/milled-step-bar.nc" target="_blank" rel="noopener">Open in a new tab</a></div><pre class="code">%
 O00001
 N5 G20 G17 G40 G80 G90
