@@ -6,7 +6,7 @@ Last update: 2026-12-21, Claude Code.
 
 ## Status
 
-- 2026-12-21 (Claude Code): OSHA 10-Hour General Industry (Manufacturing) certificate added (`cert/osha-10-general-industry.pdf`, CareerSafe, Dec 21, 2026); the Education OSHA row now links to it. Built from the mock.
+- 2026-12-21 (Claude Code): OSHA 10-Hour General Industry (Manufacturing) certificate added (`cert/osha-10-general-industry.pdf`, CareerSafe, Dec 21, 2026); the Education OSHA row now links to it. Subtitle "CareerSafe" (Rodolfo). Built from the mock.
 - 2026-12-20 (Claude Code): Simple Cylinder panel has the new Haas program (`prog/simple-cylinder.nc`) and simulation video; drawings RS-2002, RS-2003 and RS-2006 replaced after a layout fix (no overlapping dimensions or datums). Built from the mock and published (5e6c8e8).
 - 2026-12-18, evening (Claude Code): 13th work sample "Plastic Pump Cover Redesign" (`#p-pump`) built from the mock and published (site aae9967); details in the work-samples repo's CHANGELOG.
 - 2026-12-18 (Claude Code): all 12 work sample pages rebuilt to the page standard (bold capability intro, three-item fact list, no story/KPI/pills, Results with plain Type column, four Engineering takeaways, " | " footer); work cards show picture, category box, title, skill boxes; badges removed site-wide; Work Samples header "Engineering work samples"; course/school/training labels removed from pages, Skills page and part popups; home video caption rewritten. Last site commit 1358755.
