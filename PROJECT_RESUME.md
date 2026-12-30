@@ -2,7 +2,7 @@
 
 Next action: None pending; change content in the mock and rebuild.
 
-Last update: 2026-12-22, Claude Code (HPM Machining Services removed from Experience and Skills, rebuilt from the mock).
+Last update: 2026-12-30, Claude Code (Air Traffic Controller and Mechanical Engineer Intern removed from Experience and Skills, rebuilt from the mock).
 
 ## Status
 
