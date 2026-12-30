@@ -6,6 +6,7 @@ Last update: 2026-12-30, Claude Code (Air Traffic Controller and Mechanical Engi
 
 ## Status
 
+- 2026-12-30 (Claude Code): Air Traffic Controller and Mechanical Engineer Intern removed from Experience; Skills page links to projects only (all "Jobs" lines removed, intro reworded). Built from the mock and published (f520eac).
 - 2026-12-21 (Claude Code): OSHA 10-Hour General Industry (Manufacturing) certificate added (`cert/osha-10-general-industry.pdf`, CareerSafe, Dec 21, 2026); the Education OSHA row now links to it. Subtitle "CareerSafe" (Rodolfo). Built from the mock.
 - 2026-12-20 (Claude Code): Simple Cylinder panel has the new Haas program (`prog/simple-cylinder.nc`) and simulation video; drawings RS-2002, RS-2003 and RS-2006 replaced after a layout fix (no overlapping dimensions or datums). Built from the mock and published (5e6c8e8).
 - 2026-12-18, evening (Claude Code): 13th work sample "Plastic Pump Cover Redesign" (`#p-pump`) built from the mock and published (site aae9967); details in the work-samples repo's CHANGELOG.
