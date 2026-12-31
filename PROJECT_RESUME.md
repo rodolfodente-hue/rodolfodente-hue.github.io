@@ -6,6 +6,7 @@ Last update: 2026-12-31, Claude Code (General Manager title sized like the other
 
 ## Status
 
+- 2026-12-31 (Claude Code): Milled Step Bar panel has its toolpath simulation video (`img/cam-step-bar.mp4`). Built from the mock and published.
 - 2026-12-31 (Claude Code): General Manager title on Experience is the same size as the other jobs. Built from the mock and published.
 - 2026-12-30 (Claude Code): Air Traffic Controller and Mechanical Engineer Intern removed from Experience; Skills page links to projects only (all "Jobs" lines removed, intro reworded). Built from the mock and published (f520eac).
 - 2026-12-21 (Claude Code): OSHA 10-Hour General Industry (Manufacturing) certificate added (`cert/osha-10-general-industry.pdf`, CareerSafe, Dec 21, 2026); the Education OSHA row now links to it. Subtitle "CareerSafe" (Rodolfo). Built from the mock.
