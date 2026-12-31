@@ -6,6 +6,7 @@ Last update: 2026-12-31, Claude Code (General Manager title sized like the other
 
 ## Status
 
+- 2026-12-31 (Claude Code): the other five toolpath videos (Face and Turn, Simple Cylinder, OD & ID Taper, C-Clamp End, Reamed Cube) and the home reel replaced by new recordings in the same style as the Milled Step Bar. Built from the mock and published.
 - 2026-12-31 (Claude Code): Milled Step Bar panel has its toolpath simulation video (`img/cam-step-bar.mp4`). Built from the mock and published.
 - 2026-12-31 (Claude Code): General Manager title on Experience is the same size as the other jobs. Built from the mock and published.
 - 2026-12-30 (Claude Code): Air Traffic Controller and Mechanical Engineer Intern removed from Experience; Skills page links to projects only (all "Jobs" lines removed, intro reworded). Built from the mock and published (f520eac).
