@@ -2,10 +2,11 @@
 
 Next action: None pending; change content in the mock and rebuild.
 
-Last update: 2026-12-30, Claude Code (Air Traffic Controller and Mechanical Engineer Intern removed; Skills links to projects only, rebuilt from the mock).
+Last update: 2026-12-31, Claude Code (General Manager title sized like the other jobs, rebuilt from the mock).
 
 ## Status
 
+- 2026-12-31 (Claude Code): General Manager title on Experience is the same size as the other jobs. Built from the mock and published.
 - 2026-12-30 (Claude Code): Air Traffic Controller and Mechanical Engineer Intern removed from Experience; Skills page links to projects only (all "Jobs" lines removed, intro reworded). Built from the mock and published (f520eac).
 - 2026-12-21 (Claude Code): OSHA 10-Hour General Industry (Manufacturing) certificate added (`cert/osha-10-general-industry.pdf`, CareerSafe, Dec 21, 2026); the Education OSHA row now links to it. Subtitle "CareerSafe" (Rodolfo). Built from the mock.
 - 2026-12-20 (Claude Code): Simple Cylinder panel has the new Haas program (`prog/simple-cylinder.nc`) and simulation video; drawings RS-2002, RS-2003 and RS-2006 replaced after a layout fix (no overlapping dimensions or datums). Built from the mock and published (5e6c8e8).
