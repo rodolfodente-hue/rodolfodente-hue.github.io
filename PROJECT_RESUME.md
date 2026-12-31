@@ -2,7 +2,7 @@
 
 Next action: None pending; change content in the mock and rebuild.
 
-Last update: 2026-12-31, Claude Code (General Manager title sized like the other jobs, rebuilt from the mock).
+Last update: 2026-12-31, Claude Code (six toolpath simulation videos in one style, home reel rebuilt from them).
 
 ## Status
 
